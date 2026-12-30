@@ -16,6 +16,15 @@ npm run digital:render
 
 O Studio mostra a composição DigitalCrimes. A exportação produz um MP4 silencioso de 18 segundos em out/Digital-Crimes.mp4, com 1920 × 1080 e 30 fps. Para outro conjunto de dados, duplique [demo.json](design/demo.json) e passe o JSON e um destino diferente a npm run digital:render -- caso.json out/caso.mp4. Confira o comprimento dos rótulos e o enquadramento. A demonstração usa o recorte do Atlântico, com projeção equiretangular e conexão ilustrativa. Para outros recortes, use o atlas do kit.
 
+## Cena híbrida de escritório
+
+Execute `npm run digital:office` para montar o MP4 de 24 segundos em `out/Digital-Crimes-Office.mp4`. O cenário 3D inclui o apresentador com cores chapadas e chapéu do SVG original. Defina CHROME_BIN se o navegador instalado estiver em um caminho personalizado.
+
+- [Animação e câmera](src/digital/office.mjs) controlam a pose sentada, o olhar, a iluminação e as seis tomadas.
+- [Tempos](src/digital/desk-timing.mjs) vinculam cada toque ao deslocamento das mãos e ao som. Frames de corte em 30 fps.
+- [Tela](src/digital/monitor.mjs) simula uma investigação fictícia com registros locais. Ao mudar os textos, revise a duração e os momentos de resposta na interface.
+- [Áudio](scripts/desk-foley.mjs) compõe o ambiente e os sons de digitação sem voz nem música.
+
 ## Produzir um episódio
 
 ```sh

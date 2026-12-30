@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "remotion studio src/digital/entry.tsx",
     "digital:render": "node scripts/digital-render.mjs",
+    "digital:office": "node scripts/office.mjs && node scripts/desk-foley.mjs",
     "digital:assets": "node scripts/digital-assets.mjs",
     "legacy:dev": "node scripts/production.mjs --mode preview --project flood-30",
     "preview": "node scripts/production.mjs --mode preview",
@@ -106,6 +107,7 @@
     "three": "^0.179.1"
   },
   "devDependencies": {
+    "esbuild": "0.28.1",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@motion-canvas/2d": "3.17.2",
     "@motion-canvas/core": "3.17.2",
