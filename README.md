@@ -61,3 +61,7 @@ O personagem é vetorial e usa a função host(tempoEmSegundos, pose) em [host.m
 Cópia independente de [Last Perspective 05716a5](https://github.com/fvrodrigues90/web-doc-maps-3d/tree/05716a544d47c36d7a7dc090bc4bd7cd511ee7a3). O [guia do kit original](docs/KIT-ORIGINAL.md) descreve a produção completa, inclusive as dependências externas de atlas, fontes e mídia. A prévia digital funciona sem esses recursos de produções antigas. O comando antigo de desenvolvimento está disponível como npm run legacy:dev.
 
 Costa simplificada a partir de [Natural Earth, 1:50m, versão 5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_land.geojson), domínio público. As coordenadas marcam cidades da história fictícia.
+
+## Character Performance Manager
+
+Use a [biblioteca de atuação](character-bible/README.md) para planejar expressões, movimentos e falas a partir do roteiro. Execute npm run character:plan para testar o exemplo bilíngue.

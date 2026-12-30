@@ -1,0 +1,39 @@
+{
+  "id": "compare",
+  "code": "M03",
+  "name": "Comparar duas fontes",
+  "when": "Dois documentos apresentam versões diferentes.",
+  "how": "Mostre os dois recibos. Olhe à esquerda, depois à direita e segure a segunda leitura.",
+  "shot": "Plano de cintura • dois toques",
+  "frames": [
+    15,
+    45,
+    12
+  ],
+  "emotion": "doubt",
+  "reference": {
+    "json": "movements/M03-compare/movement.json",
+    "svg": "movements/M03-compare/reference.svg",
+    "png": "movements/M03-compare/reference.png",
+    "clip": "movements/M03-compare/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 72,
+  "triggers": [
+    "compare",
+    "compared",
+    "comparing",
+    "comparou",
+    "comparar",
+    "confrontou",
+    "mismatch",
+    "divergência",
+    "dois recibos",
+    "different dates",
+    "duas fontes"
+  ],
+  "compatible": [
+    "doubt",
+    "neutral"
+  ]
+}

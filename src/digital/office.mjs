@@ -197,16 +197,19 @@ async function actor(){
  arms.push({g,side,upper:limb(),lower:limb(),joint:egg(0,0,0,.043,.043,.043,flat(0x1c2831))})
  }
 }
-function perform(t){
- const face=officeExpression(Math.round(t*30))
- const nod=.011*sin(4.5*t)+.006*sin(10*t),notice=ease((t-16.38)/.61)-ease((t-20.31)/.59)
+function perform(t,actor){
+ const face={...(actor?.state.face??officeExpression(Math.round(t*30)))}
+ if(actor?.mouth==='wide')Object.assign(face,{open:8,curve:2})
+ if(actor?.mouth==='closed')Object.assign(face,{open:0,curve:0})
+ if(actor?.mouth==='round')Object.assign(face,{open:10,curve:0})
+ const nod=.011*(actor?.breath??sin(4.5*t))+.006*sin(10*t),notice=ease((t-16.38)/.61)-ease((t-20.31)/.59)
  head.position.set(.012*sin(t*2),1.494+nod+.049*notice,-.245+.017*sin(t*2.1)-.073*notice)
  const yaw=Math.atan2(cam.position.x-head.position.x,cam.position.z-head.position.z)
 
  head.rotation.set(.028+.022*sin(t*3.8)-.097*notice,0,.025*sin(1.82*t)-face.tilt*pi/180,'YXZ')
  hat.rotation.y=yaw;hat.rotation.z=.026*sin(t*2.16)
  hat.position.set(.25*sin(yaw),.282,.25*Math.cos(yaw))
- const blink=Math.min(1,...[1.3,4.73,6.1,8.36,11.3,14.25,16.1,18.78,20.59,22.21].map(b=>.055+Math.abs(t-b)*11))
+ const blink=actor?.blink??Math.min(1,...[1.3,4.73,6.1,8.36,11.3,14.25,16.1,18.78,20.59,22.21].map(b=>.055+Math.abs(t-b)*11))
  const gx=-.106+.056*sin(t*3.3)+.106*notice+face.x*.004
  for(const {eye,brow,side} of eyes){
  let a=gx+side*.346,y=-.022-face.y*.0017+.009*sin(4.4*t)
@@ -246,8 +249,15 @@ function locate(f){
  ][k]
  cam.position.set(...pos);cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(...target)
 }
-window.setup=async()=>{office();props();computer();await actor()}
-window.frame=f=>{
- locate(f);perform(f/30);monitor(ui,f/30);tex.needsUpdate=true;R.render(scene,cam)
+let actorParts=[]
+window.setup=async()=>{
+ office();props();computer()
+ const first=scene.children.length
+ await actor()
+ actorParts=[head,...scene.children.slice(first)]
+}
+window.frame=(f,actor)=>{
+ for(const part of actorParts)part.visible=actor!==false
+ locate(f);perform(f/30,actor||null);monitor(ui,f/30);tex.needsUpdate=true;R.render(scene,cam)
  return R.domElement.toDataURL('image/jpeg',.968).split(',')[1]
 }

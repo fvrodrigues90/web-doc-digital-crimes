@@ -1,0 +1,39 @@
+{
+  "id": "type",
+  "code": "M07",
+  "name": "Digitar uma busca",
+  "when": "Começa uma consulta na interface fictícia.",
+  "how": "Alterne as mãos sobre o teclado. Termine com uma pausa antes de ler a resposta.",
+  "shot": "Detalhe das mãos • teclas",
+  "frames": [
+    10,
+    54,
+    14
+  ],
+  "emotion": "focus",
+  "reference": {
+    "json": "movements/M07-type/movement.json",
+    "svg": "movements/M07-type/reference.svg",
+    "png": "movements/M07-type/reference.png",
+    "clip": "movements/M07-type/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 78,
+  "triggers": [
+    "typed",
+    "typing",
+    "type",
+    "digitar",
+    "digitou",
+    "digitando",
+    "teclado",
+    "keyboard",
+    "entering",
+    "search box",
+    "campo de busca"
+  ],
+  "compatible": [
+    "focus",
+    "neutral"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "resolve",
+  "code": "E11",
+  "name": "Determinação",
+  "when": "O narrador decide conferir a fonte original.",
+  "how": "Olhe para a frente. Aproxime as sobrancelhas no centro e firme a boca.",
+  "frames": [
+    8,
+    32,
+    9
+  ],
+  "rig": [
+    0.95,
+    4,
+    4,
+    15,
+    -15,
+    0,
+    0,
+    0,
+    3,
+    0
+  ],
+  "reference": {
+    "json": "expressions/E11-resolve/expression.json",
+    "svg": "expressions/E11-resolve/reference.svg",
+    "png": "expressions/E11-resolve/reference.png",
+    "clip": "expressions/E11-resolve/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 49,
+  "triggers": [
+    "map",
+    "mapa",
+    "arrow",
+    "destino",
+    "destination",
+    "localização",
+    "location",
+    "apontou",
+    "pointed",
+    "marked",
+    "verified",
+    "confirmou",
+    "confirmed",
+    "validou",
+    "verificou"
+  ],
+  "compatible": [
+    "point",
+    "present",
+    "pause"
+  ]
+}

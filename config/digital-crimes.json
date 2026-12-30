@@ -1,6 +1,8 @@
 {
   "id":"digital-crimes",
   "host":"src/digital/host.mjs",
+  "characterManager":"src/digital/CharacterPerformanceManager.mjs",
+  "characterManifest":"character-bible/character.json",
   "actingCatalog":"design/acting/catalog.json",
   "poses":["inspect","scan","compare","point","present","link","type","phone","pause","recoil","listen","confirm"],
   "palette":{"ink":"#151b20","paper":"#f7f1df","hat":"#eb372b","highlight":"#72d9ca"},

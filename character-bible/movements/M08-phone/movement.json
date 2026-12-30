@@ -1,0 +1,35 @@
+{
+  "id": "phone",
+  "code": "M08",
+  "name": "Conferir o celular",
+  "when": "Chega uma notificação de segurança.",
+  "how": "Erga o aparelho, leia e interrompa a mão. O rosto reage depois do aviso.",
+  "shot": "Plano médio • vibração única",
+  "frames": [
+    10,
+    30,
+    14
+  ],
+  "emotion": "alarm",
+  "reference": {
+    "json": "movements/M08-phone/movement.json",
+    "svg": "movements/M08-phone/reference.svg",
+    "png": "movements/M08-phone/reference.png",
+    "clip": "movements/M08-phone/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 54,
+  "triggers": [
+    "phone",
+    "mobile",
+    "celular",
+    "smartphone",
+    "notification",
+    "notificação",
+    "sms"
+  ],
+  "compatible": [
+    "alarm",
+    "neutral"
+  ]
+}

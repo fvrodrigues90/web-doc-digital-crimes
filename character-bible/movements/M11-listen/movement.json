@@ -1,0 +1,37 @@
+{
+  "id": "listen",
+  "code": "M11",
+  "name": "Ouvir uma vítima",
+  "when": "Uma pessoa explica o que perdeu.",
+  "how": "Relaxe as mãos e faça uma inclinação curta. Deixe a pessoa terminar.",
+  "shot": "Plano médio • preservar a voz",
+  "frames": [
+    16,
+    58,
+    16
+  ],
+  "emotion": "empathy",
+  "reference": {
+    "json": "movements/M11-listen/movement.json",
+    "svg": "movements/M11-listen/reference.svg",
+    "png": "movements/M11-listen/reference.png",
+    "clip": "movements/M11-listen/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 90,
+  "triggers": [
+    "victim",
+    "victims",
+    "vítima",
+    "vítimas",
+    "lost her savings",
+    "perdeu suas economias",
+    "relato",
+    "testimony",
+    "depoimento"
+  ],
+  "compatible": [
+    "empathy",
+    "neutral"
+  ]
+}

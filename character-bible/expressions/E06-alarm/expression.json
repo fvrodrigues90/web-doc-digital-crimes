@@ -1,0 +1,46 @@
+{
+  "id": "alarm",
+  "code": "E06",
+  "name": "Alerta",
+  "when": "Um aviso interrompe a leitura.",
+  "how": "Olhe de lado antes de virar a cabeça. Abra a boca e aproxime as pontas internas das sobrancelhas.",
+  "frames": [
+    4,
+    18,
+    8
+  ],
+  "rig": [
+    1.12,
+    0,
+    0,
+    13,
+    -13,
+    19,
+    1,
+    7,
+    -7,
+    3
+  ],
+  "reference": {
+    "json": "expressions/E06-alarm/expression.json",
+    "svg": "expressions/E06-alarm/reference.svg",
+    "png": "expressions/E06-alarm/reference.png",
+    "clip": "expressions/E06-alarm/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 30,
+  "triggers": [
+    "phone",
+    "mobile",
+    "celular",
+    "smartphone",
+    "notification",
+    "notificação",
+    "sms"
+  ],
+  "compatible": [
+    "present",
+    "phone",
+    "pause"
+  ]
+}

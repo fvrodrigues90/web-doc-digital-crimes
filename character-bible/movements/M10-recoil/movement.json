@@ -1,0 +1,37 @@
+{
+  "id": "recoil",
+  "code": "M10",
+  "name": "Recuar ao alerta",
+  "when": "Surge um evento inesperado.",
+  "how": "Puxe a mão e recue a cabeça uma vez. Recupere a postura sem quicar.",
+  "shot": "Close • alerta curto",
+  "frames": [
+    5,
+    12,
+    16
+  ],
+  "emotion": "surprise",
+  "reference": {
+    "json": "movements/M10-recoil/movement.json",
+    "svg": "movements/M10-recoil/reference.svg",
+    "png": "movements/M10-recoil/reference.png",
+    "clip": "movements/M10-recoil/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 33,
+  "triggers": [
+    "suddenly",
+    "unexpected",
+    "alarm",
+    "unexpected alert",
+    "alerta",
+    "de repente",
+    "inesperado",
+    "surprised",
+    "surpresa"
+  ],
+  "compatible": [
+    "surprise",
+    "neutral"
+  ]
+}

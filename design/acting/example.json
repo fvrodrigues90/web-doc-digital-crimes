@@ -1,0 +1,11 @@
+{
+ "beats":[
+  {"startSec":0,"durationSec":2,"narration":"He opened the file."},
+  {"startSec":2,"durationSec":3,"narration":"He read the transaction history."},
+  {"startSec":5,"durationSec":2,"narration":"Something unusual caught his attention."},
+  {"startSec":7,"durationSec":3,"narration":"Ele comparou os dois recibos."},
+  {"startSec":10,"durationSec":3,"narration":"Os números de referência coincidem."},
+  {"startSec":13,"durationSec":3,"dialogue":true,"narration":"Já confirmei.","acting":{"motion":"confirm","emotion":"resolve","intensity":0.65},"visemes":[{"from":6,"to":11,"shape":"wide"},{"from":16,"to":22,"shape":"round"},{"from":26,"to":29,"shape":"closed"},{"from":29,"to":37,"shape":"wide"}]},
+  {"startSec":16,"durationSec":2,"narration":"She recovered access."}
+ ]
+}

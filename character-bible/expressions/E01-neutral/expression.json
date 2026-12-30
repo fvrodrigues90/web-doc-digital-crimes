@@ -1,0 +1,48 @@
+{
+  "id": "neutral",
+  "code": "E01",
+  "name": "Atenção neutra",
+  "when": "Ao abrir um caso ou ouvir um depoimento.",
+  "how": "Olhos abertos, sobrancelhas niveladas e lábios em repouso.",
+  "frames": [
+    8,
+    36,
+    8
+  ],
+  "rig": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "reference": {
+    "json": "expressions/E01-neutral/expression.json",
+    "svg": "expressions/E01-neutral/reference.svg",
+    "png": "expressions/E01-neutral/reference.png",
+    "clip": "expressions/E01-neutral/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 52,
+  "triggers": [
+    "total",
+    "dados",
+    "data",
+    "chart",
+    "gráfico",
+    "estatística",
+    "percent",
+    "milhões",
+    "million",
+    "statistics"
+  ],
+  "compatible": [
+    "present",
+    "pause"
+  ]
+}

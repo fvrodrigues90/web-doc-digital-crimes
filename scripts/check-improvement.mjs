@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 export function checkChange(paths){
- if(paths.some(p=>/^(projects|out|\.cache|exportacoes)\/|\.(mp3|mp4|blend|glb)$/i.test(p)))throw Error('Remova materiais do episódio da atualização do kit.');
+ if(paths.some(p=>p!=='character-bible/identity/host.glb'&&/^(projects|out|\.cache|exportacoes)\/|\.(mp3|mp4|blend|glb)$/i.test(p)))throw Error('Remova materiais do episódio da atualização do kit.');
  if(!paths.some(p=>/^(scripts|src|config|mcp)\/.*\.(js|mjs|ts|tsx|py|json|ps1)$/.test(p)))throw Error('Falta implementar a melhoria no código reutilizável.');
  if(!paths.some(p=>/^tests\//.test(p)))throw Error('Inclua um teste da melhoria.');
 }

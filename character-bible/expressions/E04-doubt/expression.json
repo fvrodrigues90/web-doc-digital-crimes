@@ -1,0 +1,59 @@
+{
+  "id": "doubt",
+  "code": "E04",
+  "name": "Desconfiança",
+  "when": "A hora de um recibo diverge do extrato.",
+  "how": "Estreite os olhos. Levante uma sobrancelha e desloque a boca para o lado.",
+  "frames": [
+    8,
+    26,
+    9
+  ],
+  "rig": [
+    0.62,
+    5,
+    -6,
+    10,
+    5,
+    -13,
+    1,
+    0,
+    -5,
+    6
+  ],
+  "reference": {
+    "json": "expressions/E04-doubt/expression.json",
+    "svg": "expressions/E04-doubt/reference.svg",
+    "png": "expressions/E04-doubt/reference.png",
+    "clip": "expressions/E04-doubt/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 43,
+  "triggers": [
+    "compare",
+    "compared",
+    "comparing",
+    "comparou",
+    "comparar",
+    "confrontou",
+    "mismatch",
+    "divergência",
+    "dois recibos",
+    "different dates",
+    "duas fontes",
+    "unusual",
+    "strange",
+    "suspicious",
+    "suspeito",
+    "suspeita",
+    "incomum",
+    "estranho",
+    "something was wrong",
+    "algo errado"
+  ],
+  "compatible": [
+    "compare",
+    "present",
+    "pause"
+  ]
+}

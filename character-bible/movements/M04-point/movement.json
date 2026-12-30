@@ -1,0 +1,38 @@
+{
+  "id": "point",
+  "code": "M04",
+  "name": "Apontar uma pista",
+  "when": "Uma palavra ou valor merece destaque.",
+  "how": "Olhe para o alvo, estenda o indicador e recolha o braço após a leitura.",
+  "shot": "Plano médio • clique breve",
+  "frames": [
+    11,
+    32,
+    12
+  ],
+  "emotion": "resolve",
+  "reference": {
+    "json": "movements/M04-point/movement.json",
+    "svg": "movements/M04-point/reference.svg",
+    "png": "movements/M04-point/reference.png",
+    "clip": "movements/M04-point/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 55,
+  "triggers": [
+    "map",
+    "mapa",
+    "arrow",
+    "destino",
+    "destination",
+    "localização",
+    "location",
+    "apontou",
+    "pointed",
+    "marked"
+  ],
+  "compatible": [
+    "resolve",
+    "neutral"
+  ]
+}

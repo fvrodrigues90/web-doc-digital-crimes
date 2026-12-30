@@ -1,0 +1,52 @@
+{
+  "id": "curious",
+  "code": "E02",
+  "name": "Curiosidade",
+  "when": "Surge um remetente inesperado.",
+  "how": "Levante uma sobrancelha e incline a cabeça em direção à pista.",
+  "frames": [
+    9,
+    28,
+    10
+  ],
+  "rig": [
+    1.09,
+    -7,
+    1,
+    2,
+    -6,
+    10,
+    2,
+    0,
+    6,
+    -5
+  ],
+  "reference": {
+    "json": "expressions/E02-curious/expression.json",
+    "svg": "expressions/E02-curious/reference.svg",
+    "png": "expressions/E02-curious/reference.png",
+    "clip": "expressions/E02-curious/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 47,
+  "triggers": [
+    "opened",
+    "abriu",
+    "investigate",
+    "investigou",
+    "examine",
+    "examined",
+    "detective",
+    "evidence",
+    "clue",
+    "pista",
+    "evidência",
+    "analisar",
+    "analyzed"
+  ],
+  "compatible": [
+    "inspect",
+    "present",
+    "pause"
+  ]
+}

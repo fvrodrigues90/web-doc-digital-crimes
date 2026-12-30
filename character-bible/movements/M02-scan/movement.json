@@ -1,0 +1,41 @@
+{
+  "id": "scan",
+  "code": "M02",
+  "name": "Ler um registro",
+  "when": "O narrador cita uma data ou um identificador.",
+  "how": "Mantenha o documento estável. Leia duas linhas com os olhos antes de mover o queixo.",
+  "shot": "Plano médio • papel",
+  "frames": [
+    10,
+    49,
+    13
+  ],
+  "emotion": "focus",
+  "reference": {
+    "json": "movements/M02-scan/movement.json",
+    "svg": "movements/M02-scan/reference.svg",
+    "png": "movements/M02-scan/reference.png",
+    "clip": "movements/M02-scan/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 72,
+  "triggers": [
+    "reading",
+    "read",
+    "leu",
+    "lendo",
+    "registro",
+    "registros",
+    "extrato",
+    "transaction history",
+    "histórico de transações",
+    "email",
+    "e mail",
+    "records",
+    "invoice"
+  ],
+  "compatible": [
+    "focus",
+    "neutral"
+  ]
+}

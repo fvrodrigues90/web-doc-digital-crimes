@@ -1,0 +1,51 @@
+{
+  "id": "pause",
+  "code": "M09",
+  "name": "Pensar antes de concluir",
+  "when": "Falta uma peça para explicar a sequência.",
+  "how": "Apoie a luva no queixo e desvie o olhar. Solte a mão quando a hipótese mudar.",
+  "shot": "Close • ambiente baixo",
+  "frames": [
+    15,
+    37,
+    14
+  ],
+  "emotion": "doubt",
+  "reference": {
+    "json": "movements/M09-pause/movement.json",
+    "svg": "movements/M09-pause/reference.svg",
+    "png": "movements/M09-pause/reference.png",
+    "clip": "movements/M09-pause/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 66,
+  "triggers": [
+    "failed again",
+    "falhou de novo",
+    "false lead",
+    "pista falsa",
+    "frustrated",
+    "frustração",
+    "another dead end",
+    "losses",
+    "prejuízo",
+    "perda financeira",
+    "risk",
+    "risco",
+    "worried",
+    "preocupado",
+    "unusual",
+    "strange",
+    "suspicious",
+    "suspeito",
+    "suspeita",
+    "incomum",
+    "estranho",
+    "something was wrong",
+    "algo errado"
+  ],
+  "compatible": [
+    "doubt",
+    "neutral"
+  ]
+}

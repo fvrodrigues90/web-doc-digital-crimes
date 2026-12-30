@@ -1,0 +1,48 @@
+{
+  "id": "empathy",
+  "code": "E09",
+  "name": "Empatia",
+  "when": "Uma vítima descreve o impacto do crime.",
+  "how": "Suavize as sobrancelhas e incline a cabeça. Dê tempo à fala e evite sorrisos.",
+  "frames": [
+    14,
+    48,
+    14
+  ],
+  "rig": [
+    0.72,
+    1,
+    2,
+    -8,
+    8,
+    -7,
+    5,
+    0,
+    -4,
+    -7
+  ],
+  "reference": {
+    "json": "expressions/E09-empathy/expression.json",
+    "svg": "expressions/E09-empathy/reference.svg",
+    "png": "expressions/E09-empathy/reference.png",
+    "clip": "expressions/E09-empathy/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 76,
+  "triggers": [
+    "victim",
+    "victims",
+    "vítima",
+    "vítimas",
+    "lost her savings",
+    "perdeu suas economias",
+    "relato",
+    "testimony",
+    "depoimento"
+  ],
+  "compatible": [
+    "present",
+    "pause",
+    "listen"
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "identity": "identity/host.glb",
+  "expressions": {
+    "neutral": {
+      "code": "E01",
+      "json": "expressions/E01-neutral/expression.json",
+      "svg": "expressions/E01-neutral/reference.svg",
+      "png": "expressions/E01-neutral/reference.png",
+      "clip": "expressions/E01-neutral/animation.webm"
+    },
+    "curious": {
+      "code": "E02",
+      "json": "expressions/E02-curious/expression.json",
+      "svg": "expressions/E02-curious/reference.svg",
+      "png": "expressions/E02-curious/reference.png",
+      "clip": "expressions/E02-curious/animation.webm"
+    },
+    "focus": {
+      "code": "E03",
+      "json": "expressions/E03-focus/expression.json",
+      "svg": "expressions/E03-focus/reference.svg",
+      "png": "expressions/E03-focus/reference.png",
+      "clip": "expressions/E03-focus/animation.webm"
+    },
+    "doubt": {
+      "code": "E04",
+      "json": "expressions/E04-doubt/expression.json",
+      "svg": "expressions/E04-doubt/reference.svg",
+      "png": "expressions/E04-doubt/reference.png",
+      "clip": "expressions/E04-doubt/animation.webm"
+    },
+    "surprise": {
+      "code": "E05",
+      "json": "expressions/E05-surprise/expression.json",
+      "svg": "expressions/E05-surprise/reference.svg",
+      "png": "expressions/E05-surprise/reference.png",
+      "clip": "expressions/E05-surprise/animation.webm"
+    },
+    "alarm": {
+      "code": "E06",
+      "json": "expressions/E06-alarm/expression.json",
+      "svg": "expressions/E06-alarm/reference.svg",
+      "png": "expressions/E06-alarm/reference.png",
+      "clip": "expressions/E06-alarm/animation.webm"
+    },
+    "worry": {
+      "code": "E07",
+      "json": "expressions/E07-worry/expression.json",
+      "svg": "expressions/E07-worry/reference.svg",
+      "png": "expressions/E07-worry/reference.png",
+      "clip": "expressions/E07-worry/animation.webm"
+    },
+    "frustration": {
+      "code": "E08",
+      "json": "expressions/E08-frustration/expression.json",
+      "svg": "expressions/E08-frustration/reference.svg",
+      "png": "expressions/E08-frustration/reference.png",
+      "clip": "expressions/E08-frustration/animation.webm"
+    },
+    "empathy": {
+      "code": "E09",
+      "json": "expressions/E09-empathy/expression.json",
+      "svg": "expressions/E09-empathy/reference.svg",
+      "png": "expressions/E09-empathy/reference.png",
+      "clip": "expressions/E09-empathy/animation.webm"
+    },
+    "insight": {
+      "code": "E10",
+      "json": "expressions/E10-insight/expression.json",
+      "svg": "expressions/E10-insight/reference.svg",
+      "png": "expressions/E10-insight/reference.png",
+      "clip": "expressions/E10-insight/animation.webm"
+    },
+    "resolve": {
+      "code": "E11",
+      "json": "expressions/E11-resolve/expression.json",
+      "svg": "expressions/E11-resolve/reference.svg",
+      "png": "expressions/E11-resolve/reference.png",
+      "clip": "expressions/E11-resolve/animation.webm"
+    },
+    "relief": {
+      "code": "E12",
+      "json": "expressions/E12-relief/expression.json",
+      "svg": "expressions/E12-relief/reference.svg",
+      "png": "expressions/E12-relief/reference.png",
+      "clip": "expressions/E12-relief/animation.webm"
+    }
+  },
+  "movements": {
+    "inspect": {
+      "code": "M01",
+      "json": "movements/M01-inspect/movement.json",
+      "svg": "movements/M01-inspect/reference.svg",
+      "png": "movements/M01-inspect/reference.png",
+      "clip": "movements/M01-inspect/animation.webm"
+    },
+    "scan": {
+      "code": "M02",
+      "json": "movements/M02-scan/movement.json",
+      "svg": "movements/M02-scan/reference.svg",
+      "png": "movements/M02-scan/reference.png",
+      "clip": "movements/M02-scan/animation.webm"
+    },
+    "compare": {
+      "code": "M03",
+      "json": "movements/M03-compare/movement.json",
+      "svg": "movements/M03-compare/reference.svg",
+      "png": "movements/M03-compare/reference.png",
+      "clip": "movements/M03-compare/animation.webm"
+    },
+    "point": {
+      "code": "M04",
+      "json": "movements/M04-point/movement.json",
+      "svg": "movements/M04-point/reference.svg",
+      "png": "movements/M04-point/reference.png",
+      "clip": "movements/M04-point/animation.webm"
+    },
+    "present": {
+      "code": "M05",
+      "json": "movements/M05-present/movement.json",
+      "svg": "movements/M05-present/reference.svg",
+      "png": "movements/M05-present/reference.png",
+      "clip": "movements/M05-present/animation.webm"
+    },
+    "link": {
+      "code": "M06",
+      "json": "movements/M06-link/movement.json",
+      "svg": "movements/M06-link/reference.svg",
+      "png": "movements/M06-link/reference.png",
+      "clip": "movements/M06-link/animation.webm"
+    },
+    "type": {
+      "code": "M07",
+      "json": "movements/M07-type/movement.json",
+      "svg": "movements/M07-type/reference.svg",
+      "png": "movements/M07-type/reference.png",
+      "clip": "movements/M07-type/animation.webm"
+    },
+    "phone": {
+      "code": "M08",
+      "json": "movements/M08-phone/movement.json",
+      "svg": "movements/M08-phone/reference.svg",
+      "png": "movements/M08-phone/reference.png",
+      "clip": "movements/M08-phone/animation.webm"
+    },
+    "pause": {
+      "code": "M09",
+      "json": "movements/M09-pause/movement.json",
+      "svg": "movements/M09-pause/reference.svg",
+      "png": "movements/M09-pause/reference.png",
+      "clip": "movements/M09-pause/animation.webm"
+    },
+    "recoil": {
+      "code": "M10",
+      "json": "movements/M10-recoil/movement.json",
+      "svg": "movements/M10-recoil/reference.svg",
+      "png": "movements/M10-recoil/reference.png",
+      "clip": "movements/M10-recoil/animation.webm"
+    },
+    "listen": {
+      "code": "M11",
+      "json": "movements/M11-listen/movement.json",
+      "svg": "movements/M11-listen/reference.svg",
+      "png": "movements/M11-listen/reference.png",
+      "clip": "movements/M11-listen/animation.webm"
+    },
+    "confirm": {
+      "code": "M12",
+      "json": "movements/M12-confirm/movement.json",
+      "svg": "movements/M12-confirm/reference.svg",
+      "png": "movements/M12-confirm/reference.png",
+      "clip": "movements/M12-confirm/animation.webm"
+    }
+  }
+}

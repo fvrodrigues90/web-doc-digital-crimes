@@ -1,0 +1,41 @@
+{
+  "id": "inspect",
+  "code": "M01",
+  "name": "Examinar com a lupa",
+  "when": "Aparece um detalhe em um comprovante.",
+  "how": "Erga a lupa, percorra a linha e recue. A lente fica fora do rosto.",
+  "shot": "Plano médio • papel leve",
+  "frames": [
+    13,
+    33,
+    14
+  ],
+  "emotion": "curious",
+  "reference": {
+    "json": "movements/M01-inspect/movement.json",
+    "svg": "movements/M01-inspect/reference.svg",
+    "png": "movements/M01-inspect/reference.png",
+    "clip": "movements/M01-inspect/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 60,
+  "triggers": [
+    "opened",
+    "abriu",
+    "investigate",
+    "investigou",
+    "examine",
+    "examined",
+    "detective",
+    "evidence",
+    "clue",
+    "pista",
+    "evidência",
+    "analisar",
+    "analyzed"
+  ],
+  "compatible": [
+    "curious",
+    "neutral"
+  ]
+}

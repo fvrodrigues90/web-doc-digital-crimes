@@ -1,0 +1,40 @@
+{
+  "id": "confirm",
+  "code": "M12",
+  "name": "Confirmar uma evidência",
+  "when": "A checagem confirma a recuperação da conta.",
+  "how": "Faça um único aceno de cabeça e marque a conclusão. Termine com a mão em repouso.",
+  "shot": "Plano médio • toque discreto",
+  "frames": [
+    12,
+    30,
+    15
+  ],
+  "emotion": "relief",
+  "reference": {
+    "json": "movements/M12-confirm/movement.json",
+    "svg": "movements/M12-confirm/reference.svg",
+    "png": "movements/M12-confirm/reference.png",
+    "clip": "movements/M12-confirm/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 57,
+  "triggers": [
+    "recovered access",
+    "access restored",
+    "recuperou o acesso",
+    "account restored",
+    "conta recuperada",
+    "recovered the money",
+    "dinheiro recuperado",
+    "verified",
+    "confirmou",
+    "confirmed",
+    "validou",
+    "verificou"
+  ],
+  "compatible": [
+    "relief",
+    "neutral"
+  ]
+}

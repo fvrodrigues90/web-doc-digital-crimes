@@ -1,0 +1,38 @@
+{
+  "id": "present",
+  "code": "M05",
+  "name": "Apresentar um dado",
+  "when": "Um gráfico revela a escala do caso.",
+  "how": "Abra a palma sob o gráfico, mantenha o espaço para o rótulo e baixe a mão.",
+  "shot": "Plano aberto • entrada do dado",
+  "frames": [
+    15,
+    45,
+    15
+  ],
+  "emotion": "neutral",
+  "reference": {
+    "json": "movements/M05-present/movement.json",
+    "svg": "movements/M05-present/reference.svg",
+    "png": "movements/M05-present/reference.png",
+    "clip": "movements/M05-present/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 75,
+  "triggers": [
+    "total",
+    "dados",
+    "data",
+    "chart",
+    "gráfico",
+    "estatística",
+    "percent",
+    "milhões",
+    "million",
+    "statistics"
+  ],
+  "compatible": [
+    "neutral",
+    "neutral"
+  ]
+}

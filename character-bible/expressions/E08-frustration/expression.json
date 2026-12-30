@@ -1,0 +1,45 @@
+{
+  "id": "frustration",
+  "code": "E08",
+  "name": "Frustração",
+  "when": "Uma hipótese falha depois de várias tentativas.",
+  "how": "Comprima as pálpebras, franza a testa e aperte os lábios. Solte a tensão antes de voltar à busca.",
+  "frames": [
+    6,
+    19,
+    13
+  ],
+  "rig": [
+    0.46,
+    7,
+    7,
+    15,
+    -15,
+    -6,
+    7,
+    0,
+    -10,
+    -4
+  ],
+  "reference": {
+    "json": "expressions/E08-frustration/expression.json",
+    "svg": "expressions/E08-frustration/reference.svg",
+    "png": "expressions/E08-frustration/reference.png",
+    "clip": "expressions/E08-frustration/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 38,
+  "triggers": [
+    "failed again",
+    "falhou de novo",
+    "false lead",
+    "pista falsa",
+    "frustrated",
+    "frustração",
+    "another dead end"
+  ],
+  "compatible": [
+    "present",
+    "pause"
+  ]
+}

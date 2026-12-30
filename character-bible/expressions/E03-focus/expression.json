@@ -1,0 +1,64 @@
+{
+  "id": "focus",
+  "code": "E03",
+  "name": "Concentração",
+  "when": "O personagem lê um registro ou digita um código de caso.",
+  "how": "Baixe os olhos. Incline as sobrancelhas para o centro e mantenha os lábios juntos.",
+  "frames": [
+    8,
+    50,
+    10
+  ],
+  "rig": [
+    0.86,
+    3,
+    3,
+    11,
+    -11,
+    6,
+    7,
+    0,
+    -4,
+    1
+  ],
+  "reference": {
+    "json": "expressions/E03-focus/expression.json",
+    "svg": "expressions/E03-focus/reference.svg",
+    "png": "expressions/E03-focus/reference.png",
+    "clip": "expressions/E03-focus/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 68,
+  "triggers": [
+    "typed",
+    "typing",
+    "type",
+    "digitar",
+    "digitou",
+    "digitando",
+    "teclado",
+    "keyboard",
+    "entering",
+    "search box",
+    "campo de busca",
+    "reading",
+    "read",
+    "leu",
+    "lendo",
+    "registro",
+    "registros",
+    "extrato",
+    "transaction history",
+    "histórico de transações",
+    "email",
+    "e mail",
+    "records",
+    "invoice"
+  ],
+  "compatible": [
+    "scan",
+    "present",
+    "type",
+    "pause"
+  ]
+}

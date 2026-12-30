@@ -1,4 +1,5 @@
 import {openingNotes} from './action-opening.mjs';
+import {savePlan} from './character-plan.mjs'
 import {readFileSync,writeFileSync,existsSync,copyFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -18,6 +19,10 @@ try {
   const script={title:c.title,summary:'[PREENCHER]',sourceIdea:readFileSync(join(dir,'prompt.md'),'utf8'),beats:openingNotes(beats,settings.opening3D,c.fps,settings.soundEffects?.enabled===false)};
   writeFileSync(join(dir,'script.json'),JSON.stringify(script,null,2)+'\n');
   console.log('Estrutura criada. O agente deve escrever um roteiro completo a partir do prompt e apresentá-lo ao usuário. Nenhuma produção foi iniciada.');
+ } else if(mode==='acting') {
+  const script=JSON.parse(readFileSync(join(dir,'script.json'),'utf8'))
+  savePlan(script,join(dir,'performance.json'))
+  console.log('Plano de atuação salvo em performance.json')
  } else if(mode==='approve') {
   const file=arg('--message-file',null);if(!file)throw new Error('Após resposta explícita do usuário, passe --message-file com a mensagem exata. O agente não pode aprovar o próprio roteiro.');
   console.log(recordApproval(root,id,readFileSync(file,'utf8'),{includeNarration:process.argv.includes('--include-narration')}));
@@ -28,8 +33,12 @@ try {
   assertApproved(root,id,c);console.log('Aprovado para os inputs atuais.');
  } else if(mode==='view') {
   const s=JSON.parse(readFileSync(join(dir,'script.json'),'utf8'));
+  if(settingsFor(root,id).visualIdentity?.id==='digital-crimes'){
+   const plan=savePlan(s,join(dir,'performance.json'))
+   for(const p of plan.cues)console.log(p.from,p.to,p.visible?p.motion:'offscreen',p.emotion,p.review.join(' '))
+  }
   console.log(`# ${s.title}\n\n${s.summary}\n`);
   for(const b of s.beats)console.log(`${b.startSec}s–${b.startSec+b.durationSec}s | TEXTO: ${b.screenText}\nVISUAL: ${b.visual}\nNARRAÇÃO: ${b.narration||'(sem narração)'}\n`);
   console.log('Configurações a aprovar junto com o roteiro:',JSON.stringify(settingsFor(root,id),null,2));
- } else throw new Error('Use draft, view, status ou approve');
+ } else throw new Error('Use draft, acting, view, status ou approve');
 } catch(e){console.error(e.message);process.exitCode=1}

@@ -1,0 +1,38 @@
+{
+  "id": "link",
+  "code": "M06",
+  "name": "Conectar os fatos",
+  "when": "Duas transações compartilham uma referência.",
+  "how": "Acompanhe a ligação com o indicador. Fixe os olhos no destino quando a linha terminar.",
+  "shot": "Plano conjunto • confirmação",
+  "frames": [
+    12,
+    36,
+    12
+  ],
+  "emotion": "insight",
+  "reference": {
+    "json": "movements/M06-link/movement.json",
+    "svg": "movements/M06-link/reference.svg",
+    "png": "movements/M06-link/reference.png",
+    "clip": "movements/M06-link/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 60,
+  "triggers": [
+    "connection",
+    "ligação",
+    "conexão",
+    "matched",
+    "coincidem",
+    "same reference",
+    "mesma referência",
+    "linked",
+    "vínculo",
+    "coincidência"
+  ],
+  "compatible": [
+    "insight",
+    "neutral"
+  ]
+}

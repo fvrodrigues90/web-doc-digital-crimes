@@ -1,3 +1,4 @@
+import {CharacterPerformanceManager} from './CharacterPerformanceManager.mjs'
 import {host} from './host.mjs'
 import rings from './coasts.mjs'
 export const demo={title:['DIGITAL','CRIMES'],id:'001',question:'Where did the money go?',route:'A transfer across the Atlantic',cities:[['São Paulo',-46.63,-23.55],['Lisbon',-9.14,38.72]],metric:'Transfers by day',days:['MON','TUE','WED','THU','FRI'],values:[3,5,8,12,19],source:'FICTIONAL CASE   /   DEMO DATA'}
@@ -14,6 +15,7 @@ export function validate(d){
 }
 export function frameSVG(t,d=demo){
  validate(d)
+ const avatar=pose=>d.beats?new CharacterPerformanceManager(d.beats).svg(Math.round(t*30)):host(t,pose)
  const scene=t<5?0:t<11?1:2,q=t-[0,5,11][scene]
  const ramp=(start,dur)=>ease((q-start)/dur)
  let body=''
@@ -27,7 +29,7 @@ export function frameSVG(t,d=demo){
  <g transform="translate(0 ${60*(1-ramp(.31,.67))})" opacity="${ramp(.28,.57)}">${text(107,632,210,d.title[1],red,'Arial Black,Arial',1000,-12)}</g>
  <path d="M129 676Q550 641 930 669" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-ramp(.83,.65)}" stroke="${red}" stroke-width="10"/>
  <g opacity="${ramp(1.4,.65)}">${text(123,785,57,d.question,ink,'Georgia',500)}${mono(124,946,21,d.source)}</g>
- <g transform="translate(1095 79) scale(1.18)">${host(t)}</g></g>`
+ <g transform="translate(1095 79) scale(1.18)">${avatar('inspect')}</g></g>`
  }else if(scene===1){
  const [a,b]=d.cities.map(([,lon,lat])=>project(lon,lat))
  const z=.86+.18*ramp(0,2.1)+.18*ramp(3.4,2.5)
@@ -44,7 +46,7 @@ export function frameSVG(t,d=demo){
  <rect width="970" height="1080" fill="url(#shade)"/>
  ${mono(104,149,26,'01   /   FOLLOW THE TRAIL',mint)}${text(100,246,54,d.route,paper,'Georgia',500)}
  <circle cx="331" cy="655" r="294" fill="#466561"/><circle cx="331" cy="655" r="281" stroke="#78a79d" stroke-width="2" fill="none"/>
- <g transform="translate(91 ${332+75*(1-ramp(.1,.71))}) scale(.82)">${host(t,'point')}</g>
+ <g transform="translate(91 ${332+75*(1-ramp(.1,.71))}) scale(.82)">${avatar('point')}</g>
  ${mono(105,1004,21,d.source,paper)}`
  }else{
  const width=1010/d.values.length,max=Math.max(1,...d.values)
@@ -55,7 +57,7 @@ export function frameSVG(t,d=demo){
  ${mono(119,137,27,'02   /   COUNT THE RECORDS',red)}${text(112,252,82,d.metric,ink,'Georgia',600,-2)}
  ${[0,1,2,3,4].map(i=>`<path d="M115 ${817-i*101}h990" stroke="#b5b5a8" stroke-width="2" stroke-dasharray="5 7"/>`).join('')}${bars}
  <path d="M110 818H1110" stroke="${ink}" stroke-width="5"/>
- <g transform="translate(1780 0) scale(-1 1)"><g transform="translate(0 295) scale(.78)">${host(t,'present')}</g></g>
+ <g transform="translate(1780 0) scale(-1 1)"><g transform="translate(0 295) scale(.78)">${avatar('present')}</g></g>
  <g opacity="${ramp(2.94,.45)}">${mono(1310,149,27,'TOTAL')}${text(1298,311,170,Math.round(total*ramp(2.97,1.04)),red,'Arial Black,Arial',1000,-8)}</g>
  ${mono(120,978,21,d.source)}</g>`
  }

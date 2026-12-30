@@ -1,10 +1,10 @@
 import {actingAt,expression,hands} from './performance.mjs'
 // Local 600 x 800 coordinate system. Feet stay planted while the hat, scarf and gaze move.
 export function host(t,pose='inspect',options){
- const p=options?actingAt(t,{motion:pose,...options}):null
+ const p=options?.sample?.state??(options?actingAt(t,{motion:pose,...options}):null)
  if(p)pose=({link:'point',recoil:'present'})[p.motion]??p.motion
  const s=Math.sin, ink='#151b20',paper='#fff5dd',red='#eb372b'
- const bob=4*s(t*3.5),blink=Math.min(1,Math.abs(t%3.3-2.67)*12+.06)
+ const bob=4*(options?.sample?.breath??s(t*3.5)),blink=options?.sample?.blink??Math.min(1,Math.abs(t%3.3-2.67)*12+.06)
  const gaze=pose==='inspect'?21:29
  const x=pose==='point'?562:pose==='present'?505:470+10*s(t*2.9)
  const y=pose==='point'?355+9*s(t*3):pose==='present'?431+bob:368+12*s(t*2.1)

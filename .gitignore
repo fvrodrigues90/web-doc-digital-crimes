@@ -25,3 +25,4 @@ projects/*
 !projects/model-gallery-demo/
 public/
 *.log
+!character-bible/identity/host.glb

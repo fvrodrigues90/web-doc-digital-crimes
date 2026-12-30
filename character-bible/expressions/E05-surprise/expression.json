@@ -1,0 +1,48 @@
+{
+  "id": "surprise",
+  "code": "E05",
+  "name": "Surpresa",
+  "when": "Um novo vínculo aparece na tela.",
+  "how": "Abra os olhos, eleve as duas sobrancelhas e forme uma boca pequena e redonda.",
+  "frames": [
+    4,
+    12,
+    9
+  ],
+  "rig": [
+    1.24,
+    -6,
+    -6,
+    -3,
+    3,
+    0,
+    0,
+    10,
+    0,
+    -2
+  ],
+  "reference": {
+    "json": "expressions/E05-surprise/expression.json",
+    "svg": "expressions/E05-surprise/reference.svg",
+    "png": "expressions/E05-surprise/reference.png",
+    "clip": "expressions/E05-surprise/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 25,
+  "triggers": [
+    "suddenly",
+    "unexpected",
+    "alarm",
+    "unexpected alert",
+    "alerta",
+    "de repente",
+    "inesperado",
+    "surprised",
+    "surpresa"
+  ],
+  "compatible": [
+    "present",
+    "pause",
+    "recoil"
+  ]
+}

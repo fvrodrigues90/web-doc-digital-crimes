@@ -1,10 +1,12 @@
 import {chromium} from 'playwright-core'
 import {buildSync} from 'esbuild'
-import {mkdirSync,writeFileSync} from 'node:fs'
+import {CharacterPerformanceManager} from '../src/digital/CharacterPerformanceManager.mjs'
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {fps,cuts} from '../src/digital/desk-timing.mjs'
 mkdirSync('out/office',{recursive:true})
+const director=process.env.PERFORMANCE_SCRIPT?new CharacterPerformanceManager(JSON.parse(readFileSync(process.env.PERFORMANCE_SCRIPT,'utf8')).beats):null
 const browser=await chromium.launch({...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{channel:'chrome'}),args:['--enable-webgl','--ignore-gpu-blocklist','--use-angle=d3d11']})
 try{
  const page=await browser.newPage()
@@ -13,7 +15,7 @@ try{
  const script=buildSync({entryPoints:['src/digital/office.mjs'],bundle:true,write:false,format:'iife'}).outputFiles[0].text
  await page.addScriptTag({content:script})
  await page.evaluate(()=>window.setup())
- const frame=async f=>Buffer.from(await page.evaluate(i=>window.frame(i),f),'base64')
+ const frame=async f=>Buffer.from(await page.evaluate(([i,actor])=>window.frame(i,actor),[f,director?(director.sample(f)??false):null]),'base64')
  if(process.argv[2]==='test'){
  for(const f of process.argv[3].split(',').map(Number))writeFileSync('out/office/'+f+'.jpg',await frame(f))
  }else{

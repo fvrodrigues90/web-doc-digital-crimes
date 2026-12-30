@@ -1,0 +1,45 @@
+{
+  "id": "worry",
+  "code": "E07",
+  "name": "Preocupação",
+  "when": "O relato aponta perda financeira.",
+  "how": "Erga o centro das sobrancelhas e curve a boca para baixo. O olhar cai um pouco.",
+  "frames": [
+    11,
+    38,
+    12
+  ],
+  "rig": [
+    0.94,
+    2,
+    2,
+    -13,
+    13,
+    3,
+    6,
+    0,
+    -12,
+    3
+  ],
+  "reference": {
+    "json": "expressions/E07-worry/expression.json",
+    "svg": "expressions/E07-worry/reference.svg",
+    "png": "expressions/E07-worry/reference.png",
+    "clip": "expressions/E07-worry/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 61,
+  "triggers": [
+    "losses",
+    "prejuízo",
+    "perda financeira",
+    "risk",
+    "risco",
+    "worried",
+    "preocupado"
+  ],
+  "compatible": [
+    "present",
+    "pause"
+  ]
+}

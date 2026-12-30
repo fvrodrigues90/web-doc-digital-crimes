@@ -1,0 +1,49 @@
+{
+  "id": "insight",
+  "code": "E10",
+  "name": "Descoberta",
+  "when": "Duas referências finalmente coincidem.",
+  "how": "Abra o olhar, levante uma sobrancelha e esboce um sorriso curto.",
+  "frames": [
+    6,
+    22,
+    10
+  ],
+  "rig": [
+    1.11,
+    -6,
+    -3,
+    3,
+    -4,
+    12,
+    -2,
+    4,
+    12,
+    4
+  ],
+  "reference": {
+    "json": "expressions/E10-insight/expression.json",
+    "svg": "expressions/E10-insight/reference.svg",
+    "png": "expressions/E10-insight/reference.png",
+    "clip": "expressions/E10-insight/animation.webm"
+  },
+  "fps": 30,
+  "frameCount": 38,
+  "triggers": [
+    "connection",
+    "ligação",
+    "conexão",
+    "matched",
+    "coincidem",
+    "same reference",
+    "mesma referência",
+    "linked",
+    "vínculo",
+    "coincidência"
+  ],
+  "compatible": [
+    "present",
+    "link",
+    "pause"
+  ]
+}
