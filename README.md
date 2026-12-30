@@ -16,6 +16,20 @@ npm run digital:render
 
 O Studio mostra a composição DigitalCrimes. A exportação produz um MP4 silencioso de 18 segundos em out/Digital-Crimes.mp4, com 1920 × 1080 e 30 fps. Para outro conjunto de dados, duplique [demo.json](design/demo.json) e passe o JSON e um destino diferente a npm run digital:render -- caso.json out/caso.mp4. Confira o comprimento dos rótulos e o enquadramento. A demonstração usa o recorte do Atlântico, com projeção equiretangular e conexão ilustrativa. Para outros recortes, use o atlas do kit.
 
+## Bíblia do personagem
+
+- [Expressões](design/acting/Expressoes.pdf) e [movimentos](design/acting/Movimentos.pdf), com fichas ilustradas a 30 fps.
+- Baixe [Galeria.html](design/acting/Galeria.html) e abra no navegador. O arquivo funciona offline. Escolha o gesto, ajuste emoção e intensidade e salve o JSON.
+- [Catálogo de direção](design/acting/catalog.json). Os novos roteiros guardam as sugestões de atuação em actionDirection.acting. Ajuste esses valores à narração. O gesto começa no quadro local start e hold controla os quadros de sustentação.
+
+```js
+import {host} from './src/digital/host.mjs'
+const acting = {motion:'compare', emotion:'doubt', intensity:0.7, start:0, hold:50, speech:'rest'}
+const grupoSVG = host(27/30, acting.motion, acting)
+```
+
+Use tempo local em segundos e enquadre o grupo com viewBox="-35 -15 684 800". A galeria mostra o gesto em uma prévia 2D. As poses de boca são manuais. O escritório usa officeCues para mesclar emoções e a sua própria mecânica de mãos sobre o teclado. Edite os perfis em src/digital/acting.mjs e execute npm run digital:bible para atualizar os PDFs, a galeria e o catálogo. A regeneração usa Chrome ou CHROME_BIN.
+
 ## Cena híbrida de escritório
 
 Execute `npm run digital:office` para montar o MP4 de 24 segundos em `out/Digital-Crimes-Office.mp4`. O cenário 3D inclui o apresentador com cores chapadas e chapéu do SVG original. Defina CHROME_BIN se o navegador instalado estiver em um caminho personalizado.

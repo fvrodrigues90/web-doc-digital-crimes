@@ -1,7 +1,8 @@
 {
   "id":"digital-crimes",
   "host":"src/digital/host.mjs",
-  "poses":["inspect","point","present"],
+  "actingCatalog":"design/acting/catalog.json",
+  "poses":["inspect","scan","compare","point","present","link","type","phone","pause","recoil","listen","confirm"],
   "palette":{"ink":"#151b20","paper":"#f7f1df","hat":"#eb372b","highlight":"#72d9ca"},
   "opening":"A question in motion, introduced by the illustrated host",
   "camera":["push to clue","trace map route","pull back to reveal the pattern"],

@@ -1,3 +1,4 @@
+import {officeExpression} from './acting.mjs'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {host} from './host.mjs'
@@ -172,7 +173,8 @@ async function actor(){
  let brow=egg(0,0,0,.049,.008,.012,solid,head)
  eyes.push({side,eye,brow})
  }
- mouth=wire([[-.027,-.112,.217],[.006,-.105,.222],[.041,-.111,.214]],.007,solid,head)
+ mouth=Array.from({length:15},()=>egg(0,0,0,.006,.006,.006,solid,head))
+ mouth.open=egg(0,0,0,.018,.01,.008,solid,head)
  const jacket=egg(0,.974,-.343,.174,.486,.159,solid)
  jacket.rotation.x=.17
  scarf=group(0,1.247,-.26)
@@ -196,21 +198,29 @@ async function actor(){
  }
 }
 function perform(t){
+ const face=officeExpression(Math.round(t*30))
  const nod=.011*sin(4.5*t)+.006*sin(10*t),notice=ease((t-16.38)/.61)-ease((t-20.31)/.59)
  head.position.set(.012*sin(t*2),1.494+nod+.049*notice,-.245+.017*sin(t*2.1)-.073*notice)
  const yaw=Math.atan2(cam.position.x-head.position.x,cam.position.z-head.position.z)
 
- head.rotation.set(.028+.022*sin(t*3.8)-.097*notice,0,.044*sin(1.82*t),'YXZ')
+ head.rotation.set(.028+.022*sin(t*3.8)-.097*notice,0,.025*sin(1.82*t)-face.tilt*pi/180,'YXZ')
  hat.rotation.y=yaw;hat.rotation.z=.026*sin(t*2.16)
  hat.position.set(.25*sin(yaw),.282,.25*Math.cos(yaw))
  const blink=Math.min(1,...[1.3,4.73,6.1,8.36,11.3,14.25,16.1,18.78,20.59,22.21].map(b=>.055+Math.abs(t-b)*11))
- const gx=-.106+.056*sin(t*3.3)+.106*notice
+ const gx=-.106+.056*sin(t*3.3)+.106*notice+face.x*.004
  for(const {eye,brow,side} of eyes){
- let a=gx+side*.346,y=-.024-.018*(1-notice)+.012*sin(4.4*t)
- eye.position.set(.255*sin(a),y,.246*Math.cos(a));eye.rotation.y=a;eye.scale.y=.047*blink*(1+.13*notice)
- brow.position.set(.252*sin(a),y+.077+.022*notice,.249*Math.cos(a));brow.rotation.set(0,a,side*(.26-.39*notice),'YXZ')
+ let a=gx+side*.346,y=-.022-face.y*.0017+.009*sin(4.4*t)
+ eye.position.set(.255*sin(a),y,.246*Math.cos(a));eye.rotation.y=a;eye.scale.y=.047*blink*face.lid
+ brow.position.set(.252*sin(a),y+.079-.0016*(side<0?face.left:face.right),.249*Math.cos(a));brow.rotation.set(0,a,-(side<0?face.slopeL:face.slopeR)*.021,'YXZ')
  }
- mouth.position.x=.208*sin(gx);mouth.position.y=-.015;mouth.rotation.z=.06*sin(4*t);scarf.rotation.z=.027*sin(5*t)
+ for(let i=0;i<mouth.length;i++){
+  const u=i/7-1,x=.185*sin(gx)+u*.036,y=-.117-face.curve*.0017*(1-u*u)
+  mouth[i].position.set(x,y,.251*Math.sqrt(1-(x/.265)**2-(y/.239)**2))
+ }
+ mouth.open.visible=face.open>5
+ mouth.open.position.set(.185*sin(gx),-.117-face.curve*.0013,.221)
+ mouth.open.scale.y=.00155*face.open
+ scarf.rotation.z=.027*sin(5*t)
  for(const {g,x,z} of keys){
  let n=events.find(e=>Math.abs(e.time-t)<.095&&Math.abs(e.x-x)<.001&&Math.abs(e.z-z)<.001)
  g.position.y=.86-(n?.009*ease(1-Math.abs(n.time-t)/.095):0)

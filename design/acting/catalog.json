@@ -1,0 +1,464 @@
+{
+  "fps": 30,
+  "version": 1,
+  "faces": {
+    "neutral": {
+      "id": "neutral",
+      "code": "E01",
+      "name": "Atenção neutra",
+      "when": "Ao abrir um caso ou ouvir um depoimento.",
+      "how": "Olhos abertos, sobrancelhas niveladas e lábios em repouso.",
+      "frames": [
+        8,
+        36,
+        8
+      ],
+      "rig": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "curious": {
+      "id": "curious",
+      "code": "E02",
+      "name": "Curiosidade",
+      "when": "Surge um remetente inesperado.",
+      "how": "Levante uma sobrancelha e incline a cabeça em direção à pista.",
+      "frames": [
+        9,
+        28,
+        10
+      ],
+      "rig": [
+        1.09,
+        -7,
+        1,
+        2,
+        -6,
+        10,
+        2,
+        0,
+        6,
+        -5
+      ]
+    },
+    "focus": {
+      "id": "focus",
+      "code": "E03",
+      "name": "Concentração",
+      "when": "O personagem lê um registro ou digita um código de caso.",
+      "how": "Baixe os olhos. Incline as sobrancelhas para o centro e mantenha os lábios juntos.",
+      "frames": [
+        8,
+        50,
+        10
+      ],
+      "rig": [
+        0.86,
+        3,
+        3,
+        11,
+        -11,
+        6,
+        7,
+        0,
+        -4,
+        1
+      ]
+    },
+    "doubt": {
+      "id": "doubt",
+      "code": "E04",
+      "name": "Desconfiança",
+      "when": "A hora de um recibo diverge do extrato.",
+      "how": "Estreite os olhos. Levante uma sobrancelha e desloque a boca para o lado.",
+      "frames": [
+        8,
+        26,
+        9
+      ],
+      "rig": [
+        0.62,
+        5,
+        -6,
+        10,
+        5,
+        -13,
+        1,
+        0,
+        -5,
+        6
+      ]
+    },
+    "surprise": {
+      "id": "surprise",
+      "code": "E05",
+      "name": "Surpresa",
+      "when": "Um novo vínculo aparece na tela.",
+      "how": "Abra os olhos, eleve as duas sobrancelhas e forme uma boca pequena e redonda.",
+      "frames": [
+        4,
+        12,
+        9
+      ],
+      "rig": [
+        1.24,
+        -6,
+        -6,
+        -3,
+        3,
+        0,
+        0,
+        10,
+        0,
+        -2
+      ]
+    },
+    "alarm": {
+      "id": "alarm",
+      "code": "E06",
+      "name": "Alerta",
+      "when": "Um aviso interrompe a leitura.",
+      "how": "Olhe de lado antes de virar a cabeça. Abra a boca e aproxime as pontas internas das sobrancelhas.",
+      "frames": [
+        4,
+        18,
+        8
+      ],
+      "rig": [
+        1.12,
+        0,
+        0,
+        13,
+        -13,
+        19,
+        1,
+        7,
+        -7,
+        3
+      ]
+    },
+    "worry": {
+      "id": "worry",
+      "code": "E07",
+      "name": "Preocupação",
+      "when": "O relato aponta perda financeira.",
+      "how": "Erga o centro das sobrancelhas e curve a boca para baixo. O olhar cai um pouco.",
+      "frames": [
+        11,
+        38,
+        12
+      ],
+      "rig": [
+        0.94,
+        2,
+        2,
+        -13,
+        13,
+        3,
+        6,
+        0,
+        -12,
+        3
+      ]
+    },
+    "frustration": {
+      "id": "frustration",
+      "code": "E08",
+      "name": "Frustração",
+      "when": "Uma hipótese falha depois de várias tentativas.",
+      "how": "Comprima as pálpebras, franza a testa e aperte os lábios. Solte a tensão antes de voltar à busca.",
+      "frames": [
+        6,
+        19,
+        13
+      ],
+      "rig": [
+        0.46,
+        7,
+        7,
+        15,
+        -15,
+        -6,
+        7,
+        0,
+        -10,
+        -4
+      ]
+    },
+    "empathy": {
+      "id": "empathy",
+      "code": "E09",
+      "name": "Empatia",
+      "when": "Uma vítima descreve o impacto do crime.",
+      "how": "Suavize as sobrancelhas e incline a cabeça. Dê tempo à fala e evite sorrisos.",
+      "frames": [
+        14,
+        48,
+        14
+      ],
+      "rig": [
+        0.72,
+        1,
+        2,
+        -8,
+        8,
+        -7,
+        5,
+        0,
+        -4,
+        -7
+      ]
+    },
+    "insight": {
+      "id": "insight",
+      "code": "E10",
+      "name": "Descoberta",
+      "when": "Duas referências finalmente coincidem.",
+      "how": "Abra o olhar, levante uma sobrancelha e esboce um sorriso curto.",
+      "frames": [
+        6,
+        22,
+        10
+      ],
+      "rig": [
+        1.11,
+        -6,
+        -3,
+        3,
+        -4,
+        12,
+        -2,
+        4,
+        12,
+        4
+      ]
+    },
+    "resolve": {
+      "id": "resolve",
+      "code": "E11",
+      "name": "Determinação",
+      "when": "O narrador decide conferir a fonte original.",
+      "how": "Olhe para a frente. Aproxime as sobrancelhas no centro e firme a boca.",
+      "frames": [
+        8,
+        32,
+        9
+      ],
+      "rig": [
+        0.95,
+        4,
+        4,
+        15,
+        -15,
+        0,
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    "relief": {
+      "id": "relief",
+      "code": "E12",
+      "name": "Alívio",
+      "when": "O acesso é recuperado e a pessoa confirma que está segura.",
+      "how": "Relaxe as pálpebras e abra um sorriso discreto. Volte ao neutro ao retomar os fatos.",
+      "frames": [
+        12,
+        28,
+        16
+      ],
+      "rig": [
+        0.35,
+        0,
+        0,
+        -4,
+        4,
+        1,
+        2,
+        2,
+        17,
+        -3
+      ]
+    }
+  },
+  "moves": {
+    "inspect": {
+      "id": "inspect",
+      "code": "M01",
+      "name": "Examinar com a lupa",
+      "when": "Aparece um detalhe em um comprovante.",
+      "how": "Erga a lupa, percorra a linha e recue. A lente fica fora do rosto.",
+      "shot": "Plano médio • papel leve",
+      "frames": [
+        13,
+        33,
+        14
+      ],
+      "emotion": "curious"
+    },
+    "scan": {
+      "id": "scan",
+      "code": "M02",
+      "name": "Ler um registro",
+      "when": "O narrador cita uma data ou um identificador.",
+      "how": "Mantenha o documento estável. Leia duas linhas com os olhos antes de mover o queixo.",
+      "shot": "Plano médio • papel",
+      "frames": [
+        10,
+        49,
+        13
+      ],
+      "emotion": "focus"
+    },
+    "compare": {
+      "id": "compare",
+      "code": "M03",
+      "name": "Comparar duas fontes",
+      "when": "Dois documentos apresentam versões diferentes.",
+      "how": "Mostre os dois recibos. Olhe à esquerda, depois à direita e segure a segunda leitura.",
+      "shot": "Plano de cintura • dois toques",
+      "frames": [
+        15,
+        45,
+        12
+      ],
+      "emotion": "doubt"
+    },
+    "point": {
+      "id": "point",
+      "code": "M04",
+      "name": "Apontar uma pista",
+      "when": "Uma palavra ou valor merece destaque.",
+      "how": "Olhe para o alvo, estenda o indicador e recolha o braço após a leitura.",
+      "shot": "Plano médio • clique breve",
+      "frames": [
+        11,
+        32,
+        12
+      ],
+      "emotion": "resolve"
+    },
+    "present": {
+      "id": "present",
+      "code": "M05",
+      "name": "Apresentar um dado",
+      "when": "Um gráfico revela a escala do caso.",
+      "how": "Abra a palma sob o gráfico, mantenha o espaço para o rótulo e baixe a mão.",
+      "shot": "Plano aberto • entrada do dado",
+      "frames": [
+        15,
+        45,
+        15
+      ],
+      "emotion": "neutral"
+    },
+    "link": {
+      "id": "link",
+      "code": "M06",
+      "name": "Conectar os fatos",
+      "when": "Duas transações compartilham uma referência.",
+      "how": "Acompanhe a ligação com o indicador. Fixe os olhos no destino quando a linha terminar.",
+      "shot": "Plano conjunto • confirmação",
+      "frames": [
+        12,
+        36,
+        12
+      ],
+      "emotion": "insight"
+    },
+    "type": {
+      "id": "type",
+      "code": "M07",
+      "name": "Digitar uma busca",
+      "when": "Começa uma consulta na interface fictícia.",
+      "how": "Alterne as mãos sobre o teclado. Termine com uma pausa antes de ler a resposta.",
+      "shot": "Detalhe das mãos • teclas",
+      "frames": [
+        10,
+        54,
+        14
+      ],
+      "emotion": "focus"
+    },
+    "phone": {
+      "id": "phone",
+      "code": "M08",
+      "name": "Conferir o celular",
+      "when": "Chega uma notificação de segurança.",
+      "how": "Erga o aparelho, leia e interrompa a mão. O rosto reage depois do aviso.",
+      "shot": "Plano médio • vibração única",
+      "frames": [
+        10,
+        30,
+        14
+      ],
+      "emotion": "alarm"
+    },
+    "pause": {
+      "id": "pause",
+      "code": "M09",
+      "name": "Pensar antes de concluir",
+      "when": "Falta uma peça para explicar a sequência.",
+      "how": "Apoie a luva no queixo e desvie o olhar. Solte a mão quando a hipótese mudar.",
+      "shot": "Close • ambiente baixo",
+      "frames": [
+        15,
+        37,
+        14
+      ],
+      "emotion": "doubt"
+    },
+    "recoil": {
+      "id": "recoil",
+      "code": "M10",
+      "name": "Recuar ao alerta",
+      "when": "Surge um evento inesperado.",
+      "how": "Puxe a mão e recue a cabeça uma vez. Recupere a postura sem quicar.",
+      "shot": "Close • alerta curto",
+      "frames": [
+        5,
+        12,
+        16
+      ],
+      "emotion": "surprise"
+    },
+    "listen": {
+      "id": "listen",
+      "code": "M11",
+      "name": "Ouvir uma vítima",
+      "when": "Uma pessoa explica o que perdeu.",
+      "how": "Relaxe as mãos e faça uma inclinação curta. Deixe a pessoa terminar.",
+      "shot": "Plano médio • preservar a voz",
+      "frames": [
+        16,
+        58,
+        16
+      ],
+      "emotion": "empathy"
+    },
+    "confirm": {
+      "id": "confirm",
+      "code": "M12",
+      "name": "Confirmar uma evidência",
+      "when": "A checagem confirma a recuperação da conta.",
+      "how": "Faça um único aceno de cabeça e marque a conclusão. Termine com a mão em repouso.",
+      "shot": "Plano médio • toque discreto",
+      "frames": [
+        12,
+        30,
+        15
+      ],
+      "emotion": "relief"
+    }
+  }
+}

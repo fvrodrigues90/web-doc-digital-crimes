@@ -10,7 +10,7 @@ export function openingNotes(beats,policy,fps,silent=false){
   return beats.map((b,i)=>{
    if(b.startSec>=60)return b
    const [pose,camera]=directions[i%3]
-   return {...b,actionDirection:{pose,camera,fromFrame:Math.round(b.startSec*fps),
+   return {...b,actionDirection:{pose,camera,acting:{motion:pose,emotion:{inspect:'curious',point:'resolve',present:'neutral'}[pose],intensity:.6,start:0,speech:'rest'},fromFrame:Math.round(b.startSec*fps),
     toFrame:Math.round(Math.min(60,b.startSec+b.durationSec)*fps),
     sound:silent?'silent':'Cue the reveal on the spoken fact',
     review:'Check relevance, source, labels and host overlap. Omit irrelevant elements.'}}

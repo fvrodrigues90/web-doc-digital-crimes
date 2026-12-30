@@ -7,6 +7,7 @@
     "dev": "remotion studio src/digital/entry.tsx",
     "digital:render": "node scripts/digital-render.mjs",
     "digital:office": "node scripts/office.mjs && node scripts/desk-foley.mjs",
+    "digital:bible": "node scripts/bible.mjs",
     "digital:assets": "node scripts/digital-assets.mjs",
     "legacy:dev": "node scripts/production.mjs --mode preview --project flood-30",
     "preview": "node scripts/production.mjs --mode preview",

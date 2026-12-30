@@ -15,3 +15,6 @@ A cada melhoria, implementar o comportamento no código reutilizável e na cópi
 
 ## Digital Crimes
 Em novos documentários, use docs/BRIEFING-DIGITAL.md e config/digital-crimes.json. A abertura ilustrada e o apresentador de chapéu vermelho têm prioridade. Mantenha o kit de mapas e os modelos 3D disponíveis por contexto. A identidade e as mudanças desta série pertencem ao repositório web-doc-digital-crimes.
+
+## Continuidade da atuação
+Consulte design/acting/Expressoes.pdf, design/acting/Movimentos.pdf e design/acting/catalog.json ao planejar o apresentador. Registre no roteiro o movimento, a emoção, a intensidade, o início e a sustentação para cada aparição, inclusive depois do primeiro minuto. Preserve o olhar e o contato da mão com o objeto ao cortar. Use a voz aprovada para determinar a articulação da boca. Faça a revisão também no tamanho de exibição final.
