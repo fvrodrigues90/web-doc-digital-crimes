@@ -1,0 +1,37 @@
+{
+  "title": [
+    "DIGITAL",
+    "CRIMES"
+  ],
+  "id": "001",
+  "question": "Where did the money go?",
+  "route": "A transfer across the Atlantic",
+  "cities": [
+    [
+      "São Paulo",
+      -46.63,
+      -23.55
+    ],
+    [
+      "Lisbon",
+      -9.14,
+      38.72
+    ]
+  ],
+  "metric": "Transfers by day",
+  "days": [
+    "MON",
+    "TUE",
+    "WED",
+    "THU",
+    "FRI"
+  ],
+  "values": [
+    3,
+    5,
+    8,
+    12,
+    19
+  ],
+  "source": "FICTIONAL CASE   /   DEMO DATA"
+}

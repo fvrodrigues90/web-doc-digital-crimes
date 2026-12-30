@@ -11,7 +11,7 @@ const make=(assetId,position,rotation)=>({kind:'low-poly',durationSec:4,
 test('Opening respects narration boundaries, disabled sound, legacy scripts and fixed score',()=>{
  const beats=Array.from({length:7},(_,i)=>({startSec:i*9,durationSec:9,narration:String(i)}))
  for(const simulation of ['documentary','flood','earthquake']){
-  const settings=JSON.parse(starterFiles({id:'new-story',simulation,duration:63,driveFolders:{}})['production-settings.json'])
+  const settings=JSON.parse(starterFiles({id:'new-story',simulation,digital:false,duration:63,driveFolders:{}})['production-settings.json'])
   assert.deepEqual(validateSettings(settings),[])
   if(simulation==='documentary')assert.equal(settings.soundDirector.musicGain,10**(-22/20))
   const plan=openingNotes(beats,settings.opening3D,24,true)

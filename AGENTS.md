@@ -11,4 +11,7 @@ Para apresentar qualquer modelo, inclusive se houver só um resultado ou nenhum,
 Execute node scripts/model-asset-manager.mjs choose briefing.json selecao.html e passe o JSON produzido à ferramenta de perguntas com resposta livre. Entregue também o link do HTML com o campo de URL visível. O briefing requer role, scene, time, action, camera e details. Use query para o termo do catálogo e candidates para os resultados conferidos, cada um com fit explicando seu uso. Nunca publique o briefing do episódio no repositório.
 
 ## Melhorias solicitadas pelo usuário
-A cada melhoria, implementar o comportamento no código reutilizável e na cópia de produção, incluir teste de regressão, executar os testes, publicar em fvrodrigues90/web-doc-maps-3d e verificar com node scripts/check-improvement.mjs SHA. Informar o commit confirmado ou a pendência concreta. Manter dados e originais do episódio fora do Git. Documentar a regra sem implementá-la é insuficiente.
+A cada melhoria, implementar o comportamento no código reutilizável e na cópia de produção, incluir teste de regressão, executar os testes, publicar em fvrodrigues90/web-doc-digital-crimes e verificar com node scripts/check-improvement.mjs SHA. Informar o commit confirmado ou a pendência concreta. Manter dados e originais do episódio fora do Git. Documentar a regra sem implementá-la é insuficiente.
+
+## Digital Crimes
+Em novos documentários, use docs/BRIEFING-DIGITAL.md e config/digital-crimes.json. A abertura ilustrada e o apresentador de chapéu vermelho têm prioridade. Mantenha o kit de mapas e os modelos 3D disponíveis por contexto. A identidade e as mudanças desta série pertencem ao repositório web-doc-digital-crimes.

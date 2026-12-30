@@ -1,0 +1,10 @@
+{
+  "id":"digital-crimes",
+  "host":"src/digital/host.mjs",
+  "poses":["inspect","point","present"],
+  "palette":{"ink":"#151b20","paper":"#f7f1df","hat":"#eb372b","highlight":"#72d9ca"},
+  "opening":"A question in motion, introduced by the illustrated host",
+  "camera":["push to clue","trace map route","pull back to reveal the pattern"],
+  "verify":["voice cue","time period","unit","geographic anchor","source","illustration status"],
+  "manualOverride":true
+}

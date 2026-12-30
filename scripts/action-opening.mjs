@@ -1,6 +1,21 @@
 // Plan by narrative function, never by equipment or country.
 export const openingPolicy={mode:'action-3d',maxSeconds:60}
 export function openingNotes(beats,policy,fps,silent=false){
+ if(policy?.profile==='digital-crimes'){
+  const directions=[
+   ['inspect','Open on the question. Push toward a visible clue.'],
+   ['point','Follow the relevant location, document or timeline.'],
+   ['present','Reveal one figure at a time, with date, unit and source.']
+  ]
+  return beats.map((b,i)=>{
+   if(b.startSec>=60)return b
+   const [pose,camera]=directions[i%3]
+   return {...b,actionDirection:{pose,camera,fromFrame:Math.round(b.startSec*fps),
+    toFrame:Math.round(Math.min(60,b.startSec+b.durationSec)*fps),
+    sound:silent?'silent':'Cue the reveal on the spoken fact',
+    review:'Check relevance, source, labels and host overlap. Omit irrelevant elements.'}}
+  })
+ }
  if(policy?.mode!=='action-3d')return beats
  const limit=Math.round(Math.min(60,policy.maxSeconds)*fps)
  const selected=beats.filter(b=>Math.round(b.startSec*fps)<limit)

@@ -1,10 +1,13 @@
 {
-  "name": "last-perspective-codex-kit",
+  "name": "web-doc-digital-crimes",
   "version": "1.0.0",
   "private": true,
-  "description": "Agent-first 3D disaster simulation video pipeline (Remotion, Three.js, GSAP, HyperFrames)",
+  "description": "Digital Crimes — illustrated documentary, maps, data and 3D production kit",
   "scripts": {
-    "dev": "node scripts/production.mjs --mode preview --project flood-30",
+    "dev": "remotion studio src/digital/entry.tsx",
+    "digital:render": "node scripts/digital-render.mjs",
+    "digital:assets": "node scripts/digital-assets.mjs",
+    "legacy:dev": "node scripts/production.mjs --mode preview --project flood-30",
     "preview": "node scripts/production.mjs --mode preview",
     "render": "node scripts/production.mjs --mode render",
     "still": "node scripts/production.mjs --mode still",

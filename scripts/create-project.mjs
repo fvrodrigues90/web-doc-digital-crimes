@@ -7,7 +7,7 @@ import {projectDir} from './config-core.mjs';
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const json=value=>JSON.stringify(value,null,2)+'\n';
 
-export function starterFiles({id,duration,simulation,format='16:9',silent=false,driveFolders}={}) {
+export function starterFiles({id,duration,simulation,format='16:9',silent=false,driveFolders,digital=true}={}) {
   if (!Number.isInteger(duration) || duration<3 || duration>1800) throw new Error('duration must be 3..1800 integer seconds');
   if (!['flood','earthquake','documentary'].includes(simulation)) throw new Error('--simulation must be flood, earthquake or documentary');
   if(!['16:9','9:16'].includes(format)) throw new Error('--format must be 16:9 or 9:16');
@@ -22,6 +22,10 @@ export function starterFiles({id,duration,simulation,format='16:9',silent=false,
   settings.opening3D={...openingPolicy};
   if(silent){settings.soundEffects={...settings.soundEffects,enabled:false};}
   if(documentary){
+    if(digital){
+      settings.visualIdentity=JSON.parse(readFileSync(join(root,'config/digital-crimes.json'),'utf8'));
+      settings.opening3D={mode:'manual',profile:'digital-crimes',maxSeconds:60};
+    }
     settings.stationaryMapStrokes=true;
     settings.cinematicDirector={...settings.cinematicDirector,humanOpening:false,actionBasedPOV:true};
     settings.soundDirector={...settings.soundDirector,musicGain:10**(-22/20),duckMusicTo:0,
@@ -53,7 +57,7 @@ export function starterFiles({id,duration,simulation,format='16:9',silent=false,
       settings.soundtrack={...settings.soundtrack,selectedFileName:soundtrack.selectedFileName};
     }
   }
-  const prompt=readFileSync(join(root,'docs',documentary?'BRIEFING-NOVO-TEMA.md':'BRIEFING-PRE-PRODUCAO.md'),'utf8');
+  const prompt=readFileSync(join(root,'docs',documentary&&digital?'BRIEFING-DIGITAL.md':documentary?'BRIEFING-NOVO-TEMA.md':'BRIEFING-PRE-PRODUCAO.md'),'utf8');
   const files={'video.json':json(video),'production-settings.json':json(settings),'prompt.md':prompt};
   return files;
 }
@@ -64,7 +68,7 @@ function main() {
   if (!id) throw new Error('Example: npm run new:project -- --id meu-tema --duration 60 --simulation documentary');
   const dir=projectDir(root,id);
   if (existsSync(dir)) throw new Error(`Project already exists: ${id}`);
-  const files=starterFiles({id,duration:Number(arg('--duration','30')),simulation:arg('--simulation','flood'),
+  const files=starterFiles({id,duration:Number(arg('--duration','30')),simulation:arg('--simulation','documentary'),digital:!process.argv.includes('--opening-3d'),
     format:arg('--format','16:9'),silent:process.argv.includes('--silent')});
   mkdirSync(dir,{recursive:true});
   for(const [name,contents] of Object.entries(files)) writeFileSync(join(dir,name),contents);

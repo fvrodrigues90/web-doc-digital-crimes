@@ -1,23 +1,40 @@
-# Web Doc Maps 3D
+# Digital Crimes
 
-Código do kit Last Perspective para documentários em inglês ou português. Inclui o gerador de projetos, os diretores de cena, som, atmosfera e tipografia, o fluxo de narração, a integração com bibliotecas de modelos e os mapas 2D e 3D.
+![Abertura ilustrada](design/cover.svg)
 
-## Primeiro uso
+Kit de webdocumentários investigativos. O apresentador de chapéu cowboy vermelho conduz o espectador da primeira pergunta ao mapa e aos dados. O piloto visual usa uma transferência fictícia entre São Paulo e Lisboa. Os números são ilustrativos.
 
-Com Node.js 22+, npm, FFmpeg e Python disponíveis, execute na raiz
+## Ver a demonstração
+
+Com Node.js 22+, Chrome e FFmpeg disponíveis, execute os comandos na raiz. Se necessário, defina CHROME_BIN com o caminho do executável do Chrome.
 
 ```sh
 npm ci
-node --test tests/documentary-detail.test.mjs
-npm run new:project -- --id documentario-01 --duration 180 --simulation documentary
+npm run dev
+npm run digital:render
 ```
 
-Para o relevo instale Pillow e NumPy. Consulte [Modelos e relevo](docs/DETAIL-HD.md) para gerar as texturas, receber links manuais e testar as cenas. [Atlas de história militar](docs/ATLAS-HISTORIA-MILITAR.md) descreve a cartografia e [Produção](docs/PRODUCAO-V9.md) cobre o fluxo audiovisual.
+O Studio mostra a composição DigitalCrimes. A exportação produz um MP4 silencioso de 18 segundos em out/Digital-Crimes.mp4, com 1920 × 1080 e 30 fps. Para outro conjunto de dados, duplique [demo.json](design/demo.json) e passe o JSON e um destino diferente a npm run digital:render -- caso.json out/caso.mp4. Confira o comprimento dos rótulos e o enquadramento. A demonstração usa o recorte do Atlântico, com projeção equiretangular e conexão ilustrativa. Para outros recortes, use o atlas do kit.
 
-## Configuração local
+## Produzir um episódio
 
-Crie `config/drive-folders.json` com as chaves narration, sceneVideos, sceneImages e soundtrack antes de criar projetos conectados. Substitua os identificadores de exemplo pelo catálogo autorizado no ambiente local. Use as integrações de Drive apenas para insumos e entregas de episódios. Versões do código ficam neste repositório.
+```sh
+npm run new:project -- --id caso-01 --duration 180
+node scripts/script-workflow.mjs --project caso-01 --mode draft
+```
 
-Este repositório contém código e configurações de exemplo. A instalação local deve fornecer bibliotecas de mídia, fontes, modelos, dados geográficos e credenciais para os recursos utilizados. Algumas demonstrações e testes de integração dependem desses arquivos externos. Não inclua os arquivos de produção nos commits.
+O novo perfil usa o [briefing editorial](docs/BRIEFING-DIGITAL.md) e a [identidade visual](config/digital-crimes.json). As indicações de movimento no primeiro minuto orientam a edição e precisam acompanhar o áudio de cada episódio. O vídeo de demonstração é uma composição independente. A opção --opening-3d em new:project recupera o fluxo de abertura 3D.
 
-Para executar os testes de integração que usam os seis modelos CC0 de exemplo, obtenha o arquivo ZIP do [Kenney City Builder](https://github.com/KenneyNL/Starter-Kit-City-Builder/tree/4535092b740b378b700efd9df9e27a631815b84a) nessa revisão e execute `python scripts/restore-kenney-models.py arquivo.zip 4535092b740b378b700efd9df9e27a631815b84a`. Os binários continuam fora do Git.
+## Personagem e linguagem visual
+
+| Investigar | Apontar | Apresentar |
+|---|---|---|
+| ![Lupa](design/inspect.svg) | ![Gesto](design/point.svg) | ![Dados](design/present.svg) |
+
+O personagem é vetorial e usa a função host(tempoEmSegundos, pose) em [host.mjs](src/digital/host.mjs). As poses são inspect, point e present. O olhar, as piscadas, o lenço, o braço e o chapéu variam com o tempo. Regere as ilustrações com npm run digital:assets. O [roteiro visual](src/digital/story.mjs) controla a câmera, os gráficos e as transições.
+
+## Origem
+
+Cópia independente de [Last Perspective 05716a5](https://github.com/fvrodrigues90/web-doc-maps-3d/tree/05716a544d47c36d7a7dc090bc4bd7cd511ee7a3). O [guia do kit original](docs/KIT-ORIGINAL.md) descreve a produção completa, inclusive as dependências externas de atlas, fontes e mídia. A prévia digital funciona sem esses recursos de produções antigas. O comando antigo de desenvolvimento está disponível como npm run legacy:dev.
+
+Costa simplificada a partir de [Natural Earth, 1:50m, versão 5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_land.geojson), domínio público. As coordenadas marcam cidades da história fictícia.
