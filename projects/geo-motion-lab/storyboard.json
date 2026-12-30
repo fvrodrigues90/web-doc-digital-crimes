@@ -1,0 +1,114 @@
+{
+  "scenes": [
+    {
+      "id": "globe",
+      "kind": "map",
+      "startSec": 0,
+      "durationSec": 12,
+      "headline": "Globe motion test",
+      "detail": "City reference markers · technical preview",
+      "intensityStart": 0,
+      "intensityEnd": 0,
+      "cameraStart": [
+        15,
+        12,
+        20
+      ],
+      "cameraEnd": [
+        15,
+        12,
+        20
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "map": {
+        "renderMode": "globe-3d",
+        "showRoute": false,
+        "route": [
+          [
+            95.3175,
+            5.55
+          ],
+          [
+            80.21555556,
+            6.03277778
+          ]
+        ],
+        "points": [
+          {
+            "locationId": "banda-aceh",
+            "coordinate": [
+              95.3175,
+              5.55
+            ],
+            "label": "Banda Aceh",
+            "revealSec": 2
+          },
+          {
+            "locationId": "galle",
+            "coordinate": [
+              80.21555556,
+              6.03277778
+            ],
+            "label": "Galle",
+            "revealSec": 6
+          }
+        ],
+        "start": {
+          "center": [
+            90,
+            8
+          ],
+          "zoom": 2
+        },
+        "end": {
+          "center": [
+            87,
+            8
+          ],
+          "zoom": 2.5
+        },
+        "camera3d": {
+          "start": {
+            "position": [
+              90,
+              8,
+              8000
+            ],
+            "target": [
+              90,
+              8
+            ]
+          },
+          "end": {
+            "position": [
+              87,
+              8,
+              6200
+            ],
+            "target": [
+              87,
+              8
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "soundEffects": [
+    {
+      "assetId": "editorial-map-ping",
+      "startSec": 2,
+      "durationSec": 0.4,
+      "volume": 0.3,
+      "purpose": "marker",
+      "syncTo": {
+        "sceneId": "globe",
+        "markerIndex": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "model-gallery-demo",
+  "title": "Little Boy — Hiroshima, 1945",
+  "productionProfile": "technical-test",
+  "durationSec": 30,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "language": "en",
+  "modelUid": "b562b7f719aa4d5ebe13a6138349b44e",
+  "modelSha256": "c9f95b5c107e0ead3ed7d76d42241eea79ff0faca5eeb5e504e5e051294cf152",
+  "gallery": {
+    "azimuth": [
+      -0.62,
+      0.83
+    ],
+    "radius": 4.8,
+    "elevation": 1.15,
+    "horizontal": true,
+    "lighting": "warm"
+  },
+  "historicalSources": [
+    "https://www.nps.gov/mapr/learn/manhattan-project.htm",
+    "https://www.nps.gov/mapr/learn/reflection-remembrance.htm"
+  ]
+}

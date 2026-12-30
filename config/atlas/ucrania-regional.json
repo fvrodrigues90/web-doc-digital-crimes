@@ -1,0 +1,15 @@
+{
+  "id": "ucrania-regional",
+  "center": [31.5,48.6],
+  "spanDegrees": 24,
+  "terrainZoom": 5,
+  "terrainColors":["#b3bfab","#b7b49b","#a39a82","#c3b6a4"],
+  "title":"Ucrânia",
+  "region":"Europa Oriental",
+  "period":"Dezembro de 2026",
+  "caption":"A geografia da frente e o alcance da guerra sobre a população civil.",
+  "historicalSource":"https://ukraine.ohchr.org/en/node/594",
+  "globeSeconds":0,
+  "mapSeconds":60,
+  "layers":[{"kind":"river","dataset":"rivers_lake_centerlines","names":["Dnieper","Dnipro","Dnepr"],"label":"Rio Dnipro","color":"#286b8c","at":24}]
+}

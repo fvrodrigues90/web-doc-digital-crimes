@@ -1,0 +1,27 @@
+{
+  "id": "referencia-oder-2d",
+  "editorial": true,
+  "visualProfile": "topographic-2d",
+  "center": [14.3, 52.65],
+  "spanDegrees": 10.6,
+  "terrainZoom": 7,
+  "globeSeconds": 0,
+  "mapSeconds": 8,
+  "region": "Central Europe",
+  "title": "Berlin and the Oder",
+  "period": "CENTRAL EUROPE",
+  "caption": "The Oder east of Berlin.",
+  "legendTitle": "Map key",
+  "historicalSource": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+  "layers": [
+    {"id":"oder","kind":"river","dataset":"rivers_lake_centerlines","names":["Oder"],"label":"Oder",
+     "source":"https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+     "period":"Physical reference","narrationCue":"the Oder", "color":"#a0d9d9","at":0.5,"legend":"Oder River"},
+    {"id":"berlin","kind":"symbol","symbol":"city","coordinate":[13.405,52.52],"offset":[-58,-42],
+     "source":"https://www.geonames.org/2950159/berlin.html","period":"City location","status":"documented",
+     "narrationCue":"Berlin","label":"Berlin","legend":"City","at":1.3,"expectedSurface":"land"},
+    {"id":"dresden","kind":"label","coordinate":[13.7373,51.0504],"offset":[0,24],
+     "source":"https://www.geonames.org/2935022/dresden.html","period":"City location","narrationCue":"Dresden",
+     "label":"Dresden","color":"#d4ded9","at":2}
+  ]
+}

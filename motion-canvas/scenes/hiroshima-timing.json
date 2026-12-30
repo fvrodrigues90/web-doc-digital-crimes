@@ -1,0 +1,18 @@
+[
+  {"id":62,"frames":402,"reveals":[0,80,161,241,322],"style":"documentary-overview"},
+  {"id":63,"frames":561,"reveals":[0,77,143,188,261,345,412,476],"style":"uncertainty-chart"},
+  {"id":66,"frames":553,"reveals":[0,65,128,181,261,324,405,477],"style":"atmosphere-section"},
+  {"id":67,"frames":204,"reveals":[0,68,136],"style":"exposure-stages"},
+  {"id":70,"frames":205,"reveals":[0,51,102,154],"style":"patient-timeline"},
+  {"id":71,"frames":336,"reveals":[0,84,168,252],"style":"clinical-silhouette"},
+  {"id":72,"frames":380,"reveals":[0,71,145,196,262,348],"style":"cell-diagram"},
+  {"id":73,"frames":455,"reveals":[0,75,109,183,212,233,265,339,401],"style":"exposure-comparison"},
+  {"id":74,"frames":227,"reveals":[0,76,151],"style":"research-document"},
+  {"id":76,"frames":379,"reveals":[0,76,107,132,204,277,326],"style":"risk-cohorts"},
+  {"id":77,"frames":470,"reveals":[0,78,157,235,313,392],"style":"population-and-contact"},
+  {"id":79,"frames":225,"reveals":[0,75,150],"style":"memory-tracks"},
+  {"id":80,"frames":261,"reveals":[0,65,130,196],"style":"calendar"},
+  {"id":81,"frames":146,"reveals":[0,73],"style":"date-insert"},
+  {"id":83,"frames":425,"reveals":[0,85,170,255,340],"style":"document-comparison"},
+  {"id":86,"frames":291,"reveals":[0,73,146,218],"style":"visibility-section"}
+]

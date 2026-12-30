@@ -1,0 +1,72 @@
+{
+  "assets": [
+    {
+      "id": "editorial-map-ping",
+      "path": "audio/editorial/map-ping.wav",
+      "sha256": "8b93f576b85e69a8a68ddb29c9a8d6a29086d70fcec1cf27cdf31f95bb9d849b",
+      "type": "audio",
+      "mediaKind": "sound-effect",
+      "sourceType": "original",
+      "provider": "original",
+      "license": "Project-Original",
+      "title": "editorial-map-ping",
+      "creator": "Síntese procedural do projeto",
+      "sourcePage": "project://editorial-sfx/editorial-map-ping",
+      "downloadUrl": "project://editorial-sfx/editorial-map-ping",
+      "licenseEvidence": "Gerado localmente por scripts/generate-editorial-sfx.py sem amostras de terceiros.",
+      "licenseEvidenceUrl": "project://editorial-sfx/editorial-map-ping",
+      "evidencePath": "audio/editorial/generation.json",
+      "context": "Efeito técnico sintetizado para testar sincronização.",
+      "contextType": "illustration",
+      "recordedDate": "2026-11-20",
+      "location": "Estúdio procedural do projeto",
+      "reviewed": true,
+      "commercialUse": true,
+      "reviewedAt": "2026-11-20",
+      "reviewedBy": "Codex",
+      "probe": {
+        "format": "audio",
+        "sampleRate": 48000,
+        "channels": 2,
+        "durationSec": 0.48
+      },
+      "audioLayers": [
+        "impact"
+      ]
+    },
+    {
+      "id": "editorial-ocean-wash",
+      "path": "audio/editorial/ocean-wash.wav",
+      "sha256": "02c88d5baeb662c5ef71d6c2d6694a7471c967741c0d2351e5d5a360a75664b1",
+      "type": "audio",
+      "mediaKind": "ambience",
+      "sourceType": "original",
+      "provider": "original",
+      "license": "Project-Original",
+      "title": "editorial-ocean-wash",
+      "creator": "Síntese procedural do projeto",
+      "sourcePage": "project://editorial-sfx/editorial-ocean-wash",
+      "downloadUrl": "project://editorial-sfx/editorial-ocean-wash",
+      "licenseEvidence": "Gerado localmente por scripts/generate-editorial-sfx.py sem amostras de terceiros.",
+      "licenseEvidenceUrl": "project://editorial-sfx/editorial-ocean-wash",
+      "evidencePath": "audio/editorial/generation.json",
+      "context": "Efeito técnico sintetizado para testar sincronização.",
+      "contextType": "illustration",
+      "recordedDate": "2026-11-20",
+      "location": "Estúdio procedural do projeto",
+      "reviewed": true,
+      "commercialUse": true,
+      "reviewedAt": "2026-11-20",
+      "reviewedBy": "Codex",
+      "probe": {
+        "format": "audio",
+        "sampleRate": 48000,
+        "channels": 2,
+        "durationSec": 3.2
+      },
+      "audioLayers": [
+        "ambience"
+      ]
+    }
+  ]
+}

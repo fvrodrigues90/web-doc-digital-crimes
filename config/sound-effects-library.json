@@ -1,0 +1,173 @@
+{
+  "folder": {
+    "id": "LOCAL_DRIVE_ID_4",
+    "name": "SoundEffects"
+  },
+  "snapshotDate": "2026-12-07",
+  "files": [
+    {
+      "id": "LOCAL_DRIVE_ID_5",
+      "fileName": "ocean_waves.MP3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "ondas do mar",
+        "ocean waves",
+        "ressaca",
+        "mar",
+        "oceano",
+        "ondas"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_6",
+      "fileName": "historical_film_projector.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "projetor de filme",
+        "film projector",
+        "película",
+        "projeção de arquivo"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_7",
+      "fileName": "Industry_Processing.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "processamento industrial",
+        "industry processing",
+        "indústria",
+        "fábrica",
+        "maquinário"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_8",
+      "fileName": "comunication_radio_transmission.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "transmissão de rádio",
+        "radio transmission",
+        "rádio",
+        "radio"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_9",
+      "fileName": "intense_infantary_battle.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "batalha de infantaria",
+        "infantry battle",
+        "soldados em combate"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_10",
+      "fileName": "bomb_missile_explosion.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "explosão de bomba",
+        "missile explosion",
+        "explosão"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_11",
+      "fileName": "news_data_start_presenting.MP3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "abertura de dados",
+        "news data",
+        "abertura de noticiário"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_12",
+      "fileName": "paper_news_sound.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "papel de jornal",
+        "paper news",
+        "papel",
+        "jornal",
+        "folhear"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_13",
+      "fileName": "territorial_expansion.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "expansão territorial",
+        "territorial expansion",
+        "mudança de território"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_14",
+      "fileName": "timeline_progression_Clock.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "relógio",
+        "timeline progression",
+        "clock",
+        "passagem do tempo",
+        "linha do tempo"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_15",
+      "fileName": "transition_scenes_rewind.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "retorno no tempo",
+        "scene rewind",
+        "rewind",
+        "retrocesso"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_16",
+      "fileName": "transition_scenes_tension.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "transição de tensão",
+        "scene tension"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_17",
+      "fileName": "5_seconds_cam_moviment.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "movimento de câmera",
+        "camera movement",
+        "zoom",
+        "panorâmica",
+        "dolly"
+      ],
+      "exclude": "camera-movement"
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_18",
+      "fileName": "suspense_audio_effect.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "suspense",
+        "tensão sustentada",
+        "ambiente de tensão"
+      ]
+    },
+    {
+      "id": "LOCAL_DRIVE_ID_19",
+      "fileName": "impact_reveal_audio_effect.mp3",
+      "mimeType": "audio/mpeg",
+      "tags": [
+        "revelação",
+        "impact reveal",
+        "entrada de informação"
+      ]
+    }
+  ]
+}

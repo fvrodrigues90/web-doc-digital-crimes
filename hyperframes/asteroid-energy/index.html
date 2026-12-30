@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Total impact energy</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face{font-family:Barlow;src:url('assets/fonts/barlow-condensed-latin-700-normal.woff2');font-weight:700}
+  @font-face{font-family:Source;src:url('assets/fonts/source-sans-3-latin-600-normal.woff2');font-weight:600}
+  html,body{margin:0;padding:0;background:#081e2a;color:#eff6f4}
+  #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#174555 0%,#0b2936 51%,#071721 95%)}
+  #title{position:absolute;top:223px;left:108px;width:864px;margin:0;font:700 93px/1.04 Barlow,Arial,sans-serif;letter-spacing:.2px}
+  #network{position:absolute;inset:395px 92px auto;width:896px;height:1090px;overflow:visible}
+  .node{fill:#153d49;stroke:#528492;stroke-width:2}
+  .mark{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+  .label{font:600 50px Source,Arial,sans-serif;fill:#e7f2f2;text-anchor:middle}
+  .link{fill:none;stroke-width:7;stroke-linecap:round}
+</style>
+<body>
+<main id="root" data-composition-id="asteroid-energy" data-start="0" data-duration="8.7" data-fps="30" data-width="1080" data-height="1920">
+ <div id="plate" class="clip" data-start="0" data-duration="8.7" data-track-index="0" data-track-kind="graphics">
+  <h1 id="title">Total impact energy</h1>
+  <svg id="network" viewBox="0 0 896 1090" role="img" aria-label="Two pathways from the impact: ocean waves and atmospheric pressure">
+   <defs><radialGradient id="core"><stop stop-color="#ffe0a1"/><stop offset="1" stop-color="#e38d59"/></radialGradient></defs>
+   <g id="total">
+    <circle cx="448" cy="233" r="110" fill="url(#core)"/>
+    <path class="mark" stroke="#462e28" d="M469 156L417 240H454L434 307L492 219H455Z"/>
+   </g>
+   <g id="whole" opacity="0">
+    <circle cx="448" cy="233" r="143" fill="none" stroke="#dfa576" stroke-width="11"/>
+    <rect x="377" y="351" width="142" height="61" rx="28" fill="#173540" stroke="#dfa576" stroke-width="2"/>
+    <text class="label" x="448" y="396">100%</text>
+   </g>
+   <g id="partition" opacity="0">
+    <path class="link" stroke="#93b4bd" d="M448 430V488M448 488Q273 488 225 584M448 488Q623 488 671 584"/>
+    <circle cx="225" cy="584" r="9" fill="#17404d" stroke="#a2c0c5" stroke-width="4"/>
+    <circle cx="671" cy="584" r="9" fill="#17404d" stroke="#a2c0c5" stroke-width="4"/>
+   </g>
+   <g id="waves">
+    <path id="wave-link" class="link" stroke="#77d3d4" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1" d="M225 599V637"/>
+    <rect class="node" x="48" y="633" width="354" height="315" rx="38"/>
+    <path class="mark" stroke="#77d3d4" d="M111 759Q146 716 183 759T255 759T330 759M111 801Q146 758 183 801T255 801T330 801"/>
+    <text class="label" x="225" y="900">Ocean waves</text>
+   </g>
+   <g id="pressure">
+    <path id="pressure-link" class="link" stroke="#e6edf0" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1" d="M671 599V637"/>
+    <rect class="node" x="494" y="633" width="354" height="315" rx="38"/>
+    <path class="mark" stroke="#d9f4f1" d="M574 803Q671 689 768 803M606 811Q671 738 736 811M636 817Q671 779 706 817"/>
+    <text class="label" x="671" y="877">Atmospheric</text><text class="label" x="671" y="927">pressure</text>
+   </g>
+  </svg>
+ </div>
+</main>
+<script>
+ const tl=gsap.timeline({paused:true});
+ tl.fromTo('#total',{opacity:.5},{opacity:1,duration:.58,ease:'power1.out'},0);
+ tl.to('#whole',{opacity:1,duration:.33,ease:'sine.out'},72/30);
+ tl.to('#partition',{opacity:1,duration:.33,ease:'sine.out'},144/30);
+ tl.fromTo('#waves',{opacity:0},{opacity:1,duration:.27,ease:'sine.out'},199/30);
+ tl.to('#wave-link',{strokeDashoffset:0,duration:.42,ease:'power2.out'},199/30);
+ tl.fromTo('#pressure',{opacity:0},{opacity:1,duration:.27,ease:'sine.out'},229/30);
+ tl.to('#pressure-link',{strokeDashoffset:0,duration:.42,ease:'power2.out'},229/30);
+ window.__timelines=window.__timelines||{};
+ window.__timelines['asteroid-energy']=tl;
+</script>
+</body>
+</html>

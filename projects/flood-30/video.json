@@ -1,0 +1,19 @@
+{
+  "id": "flood-30",
+  "title": "Coastal flooding render test",
+  "durationSec": 30,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "language": "en",
+  "simulation": "flood",
+  "style": "low-poly",
+  "textOverlay": true,
+  "audio": {
+    "narrationPath": null,
+    "musicPath": null
+  },
+  "disclaimer": "Illustrative technical test using a synthetic city.",
+  "productionProfile": "technical-test",
+  "durationMode": "fixed"
+}

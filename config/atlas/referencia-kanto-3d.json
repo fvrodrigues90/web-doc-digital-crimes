@@ -1,0 +1,33 @@
+{
+  "id": "referencia-kanto-3d",
+  "editorial": true,
+  "visualProfile": "terrain-3d",
+  "center": [139.1, 35.77],
+  "spanDegrees": 4.6,
+  "terrainZoom": 9,
+  "globeSeconds": 0,
+  "mapSeconds": 8,
+  "region": "Honshu",
+  "title": "Tokyo, Japan",
+  "period": "HONSHU / KANTO",
+  "caption": "Mount Fuji and the Kanto Plain.",
+  "legendTitle": "Map key",
+  "historicalSource": "https://www.gsi.go.jp/ENGLISH/",
+  "terrain3d": {
+    "cache": "toquio-1942/terrain-hd",
+    "regions": {
+      "honshu": [138.9,36.2,2250,6,769],
+      "kanto": [139.35,35.65,500,9,1025],
+      "bay": [139.77,35.56,110,12,2049]
+    },
+    "focus":[139.30,35.61],"distanceKm":174,"pitch":38,"bearing":17
+  },
+  "layers": [
+    {"id":"fuji","kind":"point","coordinate":[138.727,35.361],"offset":[35,-56],
+     "source":"https://whc.unesco.org/en/list/1418/","period":"Physical reference",
+     "narrationCue":"Mount Fuji","label":"Mount Fuji","color":"#e9bd72","at":0.5},
+    {"id":"tokyo","kind":"symbol","symbol":"city","coordinate":[139.69,35.68],"offset":[55,-30],
+     "source":"https://www.geonames.org/1850147/tokyo.html","period":"City location","status":"documented",
+     "narrationCue":"Tokyo","label":"Tokyo","legend":"City","at":1.3}
+  ]
+}

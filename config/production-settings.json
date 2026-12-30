@@ -1,0 +1,76 @@
+{
+  "camera": {
+    "enabled": true,
+    "preset": "cinematic",
+    "scaleStart": 1.04,
+    "scaleEnd": 1.12,
+    "panStart": [
+      -1,
+      0.5
+    ],
+    "panEnd": [
+      1,
+      -0.5
+    ],
+    "rotateStart": 0,
+    "rotateEnd": 0
+  },
+  "broll": {
+    "enabled": true,
+    "preset": "cinematic",
+    "scaleStart": 1.04,
+    "scaleEnd": 1.12,
+    "panStart": [
+      -1,
+      0.5
+    ],
+    "panEnd": [
+      1,
+      -0.5
+    ],
+    "rotateStart": 0,
+    "rotateEnd": 0
+  },
+  "lettering": {
+    "enabled": true,
+    "preset": "elastic",
+    "color": "#ffba76",
+    "fontSize": 96
+  },
+  "soundEffects": {
+    "enabled": false,
+    "provider": "mixed",
+    "masterVolume": 0.65,
+    "fadeInSec": 0.05,
+    "fadeOutSec": 0.15
+  },
+  "overlays": {
+    "enabled": false,
+    "provider": "mixkit",
+    "opacity": 0.2,
+    "blendMode": "screen",
+    "fadeInSec": 0.2,
+    "fadeOutSec": 0.2
+  },
+  "mediaSelection": {
+    "footageFirst": true,
+    "minimumVideoSearches": 2
+  },
+  "mapPolicy": {
+    "requireCalibration": true,
+    "preferredMode": "globe-3d",
+    "globeProfile": "blue-marble-v2"
+  },
+  "narrationSync": {
+    "enabled": true,
+    "source": "google-drive",
+    "folderName": "Narration",
+    "folderId": "LOCAL_DRIVE_ID_19",
+    "textFileName": "narration.txt",
+    "audioFileName": "narration.mp3",
+    "language": "auto",
+    "alignmentModel": "small",
+    "reviewRequired": true,
+    "duckSfxTo": 0.25
+  }
+}

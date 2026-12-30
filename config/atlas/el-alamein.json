@@ -1,0 +1,25 @@
+{
+  "id": "el-alamein",
+  "center": [30.9, 29.8],
+  "spanDegrees": 11,
+  "terrainZoom": 7,
+  "globeSeconds": 4,
+  "mapSeconds": 10,
+  "region": "Norte da África",
+  "locator":"Egito",
+  "title": "El Alamein",
+  "period": "Egito  /  1942",
+  "caption": "A cidade fica na costa mediterrânea do Egito, a oeste do delta do Nilo.",
+  "historicalSource": "https://www.awm.gov.au/collection/E84345",
+  "layers": [
+    {"kind":"region","dataset":"geography_regions_polys","names":["Western Desert"],"label":"Deserto Ocidental","color":"#95571e","dash":"10 7","at":1.8,"legend":"Deserto (aprox.)"},
+    {"kind":"region","dataset":"geography_regions_polys","names":["Nile Delta"],"label":"Delta do Nilo","color":"#2e7655","dash":"10 7","at":5.8,"legend":"Delta do Nilo (aprox.)"},
+    {"kind":"river","dataset":"rivers_lake_centerlines","names":["Nile","Rosetta Branch","Damietta Branch"],"label":"Rio Nilo","color":"#075276","at":3.4,"legend":"Curso de rio"},
+    {"kind":"point","coordinate":[28.95,30.83],"label":"El Alamein","color":"#fcbd67","at":0.3,"legend":"Localidade em 1942","source":"https://www.awm.gov.au/collection/E84345","offset":[-34,-48]},
+    {"kind":"label","coordinate":[27.75,28.62],"label":"Deserto Ocidental","color":"#ffffff","at":1.8},
+    {"kind":"label","coordinate":[30.85,28.23],"label":"Nilo","color":"#ffffff","at":3.6,"offset":[-78,12]},
+    {"kind":"label","coordinate":[33.97,29.7],"label":"Sinai","color":"#ffffff","at":6.1},
+    {"kind":"ring","coordinate":[33.96,28.54],"radius":48,"label":"Montanhas do Sinai","color":"#fff1ca","at":7.9,"offset":[-96,86]},
+    {"kind":"label","coordinate":[31,32.3],"label":"Mar Mediterrâneo","color":"#b3d9e9","at":0}
+  ]
+}

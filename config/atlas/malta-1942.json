@@ -1,0 +1,24 @@
+{
+  "id":"malta-1942",
+  "center":[14.36,35.95],
+  "spanDegrees":0.65,
+  "terrainZoom":11,
+  "globeSeconds":0,
+  "mapSeconds":8,
+  "region":"Mediterrâneo central",
+  "title":"Malta",
+  "period":"Mediterrâneo  /  1942",
+  "caption":"Durante a Segunda Guerra Mundial, o arquipélago de Malta era uma colônia britânica.",
+  "historicalSource":"https://residencymalta.gov.mt/about-malta-live/",
+  "landFile":"malta-ilhas.geojson",
+  "landSource":"https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MLT/ADM0/geoBoundaries-MLT-ADM0.geojson",
+  "landCredit":"geoBoundaries / Wikimedia Commons, MLT-ADM0-38034468, referência 2010, domínio público segundo o catálogo gbOpen.",
+  "terrainColors":["#c4bd93","#afa87f","#a29373","#ccc3aa"],
+  "layers":[
+    {"kind":"territory","file":"malta-ilhas.geojson","source":"https://residencymalta.gov.mt/about-malta-live/","period":"1942","label":"Colônia de Malta","legend":"Colônia britânica","color":"#a74737","dash":"9 4","at":0.3},
+    {"kind":"label","coordinate":[14.248,36.045],"label":"Gozo","color":"#fff3db","at":0.6},
+    {"kind":"ring","coordinate":[14.337,36.012],"offset":[70,-50],"radius":26,"label":"Comino","color":"#fff3db","at":2.6},
+    {"kind":"label","coordinate":[14.42,35.89],"label":"Malta","color":"#fff3db","at":3.7},
+    {"kind":"point","coordinate":[14.514,35.899],"offset":[48,-35],"label":"Valletta","legend":"Capital","color":"#fcbd67","at":5.4}
+  ]
+}

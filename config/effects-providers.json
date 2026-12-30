@@ -1,0 +1,11 @@
+{
+  "mixkit": {
+    "catalog": "https://mixkit.co/free-stock-video/overlay/",
+    "license": "https://mixkit.co/license/",
+    "licenseId": "Mixkit-Video-Free-License",
+    "mediaType": "overlay",
+    "integration": "catalog-navigation-item-license-check-and-reviewed-download-import",
+    "restrictedLicenseAllowed": false,
+    "originalRedistribution": false
+  }
+}

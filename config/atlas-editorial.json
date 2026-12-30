@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "colors": {
+    "side-a": "#8ecbdc",
+    "side-b": "#e39883",
+    "contested": "#e9bd72",
+    "civil": "#e1d6af",
+    "neutral": "#d4ded9"
+  },
+  "symbols": {
+    "army": {"icon": "unit-infantry", "domain": "military"},
+    "armored-unit": {"icon": "unit-armor", "domain": "military"},
+    "tank": {"icon": "tank", "domain": "military"},
+    "infantry": {"icon": "infantry", "domain": "military"},
+    "artillery": {"icon": "artillery", "domain": "military"},
+    "military-base": {"icon": "fortification", "domain": "military"},
+    "ammo-depot": {"icon": "depot", "domain": "military"},
+    "airfield": {"icon": "airfield", "domain": "military"},
+    "city": {"icon": "city", "domain": "civil"},
+    "bridge": {"icon": "bridge", "domain": "civil"},
+    "rail-station": {"icon": "rail", "domain": "civil"},
+    "refinery": {"icon": "refinery", "domain": "civil"},
+    "power-plant": {"icon": "power", "domain": "civil"},
+    "forest": {"icon": "forest", "domain": "civil"}
+  },
+  "lines": {
+    "railway": {"color": "#efe0ac", "dash": "3 7", "width": 4},
+    "road": {"color": "#eae4d5", "dash": "", "width": 4},
+    "gas-pipeline": {"color": "#8ecbc5", "dash": "12 5 2 5", "width": 4},
+    "front": {"color": "#f1ba6b", "dash": "17 8", "width": 5},
+    "boundary": {"color": "#d6ded8", "dash": "", "width": 2.4}
+  },
+  "defaultRevealFrames": 18
+}

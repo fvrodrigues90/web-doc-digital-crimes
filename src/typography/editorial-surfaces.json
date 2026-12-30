@@ -1,0 +1,11 @@
+{
+  "navy": "#12243A",
+  "light": "#DCDDD1",
+  "navyBorder": "#627C92",
+  "lightBorder": "#6B7568",
+  "ink": "#26332E",
+  "insetX": 64,
+  "insetY": 40,
+  "radius": 30,
+  "strokeWidth": 3
+}

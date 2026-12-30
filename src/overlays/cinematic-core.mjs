@@ -1,0 +1,4 @@
+export const cinematicEffectTypes=['camera-shake','dust','water-spray','vignette','light-pulse'];
+export function effectEnvelope(cue,frame){if(frame<cue.fromFrame||frame>=cue.toFrame)return 0;return Math.max(0,Math.min(1,(frame-cue.fromFrame+1)/8,(cue.toFrame-frame)/12))*(cue.intensity??.3);}
+export function cinematicState(cues,frame){const state=Object.fromEntries(cinematicEffectTypes.map(k=>[k,0]));for(const cue of cues||[])if(cinematicEffectTypes.includes(cue.type))state[cue.type]=Math.min(.6,state[cue.type]+effectEnvelope(cue,frame));const shake=state['camera-shake'];return {...state,x:shake?shake*(Math.sin(frame*2.17)*2.8+Math.sin(frame*.81)*1.3):0,y:shake?shake*Math.sin(frame*1.73)*2.3:0,rotate:shake?shake*Math.sin(frame*.63)*.09:0};}
+export function cinematicCueErrors(cue){return !cinematicEffectTypes.includes(cue?.type)||!Number.isFinite(cue.intensity)||cue.intensity<0||cue.intensity>.6?['Screen effects need a supported type and intensity 0..0.6']:[];}

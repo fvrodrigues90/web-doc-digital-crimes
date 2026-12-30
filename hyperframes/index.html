@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <title>Teste de renderização Last Perspective</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      body { margin: 0; }
+      #production-test {
+        box-sizing: border-box;
+        padding: 144px;
+        background: #0f2635;
+        color: #f6f1e8;
+        font: bold 96px Arial, sans-serif;
+      }
+      h1 { font: inherit; margin: 0 0 40px; }
+      p { color: #a0dfd8; font-size: 48px; margin: 0; }
+      #progress {
+        background: #f5bc7d;
+        height: 10px;
+        margin-top: 58px;
+        width: 640px;
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="production-test" data-composition-id="production-test"
+      data-start="0" data-duration="3" data-width="1920" data-height="1080">
+      <h1>Teste de produção</h1>
+      <p>HyperFrames e GSAP</p>
+      <div id="progress" class="clip" data-start="0" data-duration="3" data-track-index="0"></div>
+    </main>
+    <script>
+      const timeline = gsap.timeline({ paused: true });
+      timeline.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: 3, ease: "none" });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["production-test"] = timeline;
+    </script>
+  </body>
+</html>

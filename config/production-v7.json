@@ -1,0 +1,74 @@
+{
+  "workflowVersion": 7,
+  "progressiveGraphics": true,
+  "sceneLibrary": {
+    "enabled": true,
+    "videosFolderId": "LOCAL_DRIVE_ID_19",
+    "imagesFolderId": "LOCAL_DRIVE_ID_19",
+    "lookupMaxAgeMinutes": 15
+  },
+  "cinematicDirector": {
+    "enabled": true,
+    "humanOpening": true,
+    "maxShotSec": 8,
+    "maxSamePerspectiveRun": 2,
+    "eyeHeightMeters": 1.65,
+    "humanStyle": "photorealistic",
+    "allowStylizedPOV": false,
+    "anonymousPeople": true,
+    "groundedDrama": true,
+    "visualPriority": [
+      "video",
+      "animation",
+      "image"
+    ]
+  },
+  "mediaQuality": {
+    "enabled": true,
+    "minimumFullFrameHeight": 1080,
+    "maxUpscale": 1.2,
+    "requireVisualReview": true,
+    "allowGeneratedNearHD": true
+  },
+  "soundDirector": {
+    "enabled": true,
+    "ambienceGain": 0.14,
+    "impactGain": 0.22,
+    "musicGain": 0.1,
+    "duckAmbienceTo": 0.4,
+    "duckImpactTo": 0.35,
+    "duckMusicTo": 0.2,
+    "attackFrames": 4,
+    "releaseFrames": 12,
+    "continuityCrossfadeFrames": 12
+  },
+  "soundEffects": {
+    "enabled": true,
+    "provider": "original",
+    "masterVolume": 0.45,
+    "fadeInSec": 0.05,
+    "fadeOutSec": 0.15
+  },
+  "release": 9,
+  "screenEffects": {
+    "enabled": true,
+    "maxIntensity": 0.6
+  },
+  "typography": {
+    "enabled": true,
+    "tone": "documentary",
+    "respectLegacySizes": false,
+    "surface": "auto"
+  },
+  "atmosphere": {
+    "enabled": true,
+    "preset": "auto",
+    "intensity": 0.2,
+    "quality": "balanced"
+  },
+  "soundtrack": {
+    "folderId": "INSIRA_ID_DA_PASTA_SOUNDTRACK",
+    "folderName": "Soundtrack",
+    "loopShortTrack": false
+  }
+}

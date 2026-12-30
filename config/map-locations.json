@@ -1,0 +1,66 @@
+{
+  "coordinateOrder": "longitude,latitude",
+  "datum": "WGS84",
+  "places": [
+    {
+      "id": "banda-aceh",
+      "name": "Banda Aceh",
+      "coordinate": [
+        95.3175,
+        5.55
+      ],
+      "coordinateSource": "https://en.wikipedia.org/?curid=1327826",
+      "contextSource": "https://nctr.pmel.noaa.gov/indo_1204.html",
+      "referenceType": "city-reference-not-tsunami-measurement",
+      "checkedAt": "2026-11-16T19:58:40.793810+00:00"
+    },
+    {
+      "id": "cuddalore",
+      "name": "Cuddalore",
+      "coordinate": [
+        79.75,
+        11.75
+      ],
+      "coordinateSource": "https://en.wikipedia.org/?curid=1189997",
+      "contextSource": "https://www.adrc.asia/publications/TS2004000147/Home.php",
+      "referenceType": "city-reference-not-tsunami-measurement",
+      "checkedAt": "2026-11-16T19:58:40.793824+00:00"
+    },
+    {
+      "id": "galle",
+      "name": "Galle",
+      "coordinate": [
+        80.21555556,
+        6.03277778
+      ],
+      "coordinateSource": "https://en.wikipedia.org/?curid=426566",
+      "contextSource": "https://www.adrc.asia/publications/TS2004000147/Home.php",
+      "referenceType": "city-reference-not-tsunami-measurement",
+      "checkedAt": "2026-11-16T19:58:40.793828+00:00"
+    },
+    {
+      "id": "hafun",
+      "name": "Hafun",
+      "coordinate": [
+        51.26666667,
+        10.41666667
+      ],
+      "coordinateSource": "https://en.wikipedia.org/?curid=1357701",
+      "contextSource": "https://www.un.int/somalia/fr/news/houses-be-built-tsunami-survivors-irin",
+      "referenceType": "city-reference-not-tsunami-measurement",
+      "checkedAt": "2026-11-16T19:58:40.793830+00:00"
+    },
+    {
+      "id": "patong",
+      "name": "Patong",
+      "coordinate": [
+        98.29833333,
+        7.89305556
+      ],
+      "coordinateSource": "https://en.wikipedia.org/?curid=1086789",
+      "contextSource": "https://nctr.pmel.noaa.gov/sumatra20041226.html",
+      "referenceType": "city-reference-not-tsunami-measurement",
+      "checkedAt": "2026-11-16T19:58:40.793832+00:00"
+    }
+  ]
+}

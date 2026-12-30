@@ -1,0 +1,7 @@
+{
+  "scenes": [
+    {"id":"scene-1","kind":"low-poly","startSec":0,"durationSec":10,"headline":"Coastal flooding render test","detail":"Synthetic geometry and frame-driven camera","intensityStart":0,"intensityEnd":0.3333333333333333,"cameraStart":[18,14,25],"cameraEnd":[15,12,22],"lookAt":[0,1.6,0],"fallbackReason":"Procedural test scene for verifying Full HD rendering and frame timing."},
+    {"id":"scene-2","kind":"low-poly","startSec":10,"durationSec":10,"headline":"Coastal flooding render test","detail":"Synthetic geometry and frame-driven camera","intensityStart":0.3333333333333333,"intensityEnd":0.6666666666666666,"cameraStart":[18,14,25],"cameraEnd":[15,12,22],"lookAt":[0,1.6,0],"fallbackReason":"Procedural test scene for verifying Full HD rendering and frame timing."},
+    {"id":"scene-3","kind":"low-poly","startSec":20,"durationSec":10,"headline":"Coastal flooding render test","detail":"Synthetic geometry and frame-driven camera","intensityStart":0.6666666666666666,"intensityEnd":1,"cameraStart":[18,14,25],"cameraEnd":[15,12,22],"lookAt":[0,1.6,0],"fallbackReason":"Procedural test scene for verifying Full HD rendering and frame timing."}
+  ]
+}

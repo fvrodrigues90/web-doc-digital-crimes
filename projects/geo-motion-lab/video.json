@@ -1,0 +1,19 @@
+{
+  "id": "geo-motion-lab",
+  "title": "Globe and marker synchronization test",
+  "durationSec": 12,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "language": "en",
+  "simulation": "subduction",
+  "style": "documentary",
+  "textOverlay": true,
+  "audio": {
+    "narrationPath": null,
+    "musicPath": null
+  },
+  "disclaimer": "Technical fixture illustrating geographic label placement.",
+  "productionProfile": "technical-test",
+  "durationMode": "fixed"
+}

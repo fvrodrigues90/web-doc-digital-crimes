@@ -1,0 +1,4 @@
+{
+  "provider": "OpenAI image generation",
+  "enabled": true
+}

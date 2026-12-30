@@ -1,0 +1,1 @@
+export function layoutMapLabels<T extends {x:number;y:number;label:string;preferredOffset?:number[]}>(anchors:T[],options:{width:number;height:number;minY?:number;maxY?:number;padding?:number}):(T&{lines:string[];box:{x:number;y:number;w:number;h:number}})[];
