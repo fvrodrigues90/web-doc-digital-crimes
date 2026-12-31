@@ -42,7 +42,7 @@ function panel(x,y,z,w,h,map,p,ry=0){
 const rng=i=>{let a=sin(i*425.31+16.42)*129526;return a-Math.floor(a)}
 const [ui,tex]=canvas(1600,900)
 const head=group(0,1.51,-.286),arms=[],keys=[],eyes=[]
-let hat,scarf,mouth,screen,clock,blink
+let hood,hat,scarf,mouth,screen,clock,blink
 const glow=flat(0xffdb8e)
 function office(){
  scene.add(new T.HemisphereLight(0xc8dfef,0x9994a2,1.28))
@@ -154,7 +154,7 @@ function computer(){
  }
  egg(-.459,.828,.143,.055,.035,.097,0x131e28)
 }
-const solid=flat(ink),ivory=flat(cream)
+const hoodEye=flat(0x8badae),solid=flat(ink),ivory=flat(cream)
 function limb(){
  let o=mesh(new T.CylinderGeometry(1,1,1,24),flat(0x1c2831),0,0,0,scene,.082);return (a,b,r)=>{
  o.position.lerpVectors(a,b,.5);o.scale.set(r,a.distanceTo(b),r)
@@ -168,6 +168,27 @@ async function actor(){
  const map=new T.Texture(img);map.colorSpace=T.SRGBColorSpace;map.needsUpdate=true
  hat=panel(0,.251,.247,1.024,.576,map,head)
  egg(0,0,0,.265,.239,.251,ivory,head,.057)
+ hood=group(0,0,0,head)
+ // Flared cloth silhouette around the original head, with a raised front seam.
+ const fabric=new T.SphereGeometry(1,48,32),v=fabric.attributes.position
+ for(let i=0;i<v.count;i++){
+  const y=v.getY(i),z=v.getZ(i)
+  v.setXYZ(i,v.getX(i)*(1+.34*Math.max(0,-y)),y+.12*Math.pow(Math.max(0,y),9),z+.09*y)
+ }
+ mesh(fabric,flat(0x172431),0,.042,-.021,hood,.025).scale.set(.358,.368,.32)
+ for(let side of [-1,1]){
+  const pts=[]
+  for(let i=0;i<=22;i++){
+   const u=i/22
+   pts.push(new V(side*.312*Math.sin(u*2.35),.277-.515*u,.211-.11*Math.sin(u*2.35)+.025*u))
+  }
+  wire(pts,.012,flat(0x496076),hood)
+  rod(new V(side*.098,-.242,.168),new V(side*.059,-.42,.132),.009,flat(0x7d989d),hood)
+ }
+
+ egg(0,-.012,.065,.288,.267,.229,flat(0x364a59),hood)
+ egg(0,-.022,.076,.269,.24,.222,flat(0x03080d),hood)
+ egg(0,-.233,-.03,.24,.109,.206,flat(0x111923),hood)
  for(let side of [-1,1]){
  let eye=egg(side*.086,0,.23,.027,.049,.014,solid,head)
  let brow=egg(0,0,0,.049,.008,.012,solid,head)
@@ -210,10 +231,15 @@ function perform(t,actor){
  hat.rotation.y=yaw;hat.rotation.z=.026*sin(t*2.16)
  hat.position.set(.25*sin(yaw),.282,.25*Math.cos(yaw))
  const blink=actor?.blink??Math.min(1,...[1.3,4.73,6.1,8.36,11.3,14.25,16.1,18.78,20.59,22.21].map(b=>.055+Math.abs(t-b)*11))
+ const hidden=actor?.role==='hooded'
+ hood.visible=hidden
+ hat.visible=scarf.visible=!hidden
  const gx=-.106+.056*sin(t*3.3)+.106*notice+face.x*.004
  for(const {eye,brow,side} of eyes){
  let a=gx+side*.346,y=-.022-face.y*.0017+.009*sin(4.4*t)
- eye.position.set(.255*sin(a),y,.246*Math.cos(a));eye.rotation.y=a;eye.scale.y=.047*blink*face.lid
+ eye.position.set(.255*sin(a),y,.246*Math.cos(a));if(hidden)eye.position.set(.286*sin(a),y,.076+.222*Math.cos(a))
+ eye.material=hidden?hoodEye:solid
+ eye.rotation.y=a;eye.scale.y=.047*blink*face.lid
  brow.position.set(.252*sin(a),y+.079-.0016*(side<0?face.left:face.right),.249*Math.cos(a));brow.rotation.set(0,a,-(side<0?face.slopeL:face.slopeR)*.021,'YXZ')
  }
  for(let i=0;i<mouth.length;i++){

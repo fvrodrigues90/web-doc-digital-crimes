@@ -3,6 +3,7 @@ import {actingAt,expression,hands} from './performance.mjs'
 export function host(t,pose='inspect',options){
  const p=options?.sample?.state??(options?actingAt(t,{motion:pose,...options}):null)
  if(p)pose=({link:'point',recoil:'present'})[p.motion]??p.motion
+ const hood=options?.role==='hooded'
  const s=Math.sin, ink='#151b20',paper='#fff5dd',red='#eb372b'
  const bob=4*(options?.sample?.breath??s(t*3.5)),blink=options?.sample?.blink??Math.min(1,Math.abs(t%3.3-2.67)*12+.06)
  const gaze=pose==='inspect'?21:29
@@ -22,9 +23,12 @@ export function host(t,pose='inspect',options){
 `}
  <path d="M229 395 Q192 450 194 571 Q254 599 334 562 Q333 454 298 395Z"/>
  <path d="M237 478 L236 545 M255 547 L290 541" stroke="#445156" fill="none" stroke-width="6"/>
- <path d="M212 386 Q179 400 104 ${391+bob*3} L128 415 L83 ${440+bob*3} Q168 443 228 405" fill="${red}"/>
+ ${hood?'<path d="M222 417 L247 497 M305 411 L288 502" stroke="#657987" stroke-width="6"/>':`<path d="M212 386 Q179 400 104 ${391+bob*3} L128 415 L83 ${440+bob*3} Q168 443 228 405" fill="${red}"/>`}
  <g transform="translate(${p?.lean??0} ${bob+(p?.nod??0)}) rotate(${s(t*1.87)*2+(p?.face.tilt??0)} 250 365)">
- <path d="M208 365 Q273 376 313 360 L324 405 L267 466 L201 408Z" fill="${red}"/>
+ ${hood?`<path d="M86 399 Q112 358 104 259 Q106 113 236 88 Q365 68 413 207 Q433 338 451 389 L340 445 L204 441Z" fill="#0c1019" stroke="#4a6472"/>
+ <path d="M145 305 Q150 202 264 170 Q386 194 389 303 Q373 400 267 407 Q165 404 145 305" fill="#03080e" stroke="#243543"/>
+ <path d="M134 262 Q153 135 260 121 M390 358 L342 398" stroke="#304655" fill="none" stroke-width="7"/>
+ <g transform="translate(${p?.face.x??0} ${302+(p?.face.y??0)}) scale(1 ${blink})" fill="#8badae" stroke="none"><ellipse cx="224" rx="10" ry="22"/><ellipse cx="312" rx="10" ry="22"/></g>`:`<path d="M208 365 Q273 376 313 360 L324 405 L267 466 L201 408Z" fill="${red}"/>
  <path d="M222 407l48 22 27-25" fill="none" stroke="#992320" stroke-width="7"/>
  <path d="M132 225 C103 330 167 405 276 402 C372 402 421 327 381 215Z" fill="${paper}"/>
  <path d="M134 251 Q215 290 389 250 L389 229 L130 230Z" fill="#e5cda8" stroke="none"/>
@@ -39,6 +43,6 @@ export function host(t,pose='inspect',options){
  <path d="M45 127 C108 202 182 163 283 175 C382 184 415 210 484 128 C483 242 389 254 282 241 C166 226 62 266 45 127Z" fill="${red}"/>
  <path d="M79 188 C175 236 319 175 448 208 C363 260 148 244 79 188Z" fill="#981d20" stroke-width="7"/>
  <path d="M113 186Q193 169 280 186" stroke="#ff8061" stroke-width="6" fill="none"/>
- </g></g>
+ </g>`}</g>
  ${limbs?.front??`<g transform="translate(${x} ${y})">${prop}</g>`}</g>`
 }

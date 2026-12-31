@@ -41,3 +41,9 @@ const pose = manager.sample(30)
 Passe beats ao renderizador 2D ou defina PERFORMANCE_SCRIPT com o caminho do roteiro ou do plano antes de executar scripts/office.mjs. O escritório 3D aproveita o rosto, a fala, a visibilidade e a respiração. Os braços continuam com a coreografia do teclado. O GLB é uma exportação independente.
 
 Para reconstruir a biblioteca após editar as poses ou as [regras de seleção](../src/digital/context.mjs), rode `npm run character:export` com as dependências do projeto, Chrome (ou CHROME_BIN) e FFmpeg disponíveis. Execute `node --test tests/character-manager.test.mjs` para verificar o resultado.
+
+## Elenco em 2D e 3D
+
+O apresentador de chapéu vermelho usa o papel padrão `host`. Para um personagem anônimo, defina `"role": "hooded"` no trecho de beats. A escolha é editorial. Ela preserva o corpo, o movimento e a escala do apresentador, troca o figurino por um capuz escuro e oculta o rosto. O escritório aplica o figurino pelo mesmo campo em sample. As expressões não passam de um papel para outro.
+
+Para grupos em 2D, use `manager.svg(frame, 0)`, `manager.svg(frame, 1)` e assim por diante, cada um em sua posição. Os índices deslocam as piscadas e a respiração sem deslocar a fala ou a marcação de tempo. Reserve o capuz para dramatizações e mantenha o apresentador identificável como narrador da investigação.

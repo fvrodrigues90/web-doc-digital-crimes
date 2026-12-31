@@ -67,6 +67,8 @@ export class CharacterPerformanceManager {
   for(const [index,beat] of beats.entries()){
    const from=Math.round(beat.startSec*30),to=Math.round((beat.startSec+beat.durationSec)*30)
    const prior=this.cues.at(-1)
+   const role=beat.role??'host'
+   if(!['host','hooded'].includes(role))throw Error('Unknown character role at beat '+index)
    if(![beat.startSec,beat.durationSec].every(Number.isFinite)||from<0||from<(prior?.to??0)||from>=to)throw Error('Overlapping or invalid beat '+index)
    const text=beat.narration||beat.visual||''
    const choice=infer(text,this.cues)
@@ -85,8 +87,8 @@ export class CharacterPerformanceManager {
    if(beat.dialogue&&!speech.length)choice.review.push('Missing speech timings. Mouth at rest.')
    if(beat.dialogue&&!beat.visemes&&speech.length)choice.review.push('Approximate mouth shapes from word timings.')
    if(hold!==undefined&&hold+moves[motion].frames[0]+moves[motion].frames[2]>to-from-start)choice.review.push('Hold exceeds beat. Check gesture cut.')
-   const previous=prior?.visible&&prior.to===from?poseAt(prior,from-1).state.face:facial('neutral')
-   this.cues.push({index,from,to,visible,motion,emotion,intensity,start,hold,look,previous,speech,
+   const previous=prior?.visible&&prior.role===role&&prior.to===from?poseAt(prior,from-1).state.face:facial('neutral')
+   this.cues.push({index,role,from,to,visible,motion,emotion,intensity,start,hold,look,previous,speech,
     reason:manual.motion||manual.emotion?'manual':choice.term,variation:!manual.motion&&choice.variation,
     review:choice.review,refs:references(motion,emotion),camera:moves[motion].shot})
   }
@@ -94,10 +96,17 @@ export class CharacterPerformanceManager {
  sample(frame){
   if(!Number.isInteger(frame)||frame<0)throw Error('Expected an absolute non-negative frame')
   const p=this.cues.find(c=>frame>=c.from&&frame<c.to)
-  return p?.visible?poseAt(p,frame):null
+  return p?.visible?{...poseAt(p,frame),role:p.role}:null
  }
- svg(frame){
+ svg(frame,member=0){
+  if(!Number.isSafeInteger(member)||member<0)throw Error('Invalid cast index')
   const actor=this.sample(frame)
-  return actor?host(frame/30,actor.motion,{sample:actor,speech:actor.mouth}):''
+  // Keep the anatomy, camera cue and acting interval. Offset only idle movement.
+  if(actor&&member){
+   const phase=frame+member*37
+   actor.blink=Math.min(1,.07+Math.abs((phase%109)-91)*.35)
+   actor.breath=Math.sin(phase*Math.PI/53)
+  }
+  return actor?host(frame/30,actor.motion,{sample:actor,role:actor.role,speech:actor.mouth}):''
  }
 }
