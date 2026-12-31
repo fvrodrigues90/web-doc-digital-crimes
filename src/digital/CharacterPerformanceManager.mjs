@@ -88,7 +88,7 @@ export class CharacterPerformanceManager {
    if(beat.dialogue&&!beat.visemes&&speech.length)choice.review.push('Approximate mouth shapes from word timings.')
    if(hold!==undefined&&hold+moves[motion].frames[0]+moves[motion].frames[2]>to-from-start)choice.review.push('Hold exceeds beat. Check gesture cut.')
    const previous=prior?.visible&&prior.role===role&&prior.to===from?poseAt(prior,from-1).state.face:facial('neutral')
-   this.cues.push({index,role,from,to,visible,motion,emotion,intensity,start,hold,look,previous,speech,
+   this.cues.push({index,direction:beat.direction,role,from,to,visible,motion,emotion,intensity,start,hold,look,previous,speech,
     reason:manual.motion||manual.emotion?'manual':choice.term,variation:!manual.motion&&choice.variation,
     review:choice.review,refs:references(motion,emotion),camera:moves[motion].shot})
   }
@@ -96,7 +96,7 @@ export class CharacterPerformanceManager {
  sample(frame){
   if(!Number.isInteger(frame)||frame<0)throw Error('Expected an absolute non-negative frame')
   const p=this.cues.find(c=>frame>=c.from&&frame<c.to)
-  return p?.visible?{...poseAt(p,frame),role:p.role}:null
+  return p?.visible?{...poseAt(p,frame),role:p.role,direction:p.direction?{...p.direction,phase:(frame-p.from)/Math.max(1,p.to-p.from-1)}:undefined}:null
  }
  svg(frame,member=0){
   if(!Number.isSafeInteger(member)||member<0)throw Error('Invalid cast index')

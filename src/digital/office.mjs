@@ -1,9 +1,12 @@
+import {roomFor,shotView,gesture} from './shot-design.mjs'
+import {display} from './displays.mjs'
+import {buildSet} from './sets.mjs'
 import {officeExpression} from './acting.mjs'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {host} from './host.mjs'
 import {monitor} from './monitor.mjs'
-import {shot,events,handAt,ease,rows} from './desk-timing.mjs'
+import {shot,events,ease,rows} from './desk-timing.mjs'
 const V=T.Vector3,pi=Math.PI,sin=Math.sin
 const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
 R.setSize(1920,1080);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap
@@ -218,13 +221,16 @@ async function actor(){
  arms.push({g,side,upper:limb(),lower:limb(),joint:egg(0,0,0,.043,.043,.043,flat(0x1c2831))})
  }
 }
-function perform(t,actor){
+function perform(t,actor,d,u){
+ const action=d?.action??'type'
  const face={...(actor?.state.face??officeExpression(Math.round(t*30)))}
  if(actor?.mouth==='wide')Object.assign(face,{open:8,curve:2})
  if(actor?.mouth==='closed')Object.assign(face,{open:0,curve:0})
  if(actor?.mouth==='round')Object.assign(face,{open:10,curve:0})
  const nod=.011*(actor?.breath??sin(4.5*t))+.006*sin(10*t),notice=ease((t-16.38)/.61)-ease((t-20.31)/.59)
  head.position.set(.012*sin(t*2),1.494+nod+.049*notice,-.245+.017*sin(t*2.1)-.073*notice)
+ if(action==='recoil')head.position.z-=.096*ease((u-.37)*5)
+ if(action==='read')head.position.z+=.06*ease(u)
  const yaw=Math.atan2(cam.position.x-head.position.x,cam.position.z-head.position.z)
 
  head.rotation.set(.028+.022*sin(t*3.8)-.097*notice,0,.025*sin(1.82*t)-face.tilt*pi/180,'YXZ')
@@ -240,22 +246,25 @@ function perform(t,actor){
  eye.position.set(.255*sin(a),y,.246*Math.cos(a));if(hidden)eye.position.set(.286*sin(a),y,.076+.222*Math.cos(a))
  eye.material=hidden?hoodEye:solid
  eye.rotation.y=a;eye.scale.y=.047*blink*face.lid
- brow.position.set(.252*sin(a),y+.079-.0016*(side<0?face.left:face.right),.249*Math.cos(a));brow.rotation.set(0,a,-(side<0?face.slopeL:face.slopeR)*.021,'YXZ')
+ brow.material=hidden?hoodEye:solid
+ brow.position.set(.252*sin(a),y+.079-.0016*(side<0?face.left:face.right),.249*Math.cos(a));if(hidden)brow.position.z=.076+.225*Math.cos(a);brow.rotation.set(0,a,-(side<0?face.slopeL:face.slopeR)*.021,'YXZ')
  }
  for(let i=0;i<mouth.length;i++){
   const u=i/7-1,x=.185*sin(gx)+u*.036,y=-.117-face.curve*.0017*(1-u*u)
-  mouth[i].position.set(x,y,.251*Math.sqrt(1-(x/.265)**2-(y/.239)**2))
+  mouth[i].material=hidden?hoodEye:solid
+ mouth[i].position.set(x,y,hidden?.076+.226*Math.sqrt(1-(x/.269)**2-((y+.022)/.24)**2):.251*Math.sqrt(1-(x/.265)**2-(y/.239)**2))
  }
+ mouth.open.material=hidden?hoodEye:solid
  mouth.open.visible=face.open>5
- mouth.open.position.set(.185*sin(gx),-.117-face.curve*.0013,.221)
+ mouth.open.position.set(.185*sin(gx),-.117-face.curve*.0013,hidden?.287:.221)
  mouth.open.scale.y=.00155*face.open
  scarf.rotation.z=.027*sin(5*t)
  for(const {g,x,z} of keys){
- let n=events.find(e=>Math.abs(e.time-t)<.095&&Math.abs(e.x-x)<.001&&Math.abs(e.z-z)<.001)
- g.position.y=.86-(n?.009*ease(1-Math.abs(n.time-t)/.095):0)
+ let n=action==='type'&&events.find(e=>Math.abs(e.time-t)<.095&&Math.abs(e.x-x)<.001&&Math.abs(e.z-z)<.001)
+ g.position.y=.86-(action==='enter'&&Math.abs(x+.2385)<.001&&Math.abs(z-.186)<.001?.009*gesture(action,u,t,-1).press:0)-(n?.009*ease(1-Math.abs(n.time-t)/.095):0)
  }
  for(const {side,g,upper,lower,joint} of arms){
- const h=handAt(t,side)
+ const h=gesture(action,u,t,side)
  g.position.set(h.x,.879+h.lift-.009*h.press,h.z)
  const wrist=new V(g.position.x+side*.04,g.position.y+.054,g.position.z-.114)
  const shoulder=new V(side*.128,1.145+nod,-.298)
@@ -263,9 +272,9 @@ function perform(t,actor){
  upper(shoulder,elbow,.041);lower(elbow,wrist,.036);joint.position.copy(elbow)
  }
 }
-function locate(f){
+function locate(f,d,phase){
  let [k,u]=shot(f),t=f/30
- const [pos,target,fov]=[
+ const [pos,target,fov]=d?.camera?shotView(d.camera,phase):[
  [[2.42-.73*u,1.75-.24*u,2.95-1.96*u],[0,1.07+.321*u,-.057],41-1.1*u],
  [[.291-.222*u,1.494+.022*u,.596],[-.008,1.561,-.244],54-7*u],
  [[.513-.82*u,1.152+.15*u,.52+.018*u],[.04-.08*u,.922,.159],46.5],
@@ -276,14 +285,30 @@ function locate(f){
  cam.position.set(...pos);cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(...target)
 }
 let actorParts=[]
+const rooms={}
+function ensureRoom(name){
+ if(!rooms[name]){
+  const start=scene.children.length
+  if(name==='office'){office();props()}
+  else buildSet(name,{T,box,rod,put,flat,wire,mesh,V,scene,rng})
+  rooms[name]=scene.children.slice(start)
+ }
+ for(const [key,objects] of Object.entries(rooms))for(const o of objects)o.visible=key===name
+}
 window.setup=async()=>{
- office();props();computer()
+ computer()
  const first=scene.children.length
  await actor()
  actorParts=[head,...scene.children.slice(first)]
 }
-window.frame=(f,actor)=>{
- for(const part of actorParts)part.visible=actor!==false
- locate(f);perform(f/30,actor||null);monitor(ui,f/30);tex.needsUpdate=true;R.render(scene,cam)
+window.frame=(f,actor,d=actor?.direction)=>{
+ const u=d?.phase??0
+ ensureRoom(roomFor(actor?.role,d?.room))
+ for(const part of actorParts)part.visible=true
+ locate(f,d,u);perform(f/30,actor||null,d,u)
+ if(d?.insert||actor===false)for(const part of actorParts)part.visible=false
+ if(d?.layout)display(ui,d,u)
+ else monitor(ui,f/30)
+ tex.needsUpdate=true;R.render(scene,cam)
  return R.domElement.toDataURL('image/jpeg',.968).split(',')[1]
 }

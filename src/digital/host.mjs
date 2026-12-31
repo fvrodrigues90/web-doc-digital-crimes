@@ -28,7 +28,7 @@ export function host(t,pose='inspect',options){
  ${hood?`<path d="M86 399 Q112 358 104 259 Q106 113 236 88 Q365 68 413 207 Q433 338 451 389 L340 445 L204 441Z" fill="#0c1019" stroke="#4a6472"/>
  <path d="M145 305 Q150 202 264 170 Q386 194 389 303 Q373 400 267 407 Q165 404 145 305" fill="#03080e" stroke="#243543"/>
  <path d="M134 262 Q153 135 260 121 M390 358 L342 398" stroke="#304655" fill="none" stroke-width="7"/>
- <g transform="translate(${p?.face.x??0} ${302+(p?.face.y??0)}) scale(1 ${blink})" fill="#8badae" stroke="none"><ellipse cx="224" rx="10" ry="22"/><ellipse cx="312" rx="10" ry="22"/></g>`:`<path d="M208 365 Q273 376 313 360 L324 405 L267 466 L201 408Z" fill="${red}"/>
+ ${expression(p?.face??{x:0,y:0,lid:1,left:0,right:0,slopeL:4,slopeR:-4,open:0,curve:0},blink,options?.speech).replaceAll("#151b20","#b3d7cf")}`:`<path d="M208 365 Q273 376 313 360 L324 405 L267 466 L201 408Z" fill="${red}"/>
  <path d="M222 407l48 22 27-25" fill="none" stroke="#992320" stroke-width="7"/>
  <path d="M132 225 C103 330 167 405 276 402 C372 402 421 327 381 215Z" fill="${paper}"/>
  <path d="M134 251 Q215 290 389 250 L389 229 L130 230Z" fill="#e5cda8" stroke="none"/>

@@ -47,3 +47,21 @@ Para reconstruir a biblioteca após editar as poses ou as [regras de seleção](
 O apresentador de chapéu vermelho usa o papel padrão `host`. Para um personagem anônimo, defina `"role": "hooded"` no trecho de beats. A escolha é editorial. Ela preserva o corpo, o movimento e a escala do apresentador, troca o figurino por um capuz escuro e oculta o rosto. O escritório aplica o figurino pelo mesmo campo em sample. As expressões não passam de um papel para outro.
 
 Para grupos em 2D, use `manager.svg(frame, 0)`, `manager.svg(frame, 1)` e assim por diante, cada um em sua posição. Os índices deslocam as piscadas e a respiração sem deslocar a fala ou a marcação de tempo. Reserve o capuz para dramatizações e mantenha o apresentador identificável como narrador da investigação.
+
+## Variação de cenas
+
+Em cada trecho de beats, informe direction para dirigir a câmera, a ação e a tela. O comando npm run character:plan gera shotReview com os índices dos trechos que repetem camera, layout ou composition no episódio, mesmo quando os planos não são consecutivos. Revise esses avisos pelo contexto da fala. A verificação compara as marcações fornecidas no roteiro e não analisa pixels.
+
+```json
+{
+  "beats": [
+    {"startSec":0,"durationSec":3,"role":"host","acting":{"motion":"scan","emotion":"focus"},"direction":{"camera":"records","action":"read","room":"lab","insert":true,"layout":"ledger","title":"DIGITAL TRACES","items":["Request","Message","Receipt"]}},
+    {"startSec":3,"durationSec":2,"role":"host","acting":{"motion":"type","emotion":"resolve"},"direction":{"camera":"overhead","action":"enter","room":"lab"}},
+    {"startSec":5,"durationSec":3,"role":"hooded","acting":{"motion":"type","emotion":"focus"},"direction":{"camera":"pipes","action":"hesitate"}}
+  ]
+}
+```
+
+O apresentador pode trabalhar no escritório (office) ou na sala de arquivos (lab). O personagem encapuzado trabalha no porão (basement). Os dois usam a mesma anatomia e controles de sobrancelhas e boca.
+
+Para as cenas 3D, consulte shot-design.mjs para as posições de câmera. As ações incluem type, read, hesitate, chin, recoil e enter. Sincronize o som de Enter a 71% do intervalo entre o primeiro e o último quadro. Reserve digitação contínua para type. Use insert apenas no plano exclusivo do monitor, evitando interseção do ator com a câmera. Os layouts são document, graph, hub, ledger, timeline, chart, envelope, queue, shield e focus. Use títulos e dados do roteiro. Para uma cena 2D, use composition como identificador da composição visual. Os nomes de composição não desenham a arte automaticamente.
