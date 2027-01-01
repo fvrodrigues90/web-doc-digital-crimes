@@ -36,14 +36,13 @@ export function buildArticulatedHand({ T, parent, skinMat, outlineMat, side = -1
  // Punho arredondado conectando suavemente ao antebraço
  addPart(sph(0.029), 0, 0, 0.008, 0, 0, 0, root, 0.06).scale.set(1.12, 0.72, 1.0)
 
- // Palma anatômica afilada (estreita no punho, mais larga na arcada dos nós dos dedos)
- const palmGeo = cyl(0.039, 0.029, 0.082)
- const palm = addPart(palmGeo, 0, 0, 0.050, Math.PI / 2, 0, 0, root, 0.065)
- palm.scale.set(1.06, 1.0, 0.48)
+ // Palma anatômica afilada sem tampas planas (esfera achatada evita linha de corte nos nós dos dedos)
+ const palm = addPart(sph(0.044), 0, 0, 0.049, 0, 0, 0, root, 0.055)
+ palm.scale.set(0.95, 0.43, 1.08)
 
- // Arcada suave dos nós (MCP ridge) para unir os 4 dedos organicamente
- const ridge = addPart(sph(0.038), 0, 0.002, 0.084, 0, 0, 0, root, 0.055)
- ridge.scale.set(1.08, 0.44, 0.36)
+ // Arcada suave dos nós (MCP ridge) para unir os 4 dedos organicamente (sem contorno interno)
+ const ridge = addPart(sph(0.038), 0, 0.001, 0.084, 0, 0, 0, root, 0.0)
+ ridge.scale.set(1.06, 0.42, 0.36)
 
  // Eminência tenar (almofada muscular da base do polegar no lado -side)
  const thenar = addPart(sph(0.024), -side * 0.028, -0.007, 0.036, 0, 0, 0, root, 0.05)

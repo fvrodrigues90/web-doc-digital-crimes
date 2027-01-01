@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {existsSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {JOINT_LIMITS,handPoses,handMotions,sampleHandPose,sampleHandMotion} from '../src/digital/hands.mjs'
 
 function checkLimits(s,label){
@@ -54,4 +54,11 @@ test('Generated Hand Bible deliverables exist in design/hands/',()=>{
  for(const file of ['catalog.json','Galeria-Maos.html','Biblia-Maos.pdf']){
   assert.ok(existsSync(new URL('../design/hands/'+file,import.meta.url)),'Missing design/hands/'+file)
  }
+})
+
+test('Hand rig uses smooth spherical palm without flat-capped knuckle seam',()=>{
+ const src=readFileSync(new URL('../src/digital/hand-rig.mjs',import.meta.url),'utf8')
+ assert.ok(src.includes('sph(0.044)'),'Expected smooth spherical palm geometry')
+ assert.ok(!src.includes('palmGeo = cyl'),'Flat-capped cylinder palm creates knuckle outline seams')
+ assert.match(src,/const ridge = addPart\(sph\([^)]+\)[^;\n]*,\s*0\.0\)/,'MCP ridge should have zero inner outline')
 })
