@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
-import {JOINT_LIMITS,handPoses,handMotions,sampleHandPose,sampleHandMotion} from '../src/digital/hands.mjs'
+import {HAND_VERSION,JOINT_LIMITS,handPoses,handMotions,handAimFor,sampleHandPose,sampleHandMotion} from '../src/digital/hands.mjs'
 
 function checkLimits(s,label){
  assert.ok(s.wrist.pitch>=JOINT_LIMITS.wristPitch[0]-1e-6&&s.wrist.pitch<=JOINT_LIMITS.wristPitch[1]+1e-6,label+' wristPitch')
@@ -15,18 +15,32 @@ function checkLimits(s,label){
  assert.ok(s.thumb.oppose>=JOINT_LIMITS.thumbOppose[0]-1e-6&&s.thumb.oppose<=JOINT_LIMITS.thumbOppose[1]+1e-6,label+' thumbOppose')
 }
 
-test('Hand Bible defines 12 canonical poses (H01-H12) and 12 motions (HM01-HM12)',()=>{
+test('Hand Bible V2 defines 14 canonical poses (H01-H14) and 14 motions (HM01-HM14) with object/expression metadata',()=>{
+ assert.equal(HAND_VERSION,2)
  const poses=Object.values(handPoses),motions=Object.values(handMotions)
- assert.equal(poses.length,12)
- assert.equal(motions.length,12)
+ assert.equal(poses.length,14)
+ assert.equal(motions.length,14)
  for(const p of poses){
   assert.match(p.code,/^H\d\d$/)
+  assert.ok(p.category==='object'||p.category==='expression',p.id+' category')
+  assert.ok(Array.isArray(p.aim?.forward)&&p.aim.forward.length===3,p.id+' aim.forward')
+  assert.ok(Array.isArray(p.aim?.up)&&p.aim.up.length===3,p.id+' aim.up')
+  assert.ok(typeof p.contact==='string'&&p.contact.length>10,p.id+' contact')
+  assert.ok(typeof p.avoid==='string'&&p.avoid.length>10,p.id+' avoid')
   checkLimits(sampleHandPose(p.id),p.id)
  }
  for(const m of motions){
   assert.match(m.code,/^HM\d\d$/)
   assert.equal(m.frames.length,3)
  }
+})
+
+test('pinchMic aims forearm upward from below with dorsal outward (no broken 90deg claw)',()=>{
+ const right=handAimFor('pinchMic',-1)
+ const left=handAimFor('pinchMic',1)
+ assert.ok(right.forward[1]>0.7,'pinchMic must rise vertically upward from below chin')
+ assert.ok(right.up[0]<-0.5,'Right hand dorsal back must face outward (-X)')
+ assert.equal(left.up[0],-right.up[0],'Left hand X axis must mirror right hand')
 })
 
 test('Natural resting finger cascade curls progressively from index to pinky',()=>{
@@ -50,15 +64,17 @@ test('All hand motions stay strictly within anatomical limits across [0, 1] and 
  assert.notEqual(s1.fingers[2].mcp,s2.fingers[2].mcp,'Fingers trail dynamically during tensionRelease')
 })
 
-test('Generated Hand Bible deliverables exist in design/hands/',()=>{
+test('Generated Hand Bible V2 deliverables exist in design/hands/',()=>{
  for(const file of ['catalog.json','Galeria-Maos.html','Biblia-Maos.pdf']){
   assert.ok(existsSync(new URL('../design/hands/'+file,import.meta.url)),'Missing design/hands/'+file)
  }
 })
 
-test('Hand rig uses smooth spherical palm without flat-capped knuckle seam',()=>{
+test('Hand rig uses smooth spherical palm and decoupled wristPivot + orientArticulatedHand',()=>{
  const src=readFileSync(new URL('../src/digital/hand-rig.mjs',import.meta.url),'utf8')
  assert.ok(src.includes('sph(0.044)'),'Expected smooth spherical palm geometry')
  assert.ok(!src.includes('palmGeo = cyl'),'Flat-capped cylinder palm creates knuckle outline seams')
  assert.match(src,/const ridge = addPart\(sph\([^)]+\)[^;\n]*,\s*0\.0\)/,'MCP ridge should have zero inner outline')
+ assert.ok(src.includes('export function orientArticulatedHand'),'Expected orientArticulatedHand export')
+ assert.ok(src.includes('const wristPivot = new T.Group()'),'Expected decoupled wristPivot')
 })

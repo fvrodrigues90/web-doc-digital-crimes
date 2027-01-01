@@ -1,6 +1,6 @@
 import {roomFor,shotView,gesture,bodyPosture} from './shot-design.mjs'
-import {buildArticulatedHand,poseArticulatedHand} from './hand-rig.mjs'
-import {sampleHandMotion} from './hands.mjs'
+import {buildArticulatedHand,orientArticulatedHand,poseArticulatedHand} from './hand-rig.mjs'
+import {sampleHandMotion,handAimFor} from './hands.mjs'
 import {display} from './displays.mjs'
 import {buildSet} from './sets.mjs'
 import {officeExpression} from './acting.mjs'
@@ -290,15 +290,72 @@ function perform(t,actor,d,u){
  }
  for(const {side,g,handRig,upper,lower,joint} of arms){
   const h=gesture(action,u,t,side)
-  const isRaised=['headset','chin','holdPhone','pointScreen','openPalms','shakeTension'].includes(action)
-  const wristZ=isRaised?h.z-.09:h.z-.155
-  const wristY=.925+h.lift-.011*h.press
-  g.position.set(h.x,wristY,wristZ)
+  const isRaised=['headset','chin','holdPhone','pointScreen','openPalms','shakeTension','handsOff','recoil'].includes(action)
+  let wristZ=isRaised?h.z-.09:h.z-.155
+  let wristY=.925+h.lift-.011*h.press
+  let wristX=h.x
+  const shoulder=new V(side*.128,1.145+nod+post.headY*.6,-.298+post.torsoZ)
+  let elbow=new V(side*(.245+.037*sin(4*t+side)),.943+h.lift*.61,-.112+.31*(h.z-.19)+post.torsoZ*.6)
+  // Default: neutral desk orientation on root
+  handRig.root.quaternion.identity()
+
+  if(action==='headset'&&side===-1){
+   // Anchor right hand directly beneath Red's actual headset boom stem behind the foam capsule!
+   const a=ease(u/.26)
+   const restW=new V(-.16,.937,-.045),restE=new V(-.245,.95,-.13)
+   const pinchPt=new V(-.145,-.130,.245).applyEuler(head.rotation).add(head.position)
+   const adj=.005*sin(t*4.5)*a
+   const targetW=pinchPt.clone().add(new V(-.055+adj,-.128,-.072))
+   const targetE=new V(-.285,.995,-.055+post.torsoZ*.5)
+   const w=restW.lerp(targetW,a)
+   wristX=w.x;wristY=w.y;wristZ=w.z
+   elbow=restE.lerp(targetE,a)
+   orientArticulatedHand(handRig,handAimFor('pinchMic',-1),a)
+  }else if(action==='chin'&&side===1){
+   // Anchor left hand cleanly beneath Red's chin contour
+   const a=ease((u-.08)/.28)
+   const restW=new V(.16,.937,-.045),restE=new V(.245,.95,-.13)
+   const chinPt=new V(.03,-.22,.14).applyEuler(head.rotation).add(head.position)
+   const targetW=chinPt.clone().add(new V(.055,-.125,-.045))
+   const targetE=new V(.28,.99,-.06+post.torsoZ*.5)
+   const w=restW.lerp(targetW,a)
+   wristX=w.x;wristY=w.y;wristZ=w.z
+   elbow=restE.lerp(targetE,a)
+   orientArticulatedHand(handRig,handAimFor('chinRest',1),a)
+  }else if(action==='openPalms'){
+   const a=ease(u/.28)
+   wristX=side*(.16+.10*a);wristY=.935+.145*a;wristZ=-.04+.10*a
+   elbow.set(side*.30,.92,-.12+post.torsoZ*.5)
+   orientArticulatedHand(handRig,handAimFor('openPalm',side),a)
+  }else if(action==='handsOff'){
+   const a=ease(u/.26)
+   wristX=side*(.16+.11*a);wristY=.935+.215*a;wristZ=-.04+.08*a
+   elbow.set(side*.31,.94,-.12+post.torsoZ*.5)
+   orientArticulatedHand(handRig,handAimFor('handsUp',side),a)
+  }else if(action==='recoil'){
+   const a=Math.sin(Math.PI*ease((u-.28)*2.6))
+   const k=Math.max(0,a)
+   wristX=side*(.16+.11*k);wristY=.935+.215*k;wristZ=-.04+.06*k
+   elbow.set(side*.31,.94,-.12+post.torsoZ*.5)
+   orientArticulatedHand(handRig,handAimFor('handsUp',side),k)
+  }else if(action==='pointScreen'&&side===-1){
+   const a=ease(u/.26)
+   orientArticulatedHand(handRig,handAimFor('point',-1),a)
+  }else if(action==='shakeTension'){
+   const env=ease(u/.18)*(1-ease((u-.82)/.18))
+   wristY=Math.max(wristY,.94+.16*env)
+   orientArticulatedHand(handRig,handAimFor('tensionShake',side),env)
+  }else if(action==='leanBack'){
+   // Rest wrists gently on the desk edge rather than floating mid-air
+   const a=ease(u/.42)
+   wristX=side*(.16+.10*a);wristY=.93-.055*a;wristZ=-.04-.02*a
+   elbow.set(side*.30,.91,-.16+post.torsoZ*.6)
+  }
+
+  g.position.set(wristX,wristY,wristZ)
   const hs=sampleHandMotion(action,u,t,side,h)
   poseArticulatedHand(handRig,hs)
   const wrist=g.position.clone()
-  const shoulder=new V(side*.128,1.145+nod+post.headY*.6,-.298+post.torsoZ)
-  const elbow=new V(side*(.245+.037*sin(4*t+side)),.943+h.lift*.61,-.112+.31*(h.z-.19)+post.torsoZ*.6)
   upper(shoulder,elbow,.041);lower(elbow,wrist,.036);joint.position.copy(elbow)
  }
 }
