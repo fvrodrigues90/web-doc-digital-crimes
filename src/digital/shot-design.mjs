@@ -4,11 +4,11 @@ import {ease,handAt} from './desk-timing.mjs'
 const camera={
  establish:[[2.65,1.95,2.9,0,1.2,0,40],[1.64,1.55,1.26,0,1.4,0,43]],
  pipes:[[1.84,2.1,2.62,0,1.39,-.12,48],[1.52,1.32,1.94,0,1.31,0,43]],
- side:[[-1.18,1.46,-.08,0,1.38,.12,43],[-.82,1.50,.14,-.04,1.42,.18,42]],
+ side:[[-1.24,1.48,-.06,.02,1.38,.20,46],[-1.06,1.50,.04,.02,1.38,.20,46]],
  alert:[[.4,1.48,.54,.04,1.45,-.2,45],[.19,1.54,.54,.02,1.51,-.21,43]],
  rise:[[-.31,1.22,.49,0,1.34,-.22,54],[-.34,1.6,.54,0,1.53,-.22,47]],
  listen:[[-.23,1.54,.48,0,1.5,-.25,45],[-.23,1.54,.48,0,1.5,-.25,45]],
- overhead:[[0,2.42,.084,0,.84,.18,32],[-.15,1.57,.098,-.15,.84,.181,37]],
+ overhead:[[0,1.76,.22,0,.84,.18,40],[0,1.52,.22,0,.84,.19,42]],
  key:[[-.62,1.013,.23,-.14,.9,.16,31],[-.56,1.022,.27,-.175,.9,.16,30]],
  split:[[1.22,1.37,-.75,0,1.31,.1,46],[1.35,1.64,-.48,0,1.23,.18,44]],
  panel:[[-.52,1.45,-.13,-.04,1.33,.67,43],[-.069,1.311,-.207,-.068,1.311,.67,36]],
@@ -106,13 +106,13 @@ export function gesture(action,u,t,side){
   return {x,z,lift,press}
  }
  if(action==='headset'){
-  if(side===1){
-   // Left hand rises cleanly to adjust the boom mic right in front of the mouth
-   const a=ease(u/.28)
-   const adj=.016*Math.sin(t*5)*a
-   return {x:.153-.19*a+adj,z:.11-.20*a,lift:.012+.485*a,press:0,wristRoll:-.55*a,wristPitch:.45*a,fingerCurl:.62*a}
+  if(side===-1){
+   // Right hand rises visibly to the right-side earcup/boom mic (x=-.26, y~1.38)
+   const a=ease(u/.26)
+   const adj=.014*Math.sin(t*5)*a
+   return {x:-.153-.11*a+adj,z:.11-.14*a,lift:.012+.49*a,press:0,wristRoll:.45*a,wristPitch:.38*a,fingerCurl:.58*a}
   }
-  return {x:-.26,z:.02,lift:.018,press:0,wristRoll:0,wristPitch:0,fingerCurl:.25}
+  return {x:.25,z:.04,lift:.018,press:0,wristRoll:0,wristPitch:0,fingerCurl:.25}
  }
  if(action==='leanBack'){
   const a=ease(u/.45)

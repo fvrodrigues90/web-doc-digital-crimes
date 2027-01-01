@@ -35,7 +35,7 @@ test('Full mouth opening hides static lip bar and mounts scaled cavity outside h
 })
 
 test('Varied Red gestures, body posture lean-back, and phone orientation rules work cleanly',()=>{
- assert.ok(gesture('headset',.8,1,1).lift>.4,'Left hand rises to headset mic')
+ assert.ok(gesture('headset',.8,1,-1).lift>.4,'Right hand rises to headset mic')
  assert.ok(bodyPosture('leanBack',1,1).chairLean<-.15,'Chair reclines backward on leanBack')
  assert.ok(bodyPosture('leanBack',1,1).headPitch<-.12,'Head tilts back on leanBack')
  assert.notEqual(gesture('shakeTension',.5,1.1,1).wristRoll,gesture('shakeTension',.5,1.25,1).wristRoll,'Hands visibly shake')

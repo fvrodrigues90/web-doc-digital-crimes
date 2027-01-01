@@ -228,15 +228,22 @@ async function actor(){
  egg(side*.15,.083,.102,.088,.069,.148,solid)
  egg(side*.15,.044,.104,.089,.016,.146,ivory)
  const g=group(0,0,0);g.name='hand'
- // The index tip is the origin of each glove; all 4 fingers + thumb articulate independently.
- egg(side*.035,.057,-.069,.058,.037,.069,ivory,g,.13)
+ // The index tip is the origin of each glove; all 4 fingers + thumb clearly separated and articulated.
+ egg(side*.036,.046,-.088,.048,.027,.049,ivory,g,.10)
  const fingers=[]
+ const fLayout=[
+  {x:0.000,y:.028,z:-.008,rz:.044,rx:.0115},
+  {x:0.025,y:.031,z:-.002,rz:.047,rx:.0115},
+  {x:0.050,y:.030,z:-.009,rz:.044,rx:.0112},
+  {x:0.074,y:.028,z:-.022,rz:.037,rx:.0102}
+ ]
  for(let j=0;j<4;j++){
-  const fx=side*j*.022,fy=.027+j*.0025,fz=-.017-j*.009
-  const f=egg(fx,fy,fz,.0155,.0175,.044,ivory,g,.18);f.rotation.x=.32
+  const fl=fLayout[j]
+  const fx=side*fl.x,fy=fl.y,fz=fl.z
+  const f=egg(fx,fy,fz,fl.rx,.013,fl.rz,ivory,g,.15);f.rotation.x=.30
   fingers.push({m:f,baseY:fy,baseZ:fz})
  }
- const thumb=egg(-side*.016,.038,-.074,.022,.020,.044,ivory,g,.15);thumb.rotation.y=side*.62
+ const thumb=egg(-side*.022,.034,-.062,.018,.015,.038,ivory,g,.14);thumb.rotation.y=side*.58
  if(side===-1){handPhoneMount=group(-.035,.075,-.02,g);handPhoneMount.name='phone-hand';handPhoneMount.visible=false}
  arms.push({g,side,fingers,thumb,upper:limb(),lower:limb(),joint:egg(0,0,0,.043,.043,.043,flat(0x1c2831))})
  }
