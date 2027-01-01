@@ -1,4 +1,4 @@
-import {roomFor,shotView,gesture} from './shot-design.mjs'
+import {roomFor,shotView,gesture,bodyPosture} from './shot-design.mjs'
 import {display} from './displays.mjs'
 import {buildSet} from './sets.mjs'
 import {officeExpression} from './acting.mjs'
@@ -45,7 +45,7 @@ function panel(x,y,z,w,h,map,p,ry=0){
 const rng=i=>{let a=sin(i*425.31+16.42)*129526;return a-Math.floor(a)}
 const [ui,tex]=canvas(1600,900)
 const head=group(0,1.51,-.286),arms=[],keys=[],eyes=[]
-let hood,hat,scarf,mouth,screen,clock,blink
+let hood,hat,scarf,mouth,screen,clock,blink,chairBack,jacket,handPhoneMount
 const glow=flat(0xffdb8e)
 function office(){
  scene.add(new T.HemisphereLight(0xc8dfef,0x9994a2,1.28))
@@ -99,7 +99,8 @@ function office(){
  for(let i=0;i<24;i++)box(0,.799,.44+.046*(i-12),2.76,.001,.002,0x73432f)
  box(0,.804,.278,1.46,.009,.666,0x25373c,scene,.008)
  box(0,.45,-.468,.698,.134,.66,0x173237,scene,.063)
- box(0,.901,-.79,.675,.961,.129,0x1c373c,scene,.065).rotation.x=-.12
+ chairBack=group(0,.46,-.69,scene);chairBack.name='chair-back'
+ box(0,.441,-.1,.675,.961,.129,0x1c373c,chairBack,.065).rotation.x=-.12
  rod(new V(0,.075,-.45),new V(0,.45,-.45),.071,ink)
  for(let i=0;i<5;i++){let p=new V(.43*sin(i*1.257),.072,.43*Math.cos(i*1.257)-.45);rod(new V(0,.132,-.45),p,.027,ink);egg(...p.toArray(),.056,.066,.056,ink)}
  for(let i=0;i<4;i++)box(-1.05,.826+i*.065,.66,.43,.062,.42,[0x415554,0xc59459,0x804234,0x325462][i],scene,.009).rotation.y=i*.151
@@ -118,6 +119,7 @@ function office(){
  mesh(new T.CylinderGeometry(.171,.171,.016,36),glow,0,-.092,0,lamp)
  egg(0,-.098,0,.072,.052,.072,glow,lamp)
  for(let o of scene.children.slice(count))lp.add(o);lp.rotation.y=pi;lp.position.z=.74
+ lp.traverse(o=>{if(o.isMesh)o.name='desk-lamp'})
 }
 
 function props(){
@@ -133,7 +135,7 @@ function props(){
  box(.11,1.65,3.166,.08,3.3,.07,ink)
 }
 function computer(){
- const g=group(-.068,.81,.706)
+ const g=group(-.068,.81,.706);g.name='monitor'
  box(0,.013,0,.417,.023,.228,ink,g,.01);box(0,.204,.039,.089,.39,.061,0x4c5555,g,.02)
  box(0,.493,0,1.064,.636,.068,ink,g,.023)
  box(0,.509,.042,.594,.371,.028,0x263136,g,.016)
@@ -142,6 +144,7 @@ function computer(){
  panel(0,.501,-.035,1.014,.57,tex,g,pi)
  box(.466,.19,-.035,.013,.004,.002,flat(0x7be7c2),g)
  wire([[.11,.4,.051],[.124,.05,.125],[.25,0,.187],[.539,-.006,.321],[.6,-.38,.36]],.007,ink,g)
+ g.traverse(o=>{if(o.isMesh)o.name='monitor'})
  box(0,.828,.19,.61,.039,.307,0x101920,scene,.018)
  const top=lit(0xbac4b8),dark=lit(0x445059)
  for(const e of [...rows,' '].entries()){
@@ -150,8 +153,22 @@ function computer(){
    let x=row===4?0:(4.5-k)*.053-(row%2)*.012,z=.29-row*.052
    let g=group(x,.86,z),w=row===4?.249:.048
    box(0,0,0,w,.028,.045,key==='↵'?lit(red):row===0?dark:top,g,.005)
-   if(row!==4){let [ctx,map]=canvas(64,64);ctx.fillStyle=row===0||key==='↵'?'white':'#152226';ctx.font='bold 40px Arial';ctx.fillText(key,15,47)
-    let p=panel(0,.0144,0,.041,.041,map,g);p.rotation.x=-pi/2;p.rotation.z=pi}
+   if(row!==4){
+    let [ctx,map]=canvas(128,128)
+    ctx.clearRect(0,0,128,128)
+    const fg=row===0||key==='↵'?'#ffffff':'#152226'
+    if(key==='↵'){
+     ctx.strokeStyle=fg;ctx.lineWidth=11;ctx.lineCap='round';ctx.lineJoin='round'
+     ctx.beginPath();ctx.moveTo(92,34);ctx.lineTo(92,72);ctx.lineTo(36,72);ctx.stroke()
+     ctx.beginPath();ctx.moveTo(56,52);ctx.lineTo(36,72);ctx.lineTo(56,92);ctx.stroke()
+    }else{
+     ctx.fillStyle=fg;ctx.font='bold 76px Arial';ctx.textAlign='center';ctx.textBaseline='middle'
+     ctx.fillText(key,64,68)
+    }
+    const mat=new T.MeshBasicMaterial({map,transparent:true,alphaTest:.15,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})
+    let p=new T.Mesh(new T.PlaneGeometry(.035,.035),mat)
+    p.position.set(0,.0160,0);p.rotation.x=-pi/2;p.rotation.z=pi;g.add(p)
+   }
    keys.push({x,z,g})
   })
  }
@@ -198,8 +215,8 @@ async function actor(){
  eyes.push({side,eye,brow})
  }
  mouth=Array.from({length:15},()=>egg(0,0,0,.006,.006,.006,solid,head))
- mouth.open=egg(0,0,0,.018,.01,.008,solid,head)
- const jacket=egg(0,.974,-.343,.174,.486,.159,solid)
+ mouth.open=egg(0,0,0,.044,.024,.015,solid,head)
+ jacket=egg(0,.974,-.343,.174,.486,.159,solid);jacket.name='torso'
  jacket.rotation.x=.17
  scarf=group(0,1.247,-.26)
  egg(0,0,0,.184,.078,.178,flat(red),scarf,.055)
@@ -210,30 +227,37 @@ async function actor(){
  rod(hip,knee,.059,solid);rod(knee,ankle,.052,solid);egg(...knee.toArray(),.06,.062,.061,solid)
  egg(side*.15,.083,.102,.088,.069,.148,solid)
  egg(side*.15,.044,.104,.089,.016,.146,ivory)
- const g=group(0,0,0)
- // The index tip is the origin of each glove.
+ const g=group(0,0,0);g.name='hand'
+ // The index tip is the origin of each glove; all 4 fingers + thumb articulate independently.
  egg(side*.035,.057,-.069,.058,.037,.069,ivory,g,.13)
- const finger=egg(0,.026,-.019,.017,.017,.048,ivory,g,.21);finger.rotation.x=.36
- for(let j=1;j<4;j++){
-  let f=egg(side*j*.023,.041+j*.003,-.019-j*.012,.016,.02,.04,ivory,g,.16);f.rotation.x=.36
+ const fingers=[]
+ for(let j=0;j<4;j++){
+  const fx=side*j*.022,fy=.027+j*.0025,fz=-.017-j*.009
+  const f=egg(fx,fy,fz,.0155,.0175,.044,ivory,g,.18);f.rotation.x=.32
+  fingers.push({m:f,baseY:fy,baseZ:fz})
  }
- const thumb=egg(-side*.012,.04,-.077,.023,.021,.046,ivory,g,.15);thumb.rotation.y=side*.67
- arms.push({g,side,upper:limb(),lower:limb(),joint:egg(0,0,0,.043,.043,.043,flat(0x1c2831))})
+ const thumb=egg(-side*.016,.038,-.074,.022,.020,.044,ivory,g,.15);thumb.rotation.y=side*.62
+ if(side===-1){handPhoneMount=group(-.035,.075,-.02,g);handPhoneMount.name='phone-hand';handPhoneMount.visible=false}
+ arms.push({g,side,fingers,thumb,upper:limb(),lower:limb(),joint:egg(0,0,0,.043,.043,.043,flat(0x1c2831))})
  }
 }
 function perform(t,actor,d,u){
  const action=d?.action??'type'
  const face={...(actor?.state.face??officeExpression(Math.round(t*30)))}
- if(actor?.mouth==='wide')Object.assign(face,{open:8,curve:2})
+ if(actor?.mouth==='wide')Object.assign(face,{open:16,curve:2})
  if(actor?.mouth==='closed')Object.assign(face,{open:0,curve:0})
- if(actor?.mouth==='round')Object.assign(face,{open:10,curve:0})
+ if(actor?.mouth==='round')Object.assign(face,{open:18,curve:0})
+ const post=bodyPosture(action,u,t)
  const nod=.011*(actor?.breath??sin(4.5*t))+.006*sin(10*t),notice=ease((t-16.38)/.61)-ease((t-20.31)/.59)
- head.position.set(.012*sin(t*2),1.494+nod+.049*notice,-.245+.017*sin(t*2.1)-.073*notice)
+ head.position.set(.012*sin(t*2),1.494+nod+.049*notice+post.headY,-.245+.017*sin(t*2.1)-.073*notice+post.headZ)
  if(action==='recoil')head.position.z-=.096*ease((u-.37)*5)
  if(action==='read')head.position.z+=.06*ease(u)
+ if(chairBack)chairBack.rotation.x=post.chairLean
+ if(jacket){jacket.rotation.x=.17+post.torsoLean;jacket.position.z=-.343+post.torsoZ}
+ if(scarf){scarf.position.z=-.26+post.torsoZ;scarf.position.y=1.247+post.headY}
  const yaw=Math.atan2(cam.position.x-head.position.x,cam.position.z-head.position.z)
 
- head.rotation.set(.028+.022*sin(t*3.8)-.097*notice,0,.025*sin(1.82*t)-face.tilt*pi/180,'YXZ')
+ head.rotation.set(.028+.022*sin(t*3.8)-.097*notice+post.headPitch,0,.025*sin(1.82*t)-face.tilt*pi/180,'YXZ')
  hat.rotation.y=yaw;hat.rotation.z=.026*sin(t*2.16)
  hat.position.set(.25*sin(yaw),.282,.25*Math.cos(yaw))
  const blink=actor?.blink??Math.min(1,...[1.3,4.73,6.1,8.36,11.3,14.25,16.1,18.78,20.59,22.21].map(b=>.055+Math.abs(t-b)*11))
@@ -249,27 +273,43 @@ function perform(t,actor,d,u){
  brow.material=hidden?hoodEye:solid
  brow.position.set(.252*sin(a),y+.079-.0016*(side<0?face.left:face.right),.249*Math.cos(a));if(hidden)brow.position.z=.076+.225*Math.cos(a);brow.rotation.set(0,a,-(side<0?face.slopeL:face.slopeR)*.021,'YXZ')
  }
+ const mouthOpen=face.open>3.5
  for(let i=0;i<mouth.length;i++){
-  const u=i/7-1,x=.185*sin(gx)+u*.036,y=-.117-face.curve*.0017*(1-u*u)
+  const mu=i/7-1,x=.185*sin(gx)+mu*.038,y=-.117-face.curve*.0017*(1-mu*mu)
+  mouth[i].visible=!mouthOpen
   mouth[i].material=hidden?hoodEye:solid
- mouth[i].position.set(x,y,hidden?.076+.226*Math.sqrt(1-(x/.269)**2-((y+.022)/.24)**2):.251*Math.sqrt(1-(x/.265)**2-(y/.239)**2))
+  mouth[i].position.set(x,y,hidden?.076+.249*Math.sqrt(Math.max(.1,1-(x/.275)**2-((y+.022)/.242)**2)):.251*Math.sqrt(Math.max(.1,1-(x/.265)**2-(y/.239)**2))+.003)
  }
+ const mx=.185*sin(gx),my=-.117-face.curve*.0013
+ const mz=hidden?.076+.249*Math.sqrt(Math.max(.1,1-(mx/.275)**2-((my+.022)/.242)**2))+.006:.251*Math.sqrt(Math.max(.1,1-(mx/.265)**2-(my/.239)**2))+.008
+ mouth.open.visible=mouthOpen
  mouth.open.material=hidden?hoodEye:solid
- mouth.open.visible=face.open>5
- mouth.open.position.set(.185*sin(gx),-.117-face.curve*.0013,hidden?.287:.221)
- mouth.open.scale.y=.00155*face.open
+ mouth.open.position.set(mx,my,mz)
+ mouth.open.rotation.y=gx
+ const isRound=actor?.mouth==='round'
+ mouth.open.scale.set(isRound?.029:.044,isRound?.013+.0015*face.open:.012+.0014*face.open,.015)
  scarf.rotation.z=.027*sin(5*t)
  for(const {g,x,z} of keys){
  let n=action==='type'&&events.find(e=>Math.abs(e.time-t)<.095&&Math.abs(e.x-x)<.001&&Math.abs(e.z-z)<.001)
  g.position.y=.86-(action==='enter'&&Math.abs(x+.2385)<.001&&Math.abs(z-.186)<.001?.009*gesture(action,u,t,-1).press:0)-(n?.009*ease(1-Math.abs(n.time-t)/.095):0)
  }
- for(const {side,g,upper,lower,joint} of arms){
- const h=gesture(action,u,t,side)
- g.position.set(h.x,.879+h.lift-.009*h.press,h.z)
- const wrist=new V(g.position.x+side*.04,g.position.y+.054,g.position.z-.114)
- const shoulder=new V(side*.128,1.145+nod,-.298)
- const elbow=new V(side*(.245+.037*sin(4*t+side)),.943+h.lift*.61,-.112+.31*(h.z-.19))
- upper(shoulder,elbow,.041);lower(elbow,wrist,.036);joint.position.copy(elbow)
+ for(const {side,g,fingers,thumb,upper,lower,joint} of arms){
+  const h=gesture(action,u,t,side)
+  g.position.set(h.x,.879+h.lift-.009*h.press,h.z)
+  g.rotation.set(h.wristPitch||0,0,h.wristRoll||0)
+  for(let j=0;j<fingers.length;j++){
+   const fo=h.fingerOffsets?h.fingerOffsets[j]:0
+   const curl=h.fingerCurl||0
+   const ext=(h.pointFinger&&j===0)?-.28:curl*.75
+   fingers[j].m.position.y=fingers[j].baseY+fo-(h.pointFinger&&j===0?0:curl*.012)
+   fingers[j].m.position.z=fingers[j].baseZ+(h.pointFinger&&j===0?.018:-curl*.014)
+   fingers[j].m.rotation.x=.32+ext-fo*9
+  }
+  if(thumb)thumb.position.y=.038-(h.thumbPress||0)*.018
+  const wrist=new V(g.position.x+side*.04,g.position.y+.054,g.position.z-.114)
+  const shoulder=new V(side*.128,1.145+nod+post.headY*.6,-.298+post.torsoZ)
+  const elbow=new V(side*(.245+.037*sin(4*t+side)),.943+h.lift*.61,-.112+.31*(h.z-.19)+post.torsoZ*.6)
+  upper(shoulder,elbow,.041);lower(elbow,wrist,.036);joint.position.copy(elbow)
  }
 }
 function locate(f,d,phase){
