@@ -1,0 +1,57 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {existsSync} from 'node:fs'
+import {JOINT_LIMITS,handPoses,handMotions,sampleHandPose,sampleHandMotion} from '../src/digital/hands.mjs'
+
+function checkLimits(s,label){
+ assert.ok(s.wrist.pitch>=JOINT_LIMITS.wristPitch[0]-1e-6&&s.wrist.pitch<=JOINT_LIMITS.wristPitch[1]+1e-6,label+' wristPitch')
+ assert.ok(s.wrist.roll>=JOINT_LIMITS.wristRoll[0]-1e-6&&s.wrist.roll<=JOINT_LIMITS.wristRoll[1]+1e-6,label+' wristRoll')
+ for(let i=0;i<4;i++){
+  const fg=s.fingers[i]
+  assert.ok(fg.mcp>=JOINT_LIMITS.mcp[0]-1e-6&&fg.mcp<=JOINT_LIMITS.mcp[1]+1e-6,`${label} f${i} mcp`)
+  assert.ok(fg.pip>=JOINT_LIMITS.pip[0]-1e-6&&fg.pip<=JOINT_LIMITS.pip[1]+1e-6,`${label} f${i} pip`)
+  assert.ok(fg.dip>=JOINT_LIMITS.dip[0]-1e-6&&fg.dip<=JOINT_LIMITS.dip[1]+1e-6,`${label} f${i} dip`)
+ }
+ assert.ok(s.thumb.oppose>=JOINT_LIMITS.thumbOppose[0]-1e-6&&s.thumb.oppose<=JOINT_LIMITS.thumbOppose[1]+1e-6,label+' thumbOppose')
+}
+
+test('Hand Bible defines 12 canonical poses (H01-H12) and 12 motions (HM01-HM12)',()=>{
+ const poses=Object.values(handPoses),motions=Object.values(handMotions)
+ assert.equal(poses.length,12)
+ assert.equal(motions.length,12)
+ for(const p of poses){
+  assert.match(p.code,/^H\d\d$/)
+  checkLimits(sampleHandPose(p.id),p.id)
+ }
+ for(const m of motions){
+  assert.match(m.code,/^HM\d\d$/)
+  assert.equal(m.frames.length,3)
+ }
+})
+
+test('Natural resting finger cascade curls progressively from index to pinky',()=>{
+ const r=sampleHandPose('rest')
+ assert.ok(r.fingers[3].pip>r.fingers[2].pip)
+ assert.ok(r.fingers[2].pip>r.fingers[1].pip)
+ assert.ok(r.fingers[1].pip>r.fingers[0].pip)
+ assert.ok(sampleHandPose('typeArch').fingers[1].pip>0.6,'Typing arch bends PIP deeply')
+})
+
+test('All hand motions stay strictly within anatomical limits across [0, 1] and tensionShake oscillates',()=>{
+ for(const action of Object.keys(handMotions)){
+  for(const u of [0,0.2,0.5,0.8,1]){
+   checkLimits(sampleHandMotion(action,u,u*2,-1,{finger:1,press:0.8}),`${action}@${u}`)
+   checkLimits(sampleHandMotion(action,u,u*2,1,{finger:2,press:0.6}),`${action}@${u}L`)
+  }
+ }
+ const s1=sampleHandMotion('tensionRelease',0.5,1.0,-1)
+ const s2=sampleHandMotion('tensionRelease',0.5,1.15,-1)
+ assert.notEqual(s1.wrist.roll,s2.wrist.roll,'Wrist oscillates during tensionRelease')
+ assert.notEqual(s1.fingers[2].mcp,s2.fingers[2].mcp,'Fingers trail dynamically during tensionRelease')
+})
+
+test('Generated Hand Bible deliverables exist in design/hands/',()=>{
+ for(const file of ['catalog.json','Galeria-Maos.html','Biblia-Maos.pdf']){
+  assert.ok(existsSync(new URL('../design/hands/'+file,import.meta.url)),'Missing design/hands/'+file)
+ }
+})

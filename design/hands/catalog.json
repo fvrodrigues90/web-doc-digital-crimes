@@ -1,0 +1,739 @@
+{
+  "version": 1,
+  "fps": 30,
+  "convention": "+Z wrist-to-fingertips, +Y dorsal, -Y palm, -side thumb, +side pinky",
+  "limits": {
+    "wristPitch": [
+      -0.95,
+      1.05
+    ],
+    "wristRoll": [
+      -1.45,
+      1.45
+    ],
+    "wristYaw": [
+      -0.55,
+      0.55
+    ],
+    "mcp": [
+      -0.22,
+      1.55
+    ],
+    "pip": [
+      0,
+      1.85
+    ],
+    "dip": [
+      0,
+      1.35
+    ],
+    "spread": [
+      -0.32,
+      0.32
+    ],
+    "thumbOppose": [
+      0,
+      1.25
+    ],
+    "thumbMcp": [
+      -0.15,
+      1.15
+    ],
+    "thumbIp": [
+      0,
+      1.35
+    ],
+    "thumbPitch": [
+      -0.45,
+      0.85
+    ]
+  },
+  "poses": {
+    "rest": {
+      "code": "H01",
+      "id": "rest",
+      "name": "Repouso natural",
+      "when": "Mão relaxada sobre a mesa, apoiada no colo ou aguardando uma fala.",
+      "how": "Pulso levemente estendido. Os dedos formam uma cascata progressiva: o indicador curva menos e o mindinho curva mais.",
+      "anatomy": "Cascata fisiológica: MCP 0.28 → 0.56 rad; PIP 0.30 → 0.58 rad; polegar relaxado em semi-oposição.",
+      "wrist": {
+        "pitch": -0.06,
+        "roll": 0.14,
+        "yaw": 0
+      },
+      "fingers": [
+        {
+          "mcp": 0.28,
+          "pip": 0.3,
+          "dip": 0.18,
+          "spread": -0.05
+        },
+        {
+          "mcp": 0.36,
+          "pip": 0.38,
+          "dip": 0.24,
+          "spread": -0.01
+        },
+        {
+          "mcp": 0.46,
+          "pip": 0.48,
+          "dip": 0.3,
+          "spread": 0.03
+        },
+        {
+          "mcp": 0.56,
+          "pip": 0.58,
+          "dip": 0.36,
+          "spread": 0.07
+        }
+      ],
+      "thumb": {
+        "oppose": 0.42,
+        "mcp": 0.2,
+        "ip": 0.16,
+        "pitch": 0.12
+      }
+    },
+    "typeArch": {
+      "code": "H02",
+      "id": "typeArch",
+      "name": "Arco de digitação",
+      "when": "Mãos posicionadas sobre a fileira base do teclado prontas para tocar as teclas.",
+      "how": "Pulso neutro e ligeiramente elevado. Os dedos formam arco firme para que a ponta atinja cada tecla sem chapar a palma.",
+      "anatomy": "PIP flexionada entre 0.68 e 0.84 rad; polegar paira sobre a barra de espaço.",
+      "wrist": {
+        "pitch": -0.14,
+        "roll": 0.04,
+        "yaw": 0
+      },
+      "fingers": [
+        {
+          "mcp": 0.42,
+          "pip": 0.72,
+          "dip": 0.46,
+          "spread": -0.05
+        },
+        {
+          "mcp": 0.46,
+          "pip": 0.78,
+          "dip": 0.5,
+          "spread": 0
+        },
+        {
+          "mcp": 0.48,
+          "pip": 0.8,
+          "dip": 0.52,
+          "spread": 0.05
+        },
+        {
+          "mcp": 0.52,
+          "pip": 0.84,
+          "dip": 0.54,
+          "spread": 0.1
+        }
+      ],
+      "thumb": {
+        "oppose": 0.36,
+        "mcp": 0.16,
+        "ip": 0.14,
+        "pitch": 0.24
+      }
+    },
+    "mouseGrip": {
+      "code": "H03",
+      "id": "mouseGrip",
+      "name": "Apoio no mouse",
+      "when": "Conduzindo o cursor, revisando logs ou clicando em confirmações.",
+      "how": "Palma côncava moldada ao corpo do mouse. Indicador e médio repousam sobre os botões; polegar e anelar estabilizam as laterais.",
+      "anatomy": "Arco palmar suave (MCP 0.36–0.52), leve adução lateral e polegar abraçando o lado interno.",
+      "wrist": {
+        "pitch": -0.08,
+        "roll": 0.12,
+        "yaw": -0.04
+      },
+      "fingers": [
+        {
+          "mcp": 0.36,
+          "pip": 0.46,
+          "dip": 0.28,
+          "spread": -0.04
+        },
+        {
+          "mcp": 0.4,
+          "pip": 0.5,
+          "dip": 0.32,
+          "spread": 0.01
+        },
+        {
+          "mcp": 0.52,
+          "pip": 0.62,
+          "dip": 0.4,
+          "spread": 0.06
+        },
+        {
+          "mcp": 0.62,
+          "pip": 0.7,
+          "dip": 0.44,
+          "spread": 0.08
+        }
+      ],
+      "thumb": {
+        "oppose": 0.68,
+        "mcp": 0.3,
+        "ip": 0.22,
+        "pitch": 0.2
+      }
+    },
+    "point": {
+      "code": "H04",
+      "id": "point",
+      "name": "Apontar pista",
+      "when": "Indicando um gráfico, registro, data ou linha no monitor ou no papel.",
+      "how": "Indicador estendido com leve curvatura humana (~8°). Demais dedos dobram progressivamente em cascata e o polegar firma o dedo médio.",
+      "anatomy": "Nunca usar dedo 100% reto: MCP 0.06 / PIP 0.12 no indicador evitam aparência robótica.",
+      "wrist": {
+        "pitch": -0.1,
+        "roll": 0.22,
+        "yaw": 0
+      },
+      "fingers": [
+        {
+          "mcp": 0.06,
+          "pip": 0.12,
+          "dip": 0.06,
+          "spread": -0.04
+        },
+        {
+          "mcp": 0.95,
+          "pip": 1.25,
+          "dip": 0.78,
+          "spread": 0.02
+        },
+        {
+          "mcp": 1.1,
+          "pip": 1.38,
+          "dip": 0.88,
+          "spread": 0.05
+        },
+        {
+          "mcp": 1.22,
+          "pip": 1.48,
+          "dip": 0.94,
+          "spread": 0.08
+        }
+      ],
+      "thumb": {
+        "oppose": 0.58,
+        "mcp": 0.34,
+        "ip": 0.26,
+        "pitch": -0.14
+      }
+    },
+    "openPalm": {
+      "code": "H05",
+      "id": "openPalm",
+      "name": "Palma aberta (explicar)",
+      "when": "Explicando um raciocínio, demonstrando transparência ou acalmando um passageiro.",
+      "how": "Antebraço supinado com palma voltada para cima/frente, dedos gentilmente abertos em leque e pontas suavemente relaxadas.",
+      "anatomy": "Spread positivo/negativo orgânico (-0.16 → +0.16 rad); flexão mínima mantendo volume vivo.",
+      "wrist": {
+        "pitch": -0.22,
+        "roll": 1.05,
+        "yaw": 0
+      },
+      "fingers": [
+        {
+          "mcp": 0.1,
+          "pip": 0.18,
+          "dip": 0.1,
+          "spread": -0.14
+        },
+        {
+          "mcp": 0.14,
+          "pip": 0.22,
+          "dip": 0.12,
+          "spread": -0.03
+        },
+        {
+          "mcp": 0.2,
+          "pip": 0.28,
+          "dip": 0.16,
+          "spread": 0.07
+        },
+        {
+          "mcp": 0.26,
+          "pip": 0.34,
+          "dip": 0.2,
+          "spread": 0.16
+        }
+      ],
+      "thumb": {
+        "oppose": 0.24,
+        "mcp": 0.08,
+        "ip": 0.08,
+        "pitch": -0.18
+      }
+    },
+    "pinchMic": {
+      "code": "H06",
+      "id": "pinchMic",
+      "name": "Ajustar microfone",
+      "when": "Falando algo decisivo pelo rádio ou posicionando o microfone do headset.",
+      "how": "Pinça precisa entre ponta do polegar e do indicador; médio, anelar e mindinho acompanham em cascata aberta para equilibrar o gesto.",
+      "anatomy": "Polegar em alta oposição (1.06 rad) encontrando indicador em arco suave (MCP 0.52 / PIP 0.74).",
+      "wrist": {
+        "pitch": 0.18,
+        "roll": 0.65,
+        "yaw": 0.08
+      },
+      "fingers": [
+        {
+          "mcp": 0.52,
+          "pip": 0.74,
+          "dip": 0.52,
+          "spread": -0.04
+        },
+        {
+          "mcp": 0.68,
+          "pip": 0.86,
+          "dip": 0.54,
+          "spread": 0.02
+        },
+        {
+          "mcp": 0.84,
+          "pip": 0.98,
+          "dip": 0.62,
+          "spread": 0.06
+        },
+        {
+          "mcp": 0.98,
+          "pip": 1.08,
+          "dip": 0.68,
+          "spread": 0.1
+        }
+      ],
+      "thumb": {
+        "oppose": 1.06,
+        "mcp": 0.44,
+        "ip": 0.48,
+        "pitch": 0.34
+      }
+    },
+    "phoneGrip": {
+      "code": "H07",
+      "id": "phoneGrip",
+      "name": "Segurar smartphone",
+      "when": "Exibindo a tela de um celular para alguém ou para a câmera.",
+      "how": "Os quatro dedos envolvem a lateral e o verso do aparelho sem invadir a tela; o polegar trava a borda oposta.",
+      "anatomy": "Dedo médio/anelar mais flexionados (PIP 1.18–1.28 rad) formando o berço firme na traseira do aparelho.",
+      "wrist": {
+        "pitch": 0.06,
+        "roll": 0.18,
+        "yaw": 0
+      },
+      "fingers": [
+        {
+          "mcp": 0.68,
+          "pip": 1.04,
+          "dip": 0.68,
+          "spread": -0.03
+        },
+        {
+          "mcp": 0.82,
+          "pip": 1.18,
+          "dip": 0.76,
+          "spread": 0.01
+        },
+        {
+          "mcp": 0.9,
+          "pip": 1.24,
+          "dip": 0.8,
+          "spread": 0.04
+        },
+        {
+          "mcp": 0.98,
+          "pip": 1.3,
+          "dip": 0.84,
+          "spread": 0.07
+        }
+      ],
+      "thumb": {
+        "oppose": 0.96,
+        "mcp": 0.38,
+        "ip": 0.34,
+        "pitch": 0.18
+      }
+    },
+    "phoneCall": {
+      "code": "H08",
+      "id": "phoneCall",
+      "name": "Celular no ouvido",
+      "when": "Durante ligação telefônica (ex.: André conversando com Bia).",
+      "how": "Pegada relaxada nas bordas laterais com a tela voltada para o ouvido; câmera traseira e costas do aparelho ficam livres para a câmera.",
+      "anatomy": "Flexão envolvente suave (MCP 0.60–0.88) com polegar baixo sustentando o corpo do smartphone.",
+      "wrist": {
+        "pitch": 0.12,
+        "roll": 0.45,
+        "yaw": 0.06
+      },
+      "fingers": [
+        {
+          "mcp": 0.6,
+          "pip": 0.92,
+          "dip": 0.56,
+          "spread": -0.02
+        },
+        {
+          "mcp": 0.7,
+          "pip": 1.06,
+          "dip": 0.64,
+          "spread": 0.02
+        },
+        {
+          "mcp": 0.78,
+          "pip": 1.14,
+          "dip": 0.7,
+          "spread": 0.05
+        },
+        {
+          "mcp": 0.88,
+          "pip": 1.22,
+          "dip": 0.76,
+          "spread": 0.08
+        }
+      ],
+      "thumb": {
+        "oppose": 0.88,
+        "mcp": 0.32,
+        "ip": 0.28,
+        "pitch": 0.22
+      }
+    },
+    "chinRest": {
+      "code": "H09",
+      "id": "chinRest",
+      "name": "Mão no queixo",
+      "when": "Pausa analítica, desconfiança ou reflexão antes de concluir uma hipótese.",
+      "how": "Indicador dobrado apoia o contorno do maxilar, polegar sobe suave pela lateral da bochecha e os dedos inferiores recolhem.",
+      "anatomy": "Assimetria clara entre indicador sustentador (PIP 0.66) e dedos recolhidos (PIP 1.25–1.42).",
+      "wrist": {
+        "pitch": 0.3,
+        "roll": 0.28,
+        "yaw": 0
+      },
+      "fingers": [
+        {
+          "mcp": 0.5,
+          "pip": 0.66,
+          "dip": 0.38,
+          "spread": -0.04
+        },
+        {
+          "mcp": 0.88,
+          "pip": 1.22,
+          "dip": 0.78,
+          "spread": 0.01
+        },
+        {
+          "mcp": 1.04,
+          "pip": 1.34,
+          "dip": 0.86,
+          "spread": 0.04
+        },
+        {
+          "mcp": 1.16,
+          "pip": 1.42,
+          "dip": 0.92,
+          "spread": 0.07
+        }
+      ],
+      "thumb": {
+        "oppose": 0.3,
+        "mcp": 0.14,
+        "ip": 0.18,
+        "pitch": -0.22
+      }
+    },
+    "deskTap": {
+      "code": "H10",
+      "id": "deskTap",
+      "name": "Batida rítmica na mesa",
+      "when": "Marcando o ritmo sincronizado de rajadas ou pausas de investigação.",
+      "how": "Pulso arma a subida antecipada antes de descer; dedos arqueados tocam o tampo juntos e amortecem no impacto.",
+      "anatomy": "Indicador e médio alinhados para toque nítido; anelar e mindinho ligeiramente mais curvados.",
+      "wrist": {
+        "pitch": -0.28,
+        "roll": 0.05,
+        "yaw": 0
+      },
+      "fingers": [
+        {
+          "mcp": 0.32,
+          "pip": 0.44,
+          "dip": 0.24,
+          "spread": -0.04
+        },
+        {
+          "mcp": 0.36,
+          "pip": 0.48,
+          "dip": 0.26,
+          "spread": 0
+        },
+        {
+          "mcp": 0.52,
+          "pip": 0.66,
+          "dip": 0.38,
+          "spread": 0.04
+        },
+        {
+          "mcp": 0.64,
+          "pip": 0.76,
+          "dip": 0.44,
+          "spread": 0.08
+        }
+      ],
+      "thumb": {
+        "oppose": 0.38,
+        "mcp": 0.18,
+        "ip": 0.14,
+        "pitch": 0.16
+      }
+    },
+    "tensionShake": {
+      "code": "H11",
+      "id": "tensionShake",
+      "name": "Sacudir tensão",
+      "when": "Parar de digitar em momento de estresse e sacudir as mãos para soltar a musculatura.",
+      "how": "Dedos frouxos acompanham o balanço do pulso com atraso de fase: primeiro gira o pulso, milissegundos depois cedem as pontas.",
+      "anatomy": "Molas de flexão soltas (0.24–0.64 rad) com abertura leve e pronação/supinação oscilante.",
+      "wrist": {
+        "pitch": 0.22,
+        "roll": -0.45,
+        "yaw": 0.1
+      },
+      "fingers": [
+        {
+          "mcp": 0.24,
+          "pip": 0.34,
+          "dip": 0.2,
+          "spread": -0.1
+        },
+        {
+          "mcp": 0.32,
+          "pip": 0.42,
+          "dip": 0.26,
+          "spread": -0.02
+        },
+        {
+          "mcp": 0.42,
+          "pip": 0.54,
+          "dip": 0.32,
+          "spread": 0.06
+        },
+        {
+          "mcp": 0.52,
+          "pip": 0.64,
+          "dip": 0.38,
+          "spread": 0.14
+        }
+      ],
+      "thumb": {
+        "oppose": 0.26,
+        "mcp": 0.14,
+        "ip": 0.12,
+        "pitch": -0.08
+      }
+    },
+    "carrySupport": {
+      "code": "H12",
+      "id": "carrySupport",
+      "name": "Apoio de objeto",
+      "when": "Lia ou André segurando a base da caixa do bolo de aniversário ou um bilhete.",
+      "how": "Palma virada para cima formando prateleira estável; dedos curvam suavemente abraçando a borda inferior sem perfurar a caixa.",
+      "anatomy": "Supinação plena (~1.35 rad) e curvatura suave nas falanges distais para contato real.",
+      "wrist": {
+        "pitch": -0.18,
+        "roll": 1.35,
+        "yaw": 0
+      },
+      "fingers": [
+        {
+          "mcp": 0.22,
+          "pip": 0.36,
+          "dip": 0.22,
+          "spread": -0.08
+        },
+        {
+          "mcp": 0.26,
+          "pip": 0.4,
+          "dip": 0.24,
+          "spread": -0.01
+        },
+        {
+          "mcp": 0.3,
+          "pip": 0.44,
+          "dip": 0.28,
+          "spread": 0.05
+        },
+        {
+          "mcp": 0.36,
+          "pip": 0.5,
+          "dip": 0.32,
+          "spread": 0.11
+        }
+      ],
+      "thumb": {
+        "oppose": 0.45,
+        "mcp": 0.22,
+        "ip": 0.18,
+        "pitch": 0.06
+      }
+    }
+  },
+  "motions": {
+    "typeFlow": {
+      "code": "HM01",
+      "id": "typeFlow",
+      "name": "Digitação articulada",
+      "pose": "typeArch",
+      "frames": [
+        6,
+        48,
+        8
+      ],
+      "note": "Cada dedo golpeia de forma independente com contra-equilíbrio nos dedos adjacentes."
+    },
+    "micAdjust": {
+      "code": "HM02",
+      "id": "micAdjust",
+      "name": "Ajustar microfone",
+      "pose": "pinchMic",
+      "frames": [
+        10,
+        32,
+        12
+      ],
+      "note": "Mão direita sobe em arco, pinça o microfone próximo à boca e acomoda de volta."
+    },
+    "screenPoint": {
+      "code": "HM03",
+      "id": "screenPoint",
+      "name": "Apontar para a tela",
+      "pose": "point",
+      "frames": [
+        9,
+        36,
+        12
+      ],
+      "note": "O pulso lidera o alcance; o indicador termina de estender 3 quadros depois."
+    },
+    "tensionRelease": {
+      "code": "HM04",
+      "id": "tensionRelease",
+      "name": "Aliviar tensão",
+      "pose": "tensionShake",
+      "frames": [
+        8,
+        36,
+        14
+      ],
+      "note": "Pulso pronado/supinado rapidamente enquanto os dedos seguem com atraso inercial."
+    },
+    "chairRecline": {
+      "code": "HM05",
+      "id": "chairRecline",
+      "name": "Relaxar na cadeira",
+      "pose": "openPalm",
+      "frames": [
+        16,
+        44,
+        16
+      ],
+      "note": "Cadeira e tronco reclinam enquanto as mãos soltam o teclado em cascata suave."
+    },
+    "mouseScrub": {
+      "code": "HM06",
+      "id": "mouseScrub",
+      "name": "Varrer log no mouse",
+      "pose": "mouseGrip",
+      "frames": [
+        8,
+        42,
+        10
+      ],
+      "note": "Deslize contínuo do antebraço mantendo os dedos moldados à carcaça do mouse."
+    },
+    "phoneCheck": {
+      "code": "HM07",
+      "id": "phoneCheck",
+      "name": "Ler celular",
+      "pose": "phoneGrip",
+      "frames": [
+        10,
+        30,
+        12
+      ],
+      "note": "Tela voltada para o personagem; o público vê a traseira com as câmeras e os dedos."
+    },
+    "phoneShow": {
+      "code": "HM08",
+      "id": "phoneShow",
+      "name": "Mostrar celular",
+      "pose": "phoneGrip",
+      "frames": [
+        10,
+        32,
+        12
+      ],
+      "note": "Giro suave do pulso apresenta a tela limpa para a câmera sem tampar o texto."
+    },
+    "phoneEar": {
+      "code": "HM09",
+      "id": "phoneEar",
+      "name": "Atender ligação",
+      "pose": "phoneCall",
+      "frames": [
+        10,
+        42,
+        12
+      ],
+      "note": "Aparelho encostado ao ouvido com a tela para dentro e pegada lateral firme."
+    },
+    "empathyPalms": {
+      "code": "HM10",
+      "id": "empathyPalms",
+      "name": "Palmas abertas",
+      "pose": "openPalm",
+      "frames": [
+        12,
+        34,
+        14
+      ],
+      "note": "Antebraços giram suavemente para cima enfatizando sinceridade ou explicação."
+    },
+    "chinThink": {
+      "code": "HM11",
+      "id": "chinThink",
+      "name": "Refletir no queixo",
+      "pose": "chinRest",
+      "frames": [
+        12,
+        40,
+        14
+      ],
+      "note": "Indicador dobra até o queixo; ombros e respiração desaceleram."
+    },
+    "deskBeat": {
+      "code": "HM12",
+      "id": "deskBeat",
+      "name": "Marcar compasso",
+      "pose": "deskTap",
+      "frames": [
+        8,
+        30,
+        10
+      ],
+      "note": "Duas batidas nítidas com antecipação de pulso antes de cada toque."
+    }
+  }
+}

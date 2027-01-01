@@ -1,4 +1,6 @@
 import {roomFor,shotView,gesture,bodyPosture} from './shot-design.mjs'
+import {buildArticulatedHand,poseArticulatedHand} from './hand-rig.mjs'
+import {sampleHandMotion} from './hands.mjs'
 import {display} from './displays.mjs'
 import {buildSet} from './sets.mjs'
 import {officeExpression} from './acting.mjs'
@@ -227,25 +229,11 @@ async function actor(){
  rod(hip,knee,.059,solid);rod(knee,ankle,.052,solid);egg(...knee.toArray(),.06,.062,.061,solid)
  egg(side*.15,.083,.102,.088,.069,.148,solid)
  egg(side*.15,.044,.104,.089,.016,.146,ivory)
- const g=group(0,0,0);g.name='hand'
- // The index tip is the origin of each glove; all 4 fingers + thumb clearly separated and articulated.
- egg(side*.036,.046,-.088,.048,.027,.049,ivory,g,.10)
- const fingers=[]
- const fLayout=[
-  {x:0.000,y:.028,z:-.008,rz:.044,rx:.0115},
-  {x:0.025,y:.031,z:-.002,rz:.047,rx:.0115},
-  {x:0.050,y:.030,z:-.009,rz:.044,rx:.0112},
-  {x:0.074,y:.028,z:-.022,rz:.037,rx:.0102}
- ]
- for(let j=0;j<4;j++){
-  const fl=fLayout[j]
-  const fx=side*fl.x,fy=fl.y,fz=fl.z
-  const f=egg(fx,fy,fz,fl.rx,.013,fl.rz,ivory,g,.15);f.rotation.x=.30
-  fingers.push({m:f,baseY:fy,baseZ:fz})
- }
- const thumb=egg(-side*.022,.034,-.062,.018,.015,.038,ivory,g,.14);thumb.rotation.y=side*.58
- if(side===-1){handPhoneMount=group(-.035,.075,-.02,g);handPhoneMount.name='phone-hand';handPhoneMount.visible=false}
- arms.push({g,side,fingers,thumb,upper:limb(),lower:limb(),joint:egg(0,0,0,.043,.043,.043,flat(0x1c2831))})
+ const handOutline=new T.MeshBasicMaterial({color:ink,side:T.BackSide})
+ const handRig=buildArticulatedHand({T,parent:scene,skinMat:ivory,outlineMat:handOutline,side,scale:1.12})
+ const g=handRig.root
+ if(side===-1){handPhoneMount=handRig.gripMount;handPhoneMount.visible=false}
+ arms.push({g,handRig,side,upper:limb(),lower:limb(),joint:egg(0,0,0,.043,.043,.043,flat(0x1c2831))})
  }
 }
 function perform(t,actor,d,u){
@@ -300,20 +288,15 @@ function perform(t,actor,d,u){
  let n=action==='type'&&events.find(e=>Math.abs(e.time-t)<.095&&Math.abs(e.x-x)<.001&&Math.abs(e.z-z)<.001)
  g.position.y=.86-(action==='enter'&&Math.abs(x+.2385)<.001&&Math.abs(z-.186)<.001?.009*gesture(action,u,t,-1).press:0)-(n?.009*ease(1-Math.abs(n.time-t)/.095):0)
  }
- for(const {side,g,fingers,thumb,upper,lower,joint} of arms){
+ for(const {side,g,handRig,upper,lower,joint} of arms){
   const h=gesture(action,u,t,side)
-  g.position.set(h.x,.879+h.lift-.009*h.press,h.z)
-  g.rotation.set(h.wristPitch||0,0,h.wristRoll||0)
-  for(let j=0;j<fingers.length;j++){
-   const fo=h.fingerOffsets?h.fingerOffsets[j]:0
-   const curl=h.fingerCurl||0
-   const ext=(h.pointFinger&&j===0)?-.28:curl*.75
-   fingers[j].m.position.y=fingers[j].baseY+fo-(h.pointFinger&&j===0?0:curl*.012)
-   fingers[j].m.position.z=fingers[j].baseZ+(h.pointFinger&&j===0?.018:-curl*.014)
-   fingers[j].m.rotation.x=.32+ext-fo*9
-  }
-  if(thumb)thumb.position.y=.038-(h.thumbPress||0)*.018
-  const wrist=new V(g.position.x+side*.04,g.position.y+.054,g.position.z-.114)
+  const isRaised=['headset','chin','holdPhone','pointScreen','openPalms','shakeTension'].includes(action)
+  const wristZ=isRaised?h.z-.09:h.z-.155
+  const wristY=.925+h.lift-.011*h.press
+  g.position.set(h.x,wristY,wristZ)
+  const hs=sampleHandMotion(action,u,t,side,h)
+  poseArticulatedHand(handRig,hs)
+  const wrist=g.position.clone()
   const shoulder=new V(side*.128,1.145+nod+post.headY*.6,-.298+post.torsoZ)
   const elbow=new V(side*(.245+.037*sin(4*t+side)),.943+h.lift*.61,-.112+.31*(h.z-.19)+post.torsoZ*.6)
   upper(shoulder,elbow,.041);lower(elbow,wrist,.036);joint.position.copy(elbow)
