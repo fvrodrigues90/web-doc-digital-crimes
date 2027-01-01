@@ -14,7 +14,7 @@ export function planPerformance(script){
    if(!existsSync(join(root,'character-bible',path)))throw Error('Missing reference '+path)
   }
   const {motion,emotion,intensity,start,hold,look}=p
-  return {...b,actionDirection:{...b.actionDirection,automatic:!(b.acting||(!b.actionDirection?.automatic&&b.actionDirection?.acting)),pose:motion,acting:{motion,emotion,intensity,start,hold,look},camera:b.actionDirection?.automatic?p.camera:(b.actionDirection?.camera??p.camera),refs:p.refs,actingReview:p.review}}
+  return {...b,direction:p.direction,actionDirection:{...b.actionDirection,automatic:!(b.acting||(!b.actionDirection?.automatic&&b.actionDirection?.acting)),pose:motion,acting:{motion,emotion,intensity,start,hold,look},camera:b.actionDirection?.automatic?p.camera:(b.actionDirection?.camera??p.camera),refs:p.refs,actingReview:p.review}}
  })
  return {fps:30,beats,cues:manager.cues,shotReview}
 }

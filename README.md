@@ -30,6 +30,22 @@ const grupoSVG = host(27/30, acting.motion, acting)
 
 Use tempo local em segundos e enquadre o grupo com viewBox="-35 -15 684 800". A galeria mostra o gesto em uma prévia 2D. As poses de boca são manuais. O escritório usa officeCues para mesclar emoções e a sua própria mecânica de mãos sobre o teclado. Edite os perfis em src/digital/acting.mjs e execute npm run digital:bible para atualizar os PDFs, a galeria e o catálogo. A regeneração usa Chrome ou CHROME_BIN.
 
+## Atuação de Red com o headset
+
+Ao pensar, ouvir uma fala em off ou conversar no mesmo ambiente, Red reage com a cabeça e o olhar, mantendo a mão longe da haste. O gesto requer uma fala importante dirigida a alguém em outro cenário, com o headset como canal. Chamadas em viva-voz e telefone de mão ficam de fora. Marque a fala explicitamente no roteiro.
+
+```js
+const beat = {
+  startSec: 0, durationSec: 3, storySpeaker: 'Red', dialogue: true,
+  narration: 'Hold the shipment!', voiceInSec: 0.2, voiceOutSec: 2.7,
+  direction: {room:'office', action:'headset', communication:{
+    device:'headset', important:true, listener:'Dispatcher', remoteScene:'dock'
+  }}
+}
+```
+
+Use o plano do CharacterPerformanceManager a cada quadro. Os tempos de fala são absolutos em segundos. Sem a indicação de comunicação, o plano troca o gesto por read.
+
 ## Cena híbrida de escritório
 
 Execute `npm run digital:office` para montar o MP4 de 24 segundos em `out/Digital-Crimes-Office.mp4`. O cenário 3D inclui o apresentador com cores chapadas e chapéu do SVG original. Defina CHROME_BIN se o navegador instalado estiver em um caminho personalizado.

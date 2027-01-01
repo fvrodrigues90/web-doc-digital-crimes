@@ -99,7 +99,7 @@ export const handPoses = {
  ),
  pinchMic: makePose(
   'H06', 'pinchMic', 'Ajustar microfone', 'object',
-  'Falando algo decisivo pelo rádio ou posicionando a haste do microfone do headset.',
+  'Somente quando Red fala algo importante pelo headset com outra pessoa em outro cenário. Para pensar ou escutar, mantenha as mãos baixas e use olhar e cabeça.',
   'Antebraço sobe vindo de baixo do queixo; palma voltada para o rosto e dorso para fora. Polegar e indicador pinçam a haste logo atrás da espuma, enquanto médio, anelar e mindinho acompanham em cascata suave.',
   'Indicador (MCP 0.34 / PIP 0.46) encontra polegar oposto (0.94 rad); dedos posteriores caem em arco natural ao longo da haste.',
   'Pinça entre polpa do polegar e ponta do indicador apoiada na haste logo atrás da cápsula de espuma.',

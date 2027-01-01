@@ -1,6 +1,20 @@
 import {faces,moves,cue,facial,ease} from './acting.mjs'
 import {rules,references} from './context.mjs'
 import {host} from './host.mjs'
+// Mic contact is a directed communication cue, never an automatic listening pose.
+const key=value=>typeof value==='string'?value.trim().toLowerCase():''
+export function resolveDirection(beat){
+ const d=beat.direction
+ if(!['headset','micAdjust','pinchMic'].includes(d?.action))return d
+ const cue=d.communication
+ const here=key(d.scene)||key(d.room)
+ const listener=key(cue?.listener)
+ const remote=key(cue?.remoteScene)
+ const speaking=beat.dialogue===true && key(beat.storySpeaker)==='red' && key(beat.narration)
+ const allowed=speaking && cue?.important===true && cue.device==='headset' &&
+   listener && listener!=='red' && here && remote && here!==remote
+ return {...d,action:allowed?'headset':'read'}
+}
 const normalize=text=>' '+String(text??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' '
 const speechShapes=['closed','wide','round','rest']
 const alternatives={inspect:'scan',scan:'inspect',pause:'listen',compare:'scan',present:'point',point:'present',confirm:'present',recoil:'pause',link:'point'}
@@ -88,7 +102,11 @@ export class CharacterPerformanceManager {
    if(beat.dialogue&&!beat.visemes&&speech.length)choice.review.push('Approximate mouth shapes from word timings.')
    if(hold!==undefined&&hold+moves[motion].frames[0]+moves[motion].frames[2]>to-from-start)choice.review.push('Hold exceeds beat. Check gesture cut.')
    const previous=prior?.visible&&prior.role===role&&prior.to===from?poseAt(prior,from-1).state.face:facial('neutral')
-   this.cues.push({index,direction:beat.direction,role,from,to,visible,motion,emotion,intensity,start,hold,look,previous,speech,
+   const direction=resolveDirection(beat)
+   if(direction?.action==='read' && beat.direction.action!=='read')choice.review.push('Mic gesture suppressed: require important remote headset dialogue by Red.')
+   const micStart=Number.isFinite(beat.voiceInSec)?Math.ceil(beat.voiceInSec*30):from
+   const micEnd=Number.isFinite(beat.voiceOutSec)?Math.ceil(beat.voiceOutSec*30):to
+   this.cues.push({index,direction,micStart,micEnd,role,from,to,visible,motion,emotion,intensity,start,hold,look,previous,speech,
     reason:manual.motion||manual.emotion?'manual':choice.term,variation:!manual.motion&&choice.variation,
     review:choice.review,refs:references(motion,emotion),camera:moves[motion].shot})
   }
@@ -96,7 +114,10 @@ export class CharacterPerformanceManager {
  sample(frame){
   if(!Number.isInteger(frame)||frame<0)throw Error('Expected an absolute non-negative frame')
   const p=this.cues.find(c=>frame>=c.from&&frame<c.to)
-  return p?.visible?{...poseAt(p,frame),role:p.role,direction:p.direction?{...p.direction,phase:(frame-p.from)/Math.max(1,p.to-p.from-1)}:undefined}:null
+  if(!p?.visible)return null
+  const direction=p.direction?{...p.direction,phase:(frame-p.from)/Math.max(1,p.to-p.from-1)}:undefined
+  if(direction?.action==='headset' && (frame<p.micStart || frame>=p.micEnd))direction.action='read'
+  return {...poseAt(p,frame),role:p.role,direction}
  }
  svg(frame,member=0){
   if(!Number.isSafeInteger(member)||member<0)throw Error('Invalid cast index')

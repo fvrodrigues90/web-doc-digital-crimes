@@ -237,7 +237,9 @@ async function actor(){
  }
 }
 function perform(t,actor,d,u){
- const action=d?.action??'type'
+ const requested=d?.action??'type'
+ const action=['headset','micAdjust','pinchMic'].includes(requested)
+  ? (actor?.direction?.action==='headset'?'headset':'read') : requested
  const face={...(actor?.state.face??officeExpression(Math.round(t*30)))}
  if(actor?.mouth==='wide')Object.assign(face,{open:16,curve:2})
  if(actor?.mouth==='closed')Object.assign(face,{open:0,curve:0})
