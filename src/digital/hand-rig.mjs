@@ -1,5 +1,5 @@
 // Digital Crimes • Rig 3D articulado de mão humana V2 (root orientado → wristPivot → palma esférica → 4 dedos → polegar).
-import { clampHandJoints, sampleHandPose } from './hands.mjs'
+import { clampHandJoints, sampleHandPose, sampleHandMotion } from './hands.mjs'
 
 // Proporções humanas relativas (médio > indicador ≈ anelar > mindinho)
 const FINGER_SPECS = [
@@ -135,6 +135,60 @@ export function orientArticulatedHand(rig, aim, alpha = 1) {
   const qId = qTarget.clone().identity()
   rig.root.quaternion.copy(qId).slerp(qTarget, Math.max(0, Math.min(1, alpha)))
  }
+}
+
+ export const PHONE_MODES = ['show', 'read', 'call']
+
+// Orienta mão + smartphone SEMPRE na vertical (retrato, eixo +Y para cima) sem rotação dupla.
+export function posePhoneHand(rig, phoneRoot, mode = 'show', opts = {}) {
+ if (!rig?.root) throw new Error('posePhoneHand requires an articulated hand rig')
+ const norm = mode === 'ear' ? 'call' : mode === 'self' ? 'read' : mode
+ if (!PHONE_MODES.includes(norm)) throw new Error('Unknown phone mode: ' + mode)
+
+ const T = rig.T
+ const V = T.Vector3, M4 = T.Matrix4, Q = T.Quaternion, E = T.Euler
+ const sd = rig.side < 0 ? -1 : 1
+ const yaw = opts.yaw ?? 0
+ const pitch = Math.max(-0.30, Math.min(0.30, opts.pitch ?? 0))
+ const t = opts.t ?? 0
+ const u = opts.u ?? 0.5
+ const action = norm === 'call' ? 'phoneCall' : norm === 'read' ? 'phoneGrip' : 'phoneShow'
+
+ poseArticulatedHand(rig, sampleHandMotion(action, u, t, sd))
+ rig.root.quaternion.identity()
+ if (rig.wristPivot) rig.wristPivot.rotation.set(0, 0, 0)
+ if (opts.armFist) opts.armFist.quaternion.identity()
+
+ if (norm === 'show' || norm === 'read') {
+  rig.root.quaternion.setFromRotationMatrix(
+   new M4().makeBasis(new V(0, -sd, 0), new V(0, 0, -1), new V(sd, 0, 0))
+  )
+  if (norm === 'show') {
+   rig.root.quaternion.premultiply(new Q().setFromEuler(new E(opts.pitch !== undefined ? pitch : -0.06, yaw, 0, 'YXZ')))
+  } else {
+   rig.root.quaternion.premultiply(new Q().setFromEuler(new E(opts.pitch !== undefined ? pitch : 0.14, Math.PI + yaw, 0, 'YXZ')))
+  }
+  rig.gripMount.position.set(-sd * 0.028, -0.056, 0.046)
+  if (phoneRoot) {
+   phoneRoot.position.set(0, 0, 0)
+   phoneRoot.quaternion.setFromRotationMatrix(
+    new M4().makeBasis(new V(0, 0, sd), new V(-sd, 0, 0), new V(0, -1, 0))
+   )
+  }
+ } else {
+  rig.root.quaternion.setFromRotationMatrix(
+   new M4().makeBasis(new V(0, 0, sd), new V(sd, 0, 0), new V(0, 1, 0))
+  )
+  rig.root.quaternion.premultiply(new Q().setFromEuler(new E(pitch, sd * -0.35 + yaw, sd * 0.12, 'YXZ')))
+  rig.gripMount.position.set(-sd * 0.01, -0.018, 0.082)
+  if (phoneRoot) {
+   phoneRoot.position.set(0, 0, 0)
+   phoneRoot.quaternion.setFromRotationMatrix(
+    new M4().makeBasis(new V(1, 0, 0), new V(0, 0, 1), new V(0, -1, 0))
+   )
+  }
+ }
+ return norm
 }
 
 export function poseArticulatedHand(rig, jointState) {

@@ -359,7 +359,7 @@
       "id": "pinchMic",
       "name": "Ajustar microfone",
       "category": "object",
-      "when": "Falando algo decisivo pelo rádio ou posicionando a haste do microfone do headset.",
+      "when": "Somente quando Red fala algo importante pelo headset com outra pessoa em outro cenário. Para pensar ou escutar, mantenha as mãos baixas e use olhar e cabeça.",
       "how": "Antebraço sobe vindo de baixo do queixo; palma voltada para o rosto e dorso para fora. Polegar e indicador pinçam a haste logo atrás da espuma, enquanto médio, anelar e mindinho acompanham em cascata suave.",
       "anatomy": "Indicador (MCP 0.34 / PIP 0.46) encontra polegar oposto (0.94 rad); dedos posteriores caem em arco natural ao longo da haste.",
       "contact": "Pinça entre polpa do polegar e ponta do indicador apoiada na haste logo atrás da cápsula de espuma.",
@@ -424,7 +424,7 @@
       "how": "Pulso sobe por baixo do aparelho; palma acolhe a metade inferior da traseira deixando o módulo de câmeras totalmente visível.",
       "anatomy": "Flexão firme em médio/anelar (PIP 0.98–1.12 rad) sustentando a base e a borda lateral.",
       "contact": "Tela voltada aos olhos do personagem; dedos abaixo do módulo de câmeras traseiras.",
-      "avoid": "Evitar tampar a lente traseira ou deixar a mão dobrada por cima da borda superior.",
+      "avoid": "NUNCA segurar o celular na horizontal/de lado nem tampar a lente traseira; use posePhoneHand(rig, phone, \"read\") para garantir retrato vertical.",
       "reference": "Pegada unilateral confortável para leitura de tela em altura do peito.",
       "aim": {
         "forward": [
@@ -485,7 +485,7 @@
       "how": "Aparelho vertical encostado junto à bochecha/ouvido; dedos seguram a metade inferior da traseira sem tocar no olho ou na sobrancelha.",
       "anatomy": "Flexão envolvente suave (MCP 0.54–0.66 / PIP 0.76–0.91) abaixo da ilha de câmeras.",
       "contact": "Tela encostada no ouvido; traseira fosca com duas câmeras visíveis à câmera externa.",
-      "avoid": "Evitar telefone atravessado diagonalmente no rosto ou pontas dos dedos tocando olho/sobrancelha.",
+      "avoid": "NUNCA segurar o celular na horizontal/atravessado no rosto nem tocar olho/sobrancelha; use posePhoneHand(rig, phone, \"call\") para retrato vertical.",
       "reference": "Pegada lateral vertical de chamada telefônica em postura natural.",
       "aim": {
         "forward": [
@@ -790,7 +790,7 @@
       "how": "Antebraço sobe na diagonal por baixo/trás do aparelho; palma acolhe a traseira fosca e os 4 dedos abraçam a borda lateral esquerda sem invadir o texto da tela.",
       "anatomy": "Dedos curvados (MCP 0.72–0.84, PIP 0.96–1.08); polegar recolhido atrás da borda oposta (pitch -0.34).",
       "contact": "Borda lateral e traseira apoiadas nos dedos curvados; tela 100% livre e legível para a câmera.",
-      "avoid": "Evitar mão totalmente plana atrás do celular, dedos espetados para o lado ou polegar atravessando o vidro.",
+      "avoid": "NUNCA segurar o celular na horizontal/de lado nem deixar dedos espetados na tela; use posePhoneHand(rig, phone, \"show\") para garantir retrato vertical.",
       "reference": "Demonstração frontal de bilhete digital ou tela de diagnóstico.",
       "aim": {
         "forward": [

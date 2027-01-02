@@ -51,10 +51,10 @@ export function checkShots(shots){
 }
 export function phoneOrientationFor(mode){
  const rules={
-  call:{screenFacing:'inward-to-ear',visibleToCamera:'back-shell-and-camera',grip:'side-and-back-edges'},
-  show:{screenFacing:'outward-to-target',visibleToCamera:'front-screen',grip:'lower-side-edges'},
-  read:{screenFacing:'toward-holder-eyes',visibleToCamera:'angled-back-or-ots',grip:'palm-and-side-edges'},
-  desk:{screenFacing:'upward',visibleToCamera:'front-screen',grip:'resting-on-surface'}
+  call:{orientation:'vertical-portrait',screenFacing:'inward-to-ear',visibleToCamera:'back-shell-and-camera',grip:'side-and-back-edges'},
+  show:{orientation:'vertical-portrait',screenFacing:'outward-to-target',visibleToCamera:'front-screen',grip:'lower-side-edges'},
+  read:{orientation:'vertical-portrait',screenFacing:'toward-holder-eyes',visibleToCamera:'angled-back-or-ots',grip:'palm-and-side-edges'},
+  desk:{orientation:'flat-horizontal',screenFacing:'upward',visibleToCamera:'front-screen',grip:'resting-on-surface'}
  }
  if(!Object.hasOwn(rules,mode))throw Error('Unknown phone mode '+mode)
  return rules[mode]

@@ -261,11 +261,14 @@ function renderOnce(opts = {}) {
    thumb: { oppose: 0.9, mcp: 0.3, ip: 0.2, pitch: 0.3 }
   })
   rig.root.position.set(0.0, 0.12, 0.02)
+  if (propRoot.children[0]) propRoot.children[0].rotation.z = Math.PI / 2
  } else if (opts.wrongMode === 'wrongHands') {
+  if (propRoot.children[0] && propType === 'phoneShow') propRoot.children[0].rotation.z = 0
   orientArticulatedHand(rig, { forward: [0, -0.55, 0.84], up: [0, 0.84, 0.55] })
   poseArticulatedHand(rig, sampleHandPose('rest'))
   rig.root.position.set(0, 0.08, 0)
  } else {
+  if (propRoot.children[0] && propType === 'phoneShow') propRoot.children[0].rotation.z = 0
   const aim = handAimFor(id, activeSide)
   orientArticulatedHand(rig, aim, 1)
   poseArticulatedHand(rig, state)
@@ -401,7 +404,7 @@ try {
  // Page 2: Certo x Errado visual references
  html += wrap(`<h1>Referências: Certo × Errado (Objetos &amp; Expressões)</h1><div class="cmp-grid">
   <div class="cmp"><span class="tag tag-obj">OBJETO</span><b style="color:#151b20">1. Microfone do headset (H06)</b><div class="cmp-row"><figure><img src="${badMic}"><small><span class="tag tag-bad">ERRADO</span>Garra 90° na orelha</small></figure><figure><img src="${goodMic}"><small><span class="tag tag-ok">CERTO</span>Pinça sob o queixo na haste</small></figure></div><p style="margin-top:7px;font-size:12px">Antebraço sobe de baixo; palma voltada ao rosto, polegar + indicador pinçam logo atrás da espuma.</p></div>
-  <div class="cmp"><span class="tag tag-obj">OBJETO</span><b style="color:#151b20">2. Mostrar smartphone (H13)</b><div class="cmp-row"><figure><img src="${badPhone}"><small><span class="tag tag-bad">ERRADO</span>Mão plana / dedos na tela</small></figure><figure><img src="${goodPhone}"><small><span class="tag tag-ok">CERTO</span>Dedos curvados na borda</small></figure></div><p style="margin-top:7px;font-size:12px">Antebraço sobe em diagonal; palma atrás da carcaça e tela 100% livre para leitura.</p></div>
+  <div class="cmp"><span class="tag tag-obj">OBJETO</span><b style="color:#151b20">2. Mostrar smartphone (H13)</b><div class="cmp-row"><figure><img src="${badPhone}"><small><span class="tag tag-bad">ERRADO</span>Celular na horizontal / mão plana</small></figure><figure><img src="${goodPhone}"><small><span class="tag tag-ok">CERTO</span>Celular vertical (retrato) via posePhoneHand()</small></figure></div><p style="margin-top:7px;font-size:12px">Use <code>posePhoneHand(rig, phone, 'show'|'read'|'call')</code>: eixo +Y sempre vertical, zero rotação dupla e tela 100% livre para leitura.</p></div>
   <div class="cmp"><span class="tag tag-exp">EXPRESSÃO</span><b style="color:#151b20">3. Mãos levantadas / pausa (H14)</b><div class="cmp-row"><figure><img src="${badHands}"><small><span class="tag tag-bad">ERRADO</span>Palmas caídas para baixo</small></figure><figure><img src="${goodHands}"><small><span class="tag tag-ok">CERTO</span>Palmas abertas para frente</small></figure></div><p style="margin-top:7px;font-size:12px">Para surpresa, pausa ou "sem tocar no teclado", antebraços sobem exibindo as palmas ao público.</p></div>
   <div class="cmp"><span class="tag tag-obj">OBJETO</span><span class="tag tag-exp">EXPRESSÃO</span><b style="color:#151b20">4. Apoio de caixa (H12) e queixo (H09)</b><div class="cmp-row"><figure><img src="${goodBox}"><small><span class="tag tag-ok">H12</span>Palma supinada sob a caixa</small></figure><figure><img src="${goodChin}"><small><span class="tag tag-ok">H09</span>Apoio em V sob o queixo</small></figure></div><p style="margin-top:7px;font-size:12px">Em apoio de peso a palma aponta para cima; na reflexão o indicador sobe firme sob o maxilar.</p></div>
  </div>`)

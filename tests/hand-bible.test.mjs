@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {HAND_VERSION,JOINT_LIMITS,handPoses,handMotions,handAimFor,sampleHandPose,sampleHandMotion} from '../src/digital/hands.mjs'
+import {buildArticulatedHand,posePhoneHand,PHONE_MODES} from '../src/digital/hand-rig.mjs'
+import * as T from 'three'
 
 function checkLimits(s,label){
  assert.ok(s.wrist.pitch>=JOINT_LIMITS.wristPitch[0]-1e-6&&s.wrist.pitch<=JOINT_LIMITS.wristPitch[1]+1e-6,label+' wristPitch')
@@ -77,4 +79,30 @@ test('Hand rig uses smooth spherical palm and decoupled wristPivot + orientArtic
  assert.match(src,/const ridge = addPart\(sph\([^)]+\)[^;\n]*,\s*0\.0\)/,'MCP ridge should have zero inner outline')
  assert.ok(src.includes('export function orientArticulatedHand'),'Expected orientArticulatedHand export')
  assert.ok(src.includes('const wristPivot = new T.Group()'),'Expected decoupled wristPivot')
+})
+
+test('posePhoneHand keeps smartphones strictly vertical (portrait) across show/read/call for both hands',()=>{
+ assert.deepEqual(PHONE_MODES,['show','read','call'])
+ const skinMat=new T.MeshBasicMaterial({color:0xfff3d7})
+ const outlineMat=new T.MeshBasicMaterial({color:0x111a22})
+ for(const side of [-1,1]){
+  const fist=new T.Group()
+  fist.quaternion.setFromEuler(new T.Euler(0.9,-0.7,0.4)) // dirty pre-rotation must be cleared
+  const rig=buildArticulatedHand({T,parent:fist,skinMat,outlineMat,side,scale:1})
+  const phone=new T.Group()
+  rig.gripMount.add(phone)
+
+  for(const mode of ['show','read','call']){
+   posePhoneHand(rig,phone,mode,{armFist:fist})
+   fist.updateMatrixWorld(true)
+   const qWorld=new T.Quaternion()
+   phone.getWorldQuaternion(qWorld)
+   const up=new T.Vector3(0,1,0).applyQuaternion(qWorld)
+   const screen=new T.Vector3(0,0,1).applyQuaternion(qWorld)
+   assert.ok(up.y>0.90,`${mode} side=${side} phone must be vertical portrait (up.y=${up.y.toFixed(3)})`)
+   if(mode==='show') assert.ok(screen.z>0.85,`show side=${side} screen must face +Z (z=${screen.z.toFixed(3)})`)
+   if(mode==='read') assert.ok(screen.z<-0.85,`read side=${side} screen must face -Z (z=${screen.z.toFixed(3)})`)
+   if(mode==='call') assert.ok(screen.x*(-side)>0.70,`call side=${side} screen must face inward (x* -sd=${(screen.x*-side).toFixed(3)})`)
+  }
+ }
 })

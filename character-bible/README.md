@@ -5,7 +5,8 @@ O [índice JSON](character.json) associa os códigos E01–E12 e M01–M12 aos a
 - Consulte o JSON de cada item para saber quando usar a atuação, sua duração e as combinações sugeridas.
 - Use SVG ou PNG transparente de 1280 × 1440 para composição. Os clipes WebM a 30 fps têm fundo claro para revisão.
 - Importe [host.glb](identity/host.glb) no Blender para uma apresentação frontal ou levemente oblíqua. O desenho em oito camadas articuladas tem uma animação de apresentação. Para outros ângulos, consulte as vistas individuais na pasta identity. Evite órbitas completas em torno das camadas planas.
-- Consulte as pranchas de [expressões](../design/acting/Expressoes.pdf), [movimentos](../design/acting/Movimentos.pdf) e a [galeria](../design/acting/Galeria.html).
+- Consulte as pranchas de [expressões](../design/acting/Expressoes.pdf), [movimentos](../design/acting/Movimentos.pdf), [mãos V2](../design/hands/Biblia-Maos.pdf), [posturas em pé](../design/standing/Biblia-Em-Pe.pdf) e a [galeria](../design/acting/Galeria.html).
+- Para smartphones, use sempre `posePhoneHand(rig, phoneRoot, 'show'|'read'|'call')` (`src/digital/hand-rig.mjs`) garantindo orientação vertical (retrato). Para personagens em pé, use `sampleStandingPose` / `applyStandingPose` (`src/digital/standing.mjs`, `ST01–ST12`) evitando braços rígidos à frente do tronco.
 
 ## Planejar uma cena
 

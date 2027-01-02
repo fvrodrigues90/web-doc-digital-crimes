@@ -11,6 +11,7 @@
     "character:plan": "node scripts/character-plan.mjs",
     "digital:bible": "node scripts/bible.mjs",
     "digital:hands": "node scripts/hand-bible.mjs",
+    "digital:standing": "node scripts/standing-bible.mjs",
     "digital:assets": "node scripts/digital-assets.mjs",
     "legacy:dev": "node scripts/production.mjs --mode preview --project flood-30",
     "preview": "node scripts/production.mjs --mode preview",
