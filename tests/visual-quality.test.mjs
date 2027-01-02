@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {events,handAt,fingerForKey} from '../src/digital/desk-timing.mjs'
 import {gesture,bodyPosture,shotView,phoneOrientationFor} from '../src/digital/shot-design.mjs'
-import {checkOcclusion,checkConsistency} from '../scripts/review-shots.mjs'
+import {checkOcclusion,checkTargetOcclusion,checkActorTiming,checkConsistency} from '../scripts/review-shots.mjs'
 
 test('Multi-finger typing uses index, middle, ring, and pinky fingers with per-finger offsets',()=>{
  const fingers=new Set(events.map(e=>e.finger))
@@ -65,4 +65,28 @@ test('Independent occlusion and consistency validators flag blockers and jumps',
  ])
  assert.equal(bad.ok,false)
  assert.equal(bad.issues[0].kind,'shirt-color-change')
+})
+
+test('checkTargetOcclusion flags prop/stand blocking a hero screen and passes clean hits',()=>{
+ assert.equal(checkTargetOcclusion([{name:'desk-phone-stand',distance:0.42,targetDistance:0.45}],'phone-screen').ok,false)
+ assert.equal(checkTargetOcclusion([{name:'phone-screen',distance:0.45,targetDistance:0.45}],'phone-screen').ok,true)
+ assert.equal(checkTargetOcclusion([{name:'desk-phone-stand',distance:0.48,targetDistance:0.45}],'phone-screen').ok,true)
+})
+
+test('checkActorTiming flags premature actor visibility and passes staged arrival',()=>{
+ const rules=[{actor:'driver',mustBeHiddenIn:['S07'],mustBeVisibleIn:['S08']}]
+ const bad=checkActorTiming([
+  {shot:'S07',visibleActors:{driver:true}},
+  {shot:'S08',visibleActors:{driver:true}}
+ ],rules)
+ assert.equal(bad.ok,false)
+ assert.equal(bad.issues[0].kind,'premature-visible')
+ assert.equal(bad.issues[0].shot,'S07')
+
+ const good=checkActorTiming([
+  {shot:'S07',visibleActors:{driver:false}},
+  {shot:'S08',visibleActors:{driver:true}}
+ ],rules)
+ assert.equal(good.ok,true)
+ assert.equal(good.issues.length,0)
 })
